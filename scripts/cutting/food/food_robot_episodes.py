@@ -1,6 +1,6 @@
 """팀원 파이프라인(OmniGibson + Franka)에서 우리 썰기 물리로 학습 에피소드를 만든다 (2026-11-24, reports/66, 계획 docs/plan_2026-11-24_force_pipeline_grasp.md 4절).
 
-  OMNIGIBSON_HEADLESS=1 PYTHONPATH=$HOME/innerinner_datagen \\
+  OMNIGIBSON_HEADLESS=1 PYTHONPATH=${SIMFOUNDRY_ROOT:-$PWD} \\
   python scripts/cutting/food/food_robot_episodes.py --out <폴더> --episodes 1 -- \\
       --veg cucumber <og_veg_cut.py 의 식재료·물리·경로 인자 … --plan 3,3,3,3 … [--force_cap elrobot_motor]>
 
@@ -24,6 +24,8 @@
 - 화면의 식재료(11-25, 계획 B5, reports/69): 기본 `--food_view mesh` = 껍질·단면 메쉬(에피소드 전에 food_mesh_prep.py 가 계획된 칼질 평면으로
   미리 나눔 → food_mesh_view.FoodMesh 가 화면 찍기 직전마다 입자를 따라 옮김, 강체로 넘긴 뒤에는 강체를 따라감). `--food_view points` = 팀원 입자 공(FoodPoints).
 - 솔버는 빠른3 이 아니라 원래 속도(같은 프로세스 Isaac Sim Warp 1.8). 칼 잡기는 팀원 방식(닿으면 붙여 줌·칼 중력 끔).
+- 11-27 저녁 `--rest_view on`(기본): 오이·애호박은 물리 토막(40 mm) 뒤에 화면 전용 나머지 채소(전체 23 cm, 휨이 보임)를 붙여 그림.
+  충돌은 없다(팔·칼이 그 자리를 지나면 겹쳐 보임 — 썰기는 칼이 토막 앞쪽에서만 움직여 문제없음, 옮기기·떼기 과제는 확인 안 함).
 """
 import os
 
@@ -62,20 +64,42 @@ def parse():
     ap.add_argument("--yaw_deg", type=float, default=0.0, help="에피소드마다 식재료와 칼 경로를 도마 위에서 ±이만큼 돌림 [도]")
     ap.add_argument("--wet_lognormal", type=float, nargs=2, default=None, metavar=("MEDIAN", "SIGMA"),
                     help="에피소드마다 --wet 를 로그정규로 뽑음(reports/52 추천 0.837 0.228). 안 주면 식재료 인자 그대로")
+    ap.add_argument("--wet_loguniform", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+                    help="11-28 접착 실험(넓은 접착 판 A2): 에피소드마다 --wet 를 log 균등(LO~HI)으로 뽑음 — --wet_lognormal 과 같은 seed 줄기(seed + 7919, "
+                         "다른 뽑기에 영향 없음). 둘 다 주면 이것이 이김")
     ap.add_argument("--overview", type=int, nargs=2, default=None, metavar=("W", "H"), help="영상용 넓은 카메라(학습 입력 아님)")
     ap.add_argument("--overview_fps", type=float, default=10.0)
     ap.add_argument("--task", default=None, help="과제 문장(기록만; 기본 'slice the <식재료> into <두께> mm slices')")
     ap.add_argument("--approach_ang_speed", type=float, default=0.4)
     ap.add_argument("--max_ep_s", type=float, default=180.0, help="에피소드 한 판 칼 경로의 최대 시간(안전장치) [s]")
-    ap.add_argument("--task_kind", default="cut", choices=["cut", "place", "move", "move_replay", "unstick_replay"],
+    ap.add_argument("--task_kind", default="cut", choices=["cut", "place", "move", "move_replay", "unstick_replay", "cut_unstick", "policy"],
                     help="cut = 칼을 쥐고 썰기(기본), place = 빈 손으로 통 식재료(강체)를 탁자에서 집어 도마에 놓기(과제 ②), "
-                         "move = 썰기 뒤 조각을 강체로 바꾸고(기록 밖에서 칼 치움) 조각 하나를 접시로 옮기기(과제 ③, <out>/move/ 에 따로 기록)")
+                         "move = 썰기 뒤 조각을 강체로 바꾸고(기록 밖에서 칼 치움) 조각 하나를 접시로 옮기기(과제 ③, <out>/move/ 에 따로 기록), "
+                         "cut_unstick = 11-28 접착 실험 데이터: 썰기 → 강체 → 칼에 붙은 편이 있으면 떼기(--unstick, <out>/unstick/ 에 기록)까지만(옮기기 없음, 앞 카메라는 cut 과 같음) — "
+                         "학습 에피소드는 scripts/cutting/adhesion_ablation/merge_episodes.py 가 썰기 + 떼기를 한 에피소드로 이음, "
+                         "policy = 11-28 정책 닫힌 고리 평가(scripts/cutting/food/food_policy_eval.py — 정책 서버가 칼을 움직임, 장면은 cut_unstick 과 같음)")
+    ap.add_argument("--policy_port", type=int, default=6000, help="policy: 정책 서버 포트(scripts/cutting/adhesion_ablation/policy_server.py)")
+    ap.add_argument("--policy_cut_s", type=float, default=25.0, help="policy: 썰기(MPM) 국면 최대 시간 [s](전문가 약 11 s)")
+    ap.add_argument("--policy_after_s", type=float, default=15.0, help="policy: 강체로 넘긴 뒤(떼기 국면) 정책을 더 돌리는 시간 [s](전문가 떼기 약 12 s)")
+    ap.add_argument("--policy_max_step", type=float, nargs=2, default=[0.08, 30.0], metavar=("M", "DEG"),
+                    help="policy: 틱마다 손 목표가 앞 명령에서 움직일 수 있는 최대 거리·각도(팀원 limit_step; 도마 내리치기가 0.5 m/s 라 0.08 m)")
+    ap.add_argument("--handoff_clear", type=float, default=0.010, help="policy: 강체로 넘기기 — 날 끝이 재료 윗면 + 이 값 위면 '위에 있음' [m]")
+    ap.add_argument("--handoff_wait_s", type=float, default=1.1, help="policy: 계획 칼질을 다 시작한 뒤 위에 이만큼 있으면 넘김 [s](전문가 top 0.6 + rest 0.5)")
+    ap.add_argument("--handoff_rise", type=float, default=0.030, help="policy: 계획 칼질 뒤 날 끝이 재료 윗면 + 이 값 위로 오르면 바로 넘김 [m](떼기 동작 시작)")
+    ap.add_argument("--handoff_rise_any", type=float, default=0.0, help="policy(11-29): > 0 이면 칼질 1번 이상 시작한 뒤 날 끝이 재료 윗면 + 이 값 위로 오르면 칼질 수와 상관없이 넘김 [m](0 = 끔, 2차 시범 0.06)")
+    ap.add_argument("--policy_save_phys", type=int, default=1, help="policy: 1 이면 MPM 프레임(ep_*_phys/frames.npz, 영상 다시 그리기용) 저장")
+    ap.add_argument("--skip_done", action="store_true",
+                    help="11-28: <out>/ep_<seed>.done 이 있는 seed 는 건너뜀(끊긴 묶음 이어 하기 — cut_unstick·policy 가 에피소드 끝에 남김)")
     ap.add_argument("--to_rigid", action="store_true",
                     help="썰기 에피소드가 끝나면 모든 조각을 PhysX 강체로 바꾸고(food_handoff.pieces_to_rigid) 1 초 둬서 가만히 있는지 잼(단계 C1 확인)")
     ap.add_argument("--food_view", default="mesh", choices=["mesh", "points"],
                     help="화면의 식재료: mesh = 껍질·단면 메쉬(11-25 B5, 기본), points = 팀원 입자 공(FoodPoints, 11-24 판)")
     ap.add_argument("--mesh_tex", type=int, default=512, help="단면 질감 한 변 화소(food_mesh_prep.py --tex)")
     ap.add_argument("--mesh_residual", type=float, default=0.6, help="강체 맞춤에서 남는 변형을 겉면에 옮기는 비율(og_mesh_render 와 같은 기본)")
+    ap.add_argument("--rest_view", default="on", choices=["on", "off"],
+                    help="11-27 저녁: 오이·애호박의 화면 전용 나머지 채소(물리 토막 40 mm 뒤에 이어 붙는 전체 채소 23 cm, 모양 json 'rest' — "
+                         "food_variation.py 가 --vary_food 모양에 만들고, 기본 모양은 food_variation.py --rest_for 로 붙임). 물리는 안 바뀜. "
+                         "off = 예전처럼 토막만. 놓기 과제(통 식재료를 들어 옮김)는 늘 끔")
     ap.add_argument("--track_mm", type=float, nargs=2, default=[0.5, 1.5], metavar=("LO", "HI"),
                     help="11-25: 실제 칼이 명령보다 LO mm 넘게 위면 칼질·바닥 머무름 경로를 늦추고 HI mm 면 --track_floor 빠르기까지 늦춤(팔 기다리기). 0 0 = 끔. "
                          "0.5·1.5 = m5 에서 시험한 값(칼 바닥 4.1 → 1.38 mm). 0.3·1.0 은 칼이 힘을 받아 늘 1 mm 넘게 떠 있는 자세에서 경로가 서 버려 '멈춤'이 됨(2판 첫 시도)")
@@ -103,6 +127,11 @@ def parse():
     ap.add_argument("--tap", type=float, nargs=4, default=[0.5, 8, 12.0, 0.05], metavar=("SPEED", "TAPS", "PITCH_DEG", "START_H"),
                     help="tap: 칼끝을 PITCH_DEG 숙이고(칼 뒤쪽·편 자리 날 끝은 도마 위에 뜸) START_H [m] 위에서 SPEED [m/s] 로 내려 칼끝으로 도마를 침 × TAPS "
                          "(다 떨어지면 멈춤). 붙은 편 쪽 도마가 빈 곳으로 칼을 옮겨서 침")
+    ap.add_argument("--tap_tick", type=int, default=0,
+                    help="11-28(reports/87 3절): 1 이면 도마 내리치기를 기록 틱(0.1 s) 경계에 맞춘 목표점을 곧게 잇는 꼴로 — 내려가기 --tap_tick_down 틱, "
+                         "누름 1 틱, 올라가기 5 틱(min-jerk 표본), 머묾 1 틱. 원래 판(0)은 0.06 s 누름이 틱 사이에 끼어 10 Hz 정책 행동으로 다시 할 수 없었음 "
+                         "(전문가 행동 되돌려주기: 붙은 편 3장 중 1장만 떨어짐, 칠 때 빠르기 0.42 → 0.01~0.25 m/s). 학습 데이터용은 1")
+    ap.add_argument("--tap_tick_down", type=int, default=1, help="--tap_tick: 내려가기 틱 수(1 = 55 mm 를 0.1 s 에 = 0.55 m/s 명령)")
     ap.add_argument("--scrape", type=float, nargs=3, default=[30.0, 0.04, 0.0005], metavar=("TILT_DEG", "SPEED", "GAP"),
                     help="scrape: 편이 붙은 면이 아래를 보게 칼을 TILT_DEG 기울여 네모 접시 벽 안쪽 위 모서리에 GAP [m] 띄워 대고, 칼등 쪽으로 SPEED [m/s] 끌어올림 "
                          "→ 모서리가 칼 면을 칼등에서 날 끝 쪽으로 훑어 편을 접시 안으로 밀어냄")
@@ -119,6 +148,9 @@ def parse():
     ap.add_argument("--bowl", type=float, nargs=2, default=None, metavar=("RADIUS", "WALL_H"),
                     help="11-26 reports/79: 둥근 접시 대신 둥근 그릇(바깥 반지름·벽 높이 [m], 예 0.085 0.035) — 옮기기 과제의 놓을 곳")
     ap.add_argument("--move_n", type=int, default=1, help="11-26 reports/79: 썰기 판에서 옮길 조각 수(하나씩 차례로 그릇·접시로, 옮길 것이 없으면 멈춤)")
+    ap.add_argument("--cut_cam", type=float, nargs=3, default=None, metavar=("DX", "DY", "DZ"),
+                    help="11-26 reports/83: --video_all 썰기 장면의 카메라 자리 = 칼질 자리 가운데 + 이 값 [m, 세계 좌표](기본 = 식재료 가운데 + 0.10 −0.30 0.20). "
+                         "작게 주면 가까이서 찍음(예: 0.035 -0.10 0.07 ≈ 12 cm)")
     ap.add_argument("--video_all", action="store_true",
                     help="11-26 reports/79: 영상용 넓은 카메라(--overview)를 썰기 → 떼기 → 옮기기 내내 찍음(썰기는 식재료 가까이, 옮기기는 도마·그릇이 함께 보이게), "
                          "편 쌓기(순간 이동) 때는 옮기는 장면을 끼워 넣음, 국면 시간은 <out>/video_marks.json")
@@ -145,10 +177,25 @@ def parse():
     ap.add_argument("--thick_choices", default=None,
                     help="11-26 reports/81: 에피소드마다 지정 두께를 이 목록(mm, 쉼표)에서 seed 로 골라 --plan 을 'n 번 같은 두께'로 바꿈(과제 문장·판정도 그 두께). 예: 3,5,8")
     ap.add_argument("--thick_n", type=int, default=4, help="--thick_choices 의 칼질 수 상한(식재료 길이 − 16 mm 안에 들게 줄임 — 손이 잡을 몸통을 남김)")
+    ap.add_argument("--vary_food", action="store_true",
+                    help="11-27 reports/84: 에피소드마다 식재료 크기·모양·단단함을 뽑음(food_variation.py: 가운데 값 × (1 + CV·z), z = ±2 에서 자른 정규). "
+                         "--veg 가 tofu·cucumber·zucchini 일 때. 에피소드마다 --shape·--E·--Gc·--rho(두부는 --relaxed_E 도)를 바꾸고 기록 json 에 뽑은 값을 남김")
+    ap.add_argument("--vary_scale", type=float, default=1.0, help="--vary_food 의 CV 배율(0 = 가운데 값만, 2 = 편차 두 배)")
+    ap.add_argument("--vary_fix", default=None,
+                    help="11-27 저녁 시험용: --vary_food 의 몇 값을 정해 둔 z 로(food_variation.py --fix, 예 sag=2 = 휨 +2σ). 다른 값의 뽑기는 그대로")
+    ap.add_argument("--vary_dir", default=str(HERE.parents[2] / "Data/food/variants"), help="--vary_food 모양 파일 폴더(같은 값이면 다시 씀)")
     ap.add_argument("--look", default="base", choices=["base", "real", "random"],
                     help="11-26 reports/81: 화면 겉모습(food_look.py, 물리는 그대로). base = 지금까지와 같음, real = 팀원 주방에 맞춘 한 벌"
                          "(흰 플라스틱 도마·화강암 조리대·타일 벽·천장 조명 그림자·실내 사진 돔), random = 에피소드마다 무늬·조명·돔·앞 카메라 자리를 뽑음")
     ap.add_argument("--look_seed", type=int, default=None, help="--look random 의 seed(없으면 에피소드 seed)")
+    ap.add_argument("--cam_jitter", type=float, nargs=2, default=None, metavar=("DPOS", "DLOOK"),
+                    help="12-05 reports/87 시험 환경 넓히기: 겉모습(--look real/random)은 그대로 두고 앞 카메라 자리를 ±DPOS, 보는 점을 ±DLOOK [m] 안에서 "
+                         "에피소드마다 고르게 뽑음(seed + 4243 줄기 — 다른 뽑기에 영향 없음). 에피소드 json 'look.cam' 에 남음. --look base 에는 안 됨")
+    ap.add_argument("--rearm_ref_D", type=float, default=None, metavar="D_REF_M",
+                    help="12-05 reports/87 시험 환경 넓히기(오이 지름 조건): 팀원 결합기는 칼질 하나가 시작된 뒤 날이 '재료 윗면 + 10 mm'(rearm_height) 위로 "
+                         "올라가야 다음 칼질을 받는다. --vary_food 로 지름이 D_REF 보다 굵으면 그 문턱이 기준 오이보다 높아져(35 mm 오이 = 도마 위 45 mm) "
+                         "기준 오이에서 배운 높이(약 44 mm)로 칼을 드는 정책의 칼질이 안 세어짐 → 문턱의 절대 높이를 기준 오이 것(D_REF + 10 mm)으로 둠"
+                         "(rearm_height = 10 mm − (D − D_REF), 3 mm 아래로는 안 내림). D ≤ D_REF 와 --vary_food 없는 판은 그대로. 에피소드 json 'rearm_height_m'")
     ap.add_argument("--look_preview", type=int, default=0,
                     help="11-26 reports/81: > 0 이면 첫 에피소드 첫 틱에서 base·real·random(seed 0..N−1) 겉모습으로 front·wrist(·overview) 를 찍어 "
                          "<out>/look_preview/ 에 저장하고 끝냄(시험용 — 에피소드 안 만듦)")
@@ -162,8 +209,8 @@ def parse():
     return a, food
 
 
-def food_meta(g, spacing):
-    """식재료 메쉬를 만드는 데 드는 meta(og_veg_cut.py frames.npz 의 meta 중 모양·칼질·색 칸)."""
+def food_meta(g, spacing, rest=True):
+    """식재료 메쉬를 만드는 데 드는 meta(og_veg_cut.py frames.npz 의 meta 중 모양·칼질·색 칸). rest = 화면 전용 나머지 채소(11-27)를 넣을지."""
     meta = {k: v for k, v in g["gmeta"].items() if k in ("marks", "knife_roll_deg", "z_lift", "plan_mm", "colors", "category")}
     P2 = g.get("PLAN2")
     if P2:  # 11-26 reports/79: 이어 하기 채썰기 평면(쌓은 자리의 x = cx)을 처음 자리(눕히기 전)로 되돌리면 모든 편에서 같은 높이의 수평면
@@ -187,6 +234,8 @@ def food_meta(g, spacing):
                      "pre_splits": [], "color_in_source_frame": bool(SH.get("stack", False)), "bounds": SH["bounds"]})
         if SH.get("colors"):
             meta.update({"colors": SH["colors"], "category": SH.get("veg", g["args"].veg), "layers": SH.get("layers"), "shell": SH.get("shell")})
+        if rest and SH.get("rest") and not g.get("PLAN2"):  # 11-27: 이어 하기(편을 들어 눕혀 쌓음)는 몸통 자리가 바뀌어 뺌
+            meta["rest"] = SH["rest"]
     return meta
 
 
@@ -196,9 +245,9 @@ def prep_mesh(x_rest, meta, cache_root, tex, no_cuts, python):
     import subprocess
 
     x_rest = np.ascontiguousarray(np.asarray(x_rest, np.float32))
-    key_src = json.dumps({k: meta.get(k) for k in ("marks", "food_mesh", "food_xform", "pre_trims", "category", "colors", "particle_size")},
+    key_src = json.dumps({k: meta.get(k) for k in ("marks", "food_mesh", "food_xform", "pre_trims", "category", "colors", "particle_size", "rest")},
                          sort_keys=True, default=float) + f"|{tex}|{no_cuts}"
-    rs_py = next(p / "scripts" / "render_surface.py" for p in HERE.parents if (p / "scripts" / "render_surface.py").exists())
+    rs_py = HERE / "food_mesh_lib.py"  # 메쉬 나누기·질감 코드(우리 저장소에서는 render_surface.py — 이 브랜치에는 그 부분만 뗀 food_mesh_lib.py)
     code = (HERE / "food_mesh_prep.py").read_bytes() + rs_py.read_bytes()  # 만드는 코드가 바뀌면 캐시를 새로
     key = hashlib.sha1(x_rest.tobytes() + key_src.encode() + code).hexdigest()[:12]
     mdir = Path(cache_root) / key
@@ -286,6 +335,38 @@ def plan_with_thickness(argv, choices, n_max, seed, margin_mm=16.0):
     i = argv.index("--plan")
     argv[i + 1] = ",".join(f"{t:g}" for _ in range(n))
     return argv
+
+
+def vary_food_argv(argv, seed, a):
+    """11-27 reports/84: food_variation.py 를 cutsim 파이썬으로 불러 이 seed 의 모양 파일을 만들고(있으면 그대로) og_veg_cut.py 인자를 바꿈.
+    뽑기는 그 프로그램 안에서 한 번만 하고 결과는 json 에서 읽음(numpy 판이 다른 두 환경에서 다시 뽑지 않게). → (새 argv, 뽑은 값)"""
+    import subprocess
+
+    sys.path.insert(0, str(HERE))
+    import food_variation as FV
+
+    veg = argv[argv.index("--veg") + 1]
+    if veg not in FV.SPEC:
+        raise SystemExit(f"--vary_food: {veg} 는 아직 없음(food_variation.SPEC: {sorted(FV.SPEC)})")
+    dx = float(argv[len(argv) - 1 - argv[::-1].index("--dx") + 1]) if "--dx" in argv else 2.5e-3  # 마지막 --dx(og_veg_cut 이 쓰는 값)
+    env = {k: os.environ[k] for k in ("HOME", "USER", "LANG", "LC_ALL") if k in os.environ}
+    env.update(PATH="/usr/bin:/bin", OPENBLAS_NUM_THREADS="4", OMP_NUM_THREADS="4")  # Isaac Sim 의 PYTHONPATH·LD_LIBRARY_PATH 를 넘기지 않음
+    cmd = [a.prep_python, str(HERE / "food_variation.py"), "--food", veg, "--seeds", str(seed), "--scale", str(a.vary_scale),
+           "--dx", str(dx), "--out", str(a.vary_dir), "--print_json"] + (["--fix", a.vary_fix] if a.vary_fix else [])
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    js = [ln[5:] for ln in r.stdout.splitlines() if ln.startswith("JSON ")]
+    if r.returncode != 0 or not js:
+        raise RuntimeError(f"food_variation 실패({r.returncode}): {(r.stdout + r.stderr)[-800:]}")
+    js = Path(js[-1])
+    var = json.loads(js.read_text())["variation"]
+    fa = FV.food_args(js)
+    argv = list(argv)
+    if "--shape" in argv:  # plan_with_thickness 가 첫 --shape 를 읽으므로 그 자리를 바꿈
+        i = argv.index("--shape")
+        argv[i + 1], fa = fa[1], fa[2:]
+    argv += fa  # --E·--Gc·--rho 는 뒤에 붙인 값이 앞 값을 덮음(argparse)
+    print(f"[food_robot] 식재료 뽑기 seed {seed}: {FV.describe(var)}" + (" [G_c 자름]" if var["Gc_clamped"] else ""), flush=True)
+    return argv, dict(var, json=str(js))
 
 
 def run_prefix(argv):
@@ -402,8 +483,8 @@ class PlanFollower:
             if j in self.cut_steps:
                 k = int(self.CUT_OF[j])
                 began.append(k)
-                if self.gate is not None:
-                    self.gate.start_cut(k, self.q[2], int(self.t_ms))
+                if self.gate is not None:  # 11-28 고침: 시간은 물리 단계 수로(ForceGate step_dt = dt). 전에는 ms 를 넘겨 멈춤 창이 2 s 가 아니라 0.24 s 였음
+                    self.gate.start_cut(k, self.q[2], int(round(self.t_ms * 1e-3 / self.dt)))
                 self.cuts[k] = dict(k=k, t0_ms=self.t_ms, z0=float(self.q[2]), z_min=float(self.q[2]), outcome=None, slow=0,
                                     fz_max=0.0, fz_sum=0.0, n=0, fy_absmax=0.0)
         if self.gate is not None:
@@ -420,7 +501,7 @@ class PlanFollower:
                 c["n"] += 1
                 c["slow"] += int(self.r < 1.0)
                 if self.gate is not None and not self.stalled.get(k, False):
-                    stall, why = self.gate.note(float(self.q[2]), int(self.t_ms), self.r < 1.0)
+                    stall, why = self.gate.note(float(self.q[2]), int(round(self.t_ms * 1e-3 / self.dt)), self.r < 1.0)  # 11-28: 위와 같은 단위 고침
                     if stall:
                         self.stalled[k], self.z_stall[k] = True, float(self.q[2])
                         c.update(outcome="stall", why=why, t_stall_ms=self.t_ms, z_stall=float(self.q[2]))
@@ -744,10 +825,14 @@ def main():
           f"{' (빠른3)' if a.fast3 else ''}", flush=True)
 
     class PlanCoupling(KnifeCoupling):
-        """칼질 시작을 우리 경로(cut 단계 첫 줄)로 알려 준다(팀원 자동 규칙 대신 — 순간 이동 쌓기 뒤에도 맞게)."""
+        """칼질 시작을 우리 경로(cut 단계 첫 줄)로 알려 준다(팀원 자동 규칙 대신 — 순간 이동 쌓기 뒤에도 맞게).
+        11-28: auto = True(정책 평가 --task_kind policy)면 경로가 없으므로 팀원 자동 규칙(begin_cut=None → auto_cut)."""
         pending = False
+        auto = False
 
         def step(self, dt_, link_pos, link_quat_xyzw, begin_cut=None):
+            if self.auto:
+                return super().step(dt_, link_pos, link_quat_xyzw, begin_cut=None)
             b = bool(self.pending)
             self.pending = False
             return super().step(dt_, link_pos, link_quat_xyzw, begin_cut=b)
@@ -758,13 +843,21 @@ def main():
     def setup(seed):
         argv = list(food_argv)
         wet = None
-        if a.wet_lognormal:
+        if a.wet_loguniform:  # 11-28 접착 실험 A2(넓은 접착): log 균등, 같은 seed 줄기(다른 뽑기·짝 맞춤에 영향 없음)
+            lo_, hi_ = a.wet_loguniform
+            wet = float(math.exp(np.random.default_rng(seed + 7919).uniform(math.log(lo_), math.log(hi_))))
+            argv += ["--wet", f"{wet:.4f}"]
+        elif a.wet_lognormal:
             m, sg = a.wet_lognormal
             wet = float(math.exp(math.log(m) + sg * np.random.default_rng(seed + 7919).normal()))
             argv += ["--wet", f"{wet:.4f}"]
+        var = None
+        if a.vary_food:  # 11-27 reports/84: 크기·모양·단단함 뽑기(두께 고르기가 새 모양의 길이를 보도록 먼저)
+            argv, var = vary_food_argv(argv, seed, a)
         if a.thick_choices:  # 11-26 reports/81: 에피소드마다 지정 두께를 하나 뽑아 --plan 을 바꿈(과제 문장도 그 두께)
             argv = plan_with_thickness(argv, a.thick_choices, a.thick_n, seed)
         g = run_prefix(argv + ["--no_og", "--fast3" if a.fast3 else "--no_fast3", "--out", str(out / f"ep_{seed:05d}_phys")])
+        g["FOOD_VAR"] = var
         return g, wet
 
     # ---- 장면(처음 한 번): 첫 에피소드 준비로 칼·탁자·도마 치수를 안다
@@ -792,7 +885,7 @@ def main():
     use_tray = a.unstick == "scrape"
     use_bowl = a.bowl is not None and not use_tray
     PLATE_TOP = TABLE_H + (0.006 if (use_tray or use_bowl) else 0.012)  # 접시 바닥 윗면
-    if a.task_kind == "move":
+    if a.task_kind in ("move", "cut_unstick", "policy"):  # 11-28: 접착 실험 데이터(cut_unstick)·정책 평가(policy)도 썰기 뒤 강체로
         a.to_rigid = True
     objects = [
         dict(type="PrimitiveObject", name="table", primitive_type="Cube", fixed_base=True, rgba=[0.86, 0.85, 0.82, 1.0],
@@ -933,6 +1026,12 @@ def main():
     def look_for(seed_):
         """에피소드 seed → 이번 겉모습(dict 또는 None)을 입히고 돌려줌."""
         lk = FL.sample_look(a.look, a.look_seed if a.look_seed is not None else seed_)
+        if a.cam_jitter is not None:  # 12-05: 앞 카메라만 흔듦(겉모습 그대로)
+            if lk is None:
+                raise SystemExit("--cam_jitter 는 --look real/random 과 함께")
+            rj = np.random.default_rng(seed_ + 4243)
+            lk = dict(lk, cam={"front_dpos": [float(v) for v in rj.uniform(-a.cam_jitter[0], a.cam_jitter[0], 3)],
+                               "front_dlook": [float(v) for v in rj.uniform(-a.cam_jitter[1], a.cam_jitter[1], 3)]})
         if lk is not None or LOOK.current is not None:
             LOOK.apply(lk)
             for _ in range(8):  # 무늬·돔 그림 불러오기 기다림
@@ -1302,9 +1401,38 @@ def main():
                 xm = float(np.mean([g_[:, 0].mean() for g_ in gK]))
                 extra["edge_above_board_at_pieces_mm"] = round(1e3 * (hl - xm) * math.sin(pitch), 1)
             hits = []
+
+            def tick_seg(K_a, K_b, n_ticks, phase, ease=False):
+                """11-28 --tap_tick: K_a → K_b 를 n 틱(0.1 s 씩) 동안 — 틱 경계 목표점(ease 면 min-jerk 표본)을 물리 단계마다 곧게 이음.
+                정책 평가가 0.1 s 마다 받은 목표를 곧게 잇는 것과 같은 꼴이라, 이 시연은 10 Hz 행동으로 그대로 다시 할 수 있다."""
+                keys = [T.interpolate(K_a, K_b, T.min_jerk(m_ / n_ticks) if ease else m_ / n_ticks) for m_ in range(n_ticks + 1)]
+                for m_ in range(n_ticks):
+                    for j_ in range(1, run.every + 1):
+                        Kd_ = T.interpolate(keys[m_], keys[m_ + 1], j_ / run.every)
+                        run.phase = phase
+                        run.step(Kd_ @ E_in_K_, T.CLOSE, K_cmd=Kd_)
+                        kz.append(float(run.knife_pose()[2, 3]))
+                return keys[-1]
+
             for r in range(ntap):
                 if hist[-1] == 0:
                     break
+                if a.tap_tick:  # 11-28: 내리치기를 기록 틱(0.1 s) 경계에 맞춤 — 원래 판은 가장 세게 누르는 0.06 s 가 틱 사이에 끼어 10 Hz 행동으로는 안 나옴(reports/87 3절)
+                    while run.k % run.every != 0:  # 다음 틱 경계까지 칠 자리에서 기다림(틱 경계 = 기록·정책 목표 시각)
+                        run.phase = "aim"
+                        run.step(Kt @ E_in_K_, T.CLOSE, K_cmd=Kt)
+                    Kd = Kt.copy()
+                    Kd[2, 3] -= h0 + 0.005
+                    tick_seg(Kt, Kd, int(a.tap_tick_down), "tap_down")  # 기본 1 틱: 55 mm / 0.1 s = 0.55 m/s 명령(원래 판 최고 0.5 m/s)
+                    tip_now = run.knife_pose()[:3, :3] @ np.array([hl, 0.0, 0.0]) + run.knife_pose()[:3, 3]
+                    hits.append(round(1e3 * float(tip_now[2] - ZB), 2))
+                    vz_ = np.diff(np.array(kz[-12:])) / dt if len(kz) > 12 else np.zeros(1)
+                    extra.setdefault("tap_vz_min_mps", []).append(round(float(vz_.min()), 3))
+                    tick_seg(Kd, Kd, 1, "tap_hit")  # 한 틱 도마 5 mm 아래로 누름(원래 0.06 s)
+                    tick_seg(Kd, Kt, 5, "tap_up", ease=True)  # 0.5 s 에 되돌아감(원래 min-jerk 0.5 s)
+                    tick_seg(Kt, Kt, 1, "tap_up")  # 0.1 s 머묾(원래 0.15 s)
+                    hist.append(n_attached())
+                    continue
                 drop, z_off, t_ = h0 + 0.005, 0.0, 0.0
                 while z_off < drop:
                     t_ += dt
@@ -1746,7 +1874,7 @@ def main():
             if food_obj is None:
                 food_obj = FH.add_rigid(og, env.scene, [{"name": "food_whole", "usd": food_usd, "category": veg, "pos": pos0, "quat": q0}])[0]
                 if a.food_view == "mesh":  # 11-25 B5: 통 식재료 메쉬(칼질로 안 나눔)를 강체에 붙이고 볼록 껍질 그림은 숨김
-                    mdir, t_prep = prep_mesh(x_rest, food_meta(g0, g0["spacing"]), mesh_cache, a.mesh_tex, True, a.prep_python)
+                    mdir, t_prep = prep_mesh(x_rest, food_meta(g0, g0["spacing"], rest=False), mesh_cache, a.mesh_tex, True, a.prep_python)
                     v = new_view("food_whole_mesh", mdir)
                     v.bind_rigid_local(food_obj, {i_: pc_["V0"] - c_food for i_, pc_ in enumerate(v.pieces)})
                     FMV.hide_rigid_visuals(og.sim.stage, [food_obj])
@@ -1845,8 +1973,21 @@ def main():
     (out / "setup.json").write_text(json.dumps(setup_rec, indent=1, default=str))
     log = open(out / "episodes.jsonl", "a")
     g = g0
+    client = None
+    if a.task_kind == "policy":  # 11-28: 정책 서버에 붙음(서버는 scripts/cutting/adhesion_ablation/policy_server.py, lerobot 환경 — 먼저 띄워 둘 것)
+        import food_policy_eval as FPE
+        client = FPE.PolicyClient(a.policy_port)
+        try:
+            srv_info = client.info()
+        except Exception as _e:  # noqa: BLE001 - 팀원 서버는 info 를 모름
+            srv_info = {"error": f"{type(_e).__name__}: {_e}"}
+        print("[food_robot] 정책 서버:", json.dumps(srv_info, ensure_ascii=False, default=str)[:600], flush=True)
+        (out / "policy_server.json").write_text(json.dumps(srv_info, indent=1, ensure_ascii=False, default=str))
     for e in range(a.episodes):
         seed = a.seed0 + e
+        if a.skip_done and (out / f"ep_{seed:05d}.done").exists():  # 11-28: 끊긴 묶음 이어 하기
+            print(f"[food_robot] seed {seed}: 이미 끝남(--skip_done) — 건너뜀", flush=True)
+            continue
         look_ep = look_for(seed)  # 11-26 reports/81: 화면 겉모습(base 면 아무것도 안 함, 옮기기·떼기도 같은 겉모습)
         t_ep = time.time()
         if e > 0:
@@ -1877,7 +2018,12 @@ def main():
         above[2, 3] += 0.06
         T.move_knife(run, K_in_E, above, T.CLOSE, ang_speed=a.approach_ang_speed, settle=0.3, phase="home")
         T.move_knife(run, K_in_E, start, T.CLOSE, speed=0.05, ang_speed=a.approach_ang_speed, settle=0.3, phase="home")
-        coupling = PlanCoupling(sim, S, settle=0.0, linger=1.0, auto_cut=False)
+        coupling = PlanCoupling(sim, S, settle=0.0, linger=1.0, auto_cut=a.task_kind == "policy")
+        coupling.auto = a.task_kind == "policy"  # 11-28: 정책 평가는 경로가 없어 팀원 자동 칼질 시작 규칙
+        if a.rearm_ref_D is not None and g.get("FOOD_VAR"):  # 12-05: 굵은 오이에서 '다시 칼질 받는 문턱'이 기준 오이보다 높아지지 않게(--rearm_ref_D 도움말)
+            _D = float(g["FOOD_VAR"]["values"]["D"])
+            coupling.rearm_height = max(0.003, float(coupling.rearm_height) - max(0.0, _D - float(a.rearm_ref_D)))
+            print(f"[food_robot] 지름 {_D * 1e3:.1f} mm → 다시 칼질 문턱 윗면 + {coupling.rearm_height * 1e3:.1f} mm", flush=True)
         coupler = Coupler(coupling, knife.root_link.prim_path, apply_wrench=True)
         V, spacing, R0 = g["V"], g["spacing"], g["R0"]
         x0o = sim.x0 - off
@@ -1891,7 +2037,7 @@ def main():
         t_prep, n_warm = 0.0, 15
         if a.food_view == "mesh":  # 11-25 B5: 계획된 칼질 평면으로 미리 나눈 메쉬가 입자를 따라감
             x_mesh = (g["X_REST0"] if g.get("PLAN2") else (sim.x0 - off))
-            mdir, t_prep = prep_mesh(x_mesh, food_meta(g, spacing), mesh_cache, a.mesh_tex, False, a.prep_python)
+            mdir, t_prep = prep_mesh(x_mesh, food_meta(g, spacing, rest=(a.rest_view == "on")), mesh_cache, a.mesh_tex, False, a.prep_python)
             v = new_view(f"food_mesh_{e}", mdir)
             Wfs = np.array(run.world_from_sim, float)
             v.follow_particles(lambda sim=sim, W=Wfs: sim.positions() @ W[:3, :3].T + W[:3, 3], labels=lambda sim=sim: sim.pieces())
@@ -1930,8 +2076,29 @@ def main():
                 xr_ = np.asarray(g["X_REST0"], float)
                 x_hi = float(PLAN2["x_end"]) if PLAN2 else float(xr_[:, 0].max())
                 tgt_our = np.array([0.5 * (float(xr_[:, 0].min()) + x_hi), 0.0, 0.012, 1.0])
-                aim_overview((Wm @ tgt_our)[:3], [0.10, -0.30, 0.20])
+                if a.cut_cam is not None and g.get("plan_cuts"):  # 11-26 reports/83: 칼질 자리 가운데를 가까이서
+                    tgt_our[0] = float(np.mean([float(np.ravel(c)[0]) for c in g["plan_cuts"]]))
+                aim_overview((Wm @ tgt_our)[:3], list(a.cut_cam) if a.cut_cam is not None else [0.10, -0.30, 0.20])
                 vmark("cut_start")
+        if a.task_kind == "policy":  # 11-28: 정책 닫힌 고리 평가 — 칼 경로 대신 정책(food_policy_eval.py), 저장·치우기·칼 들기까지 거기서
+            import types
+            import food_handoff as FH
+            res = FPE.run_policy_episode(types.SimpleNamespace(
+                a=a, out=out, seed=seed, e=e, g=g, sim=sim, fixes=fixes, off=off, Wm=Wm, Woff=Woff, S=S, coupling=coupling, coupler=coupler,
+                gate=gate, K_in_E=K_in_E, run=run, arm=arm, robot=robot, knife=knife, knife_geo=knife_geo, env=env, og=og, T=T, P=P, FH=FH,
+                FMV=FMV, glue_after_cut=glue_after_cut, piece_points=piece_points, albedo=albedo, spacing=spacing, look_ep=look_ep, wet=wet,
+                t_ep=t_ep, settle_end=settle_end, frames=frames, adh=adh, TABLE_H=TABLE_H, BOARD_T=BOARD_T, ZB=ZB, slice_report=slice_report,
+                col_thickness=col_thickness, client=client, food_argv=food_argv,
+                task=a.task or f"slice the {args_f.veg.replace('_', ' ')} into {g['gmeta'].get('plan_mm')[0]:g} mm slices",
+                grasp_fn=lambda: grasp_knife_geo(T, run, knife, robot, arm, knife_geo, canonical=a.knife_grasp == "canonical")))
+            K_in_E = res["K_in_E"]
+            E_in_K = np.linalg.inv(K_in_E)
+            log.write(json.dumps({"seed": seed, "mode": "policy", "outcome": res["outcome"]}, default=float) + "\n")
+            log.flush()
+            del coupling, coupler
+            g = None
+            gc.collect()
+            continue
         import dataclasses
         k_phys = 0
         fz = fy = 0.0
@@ -1972,6 +2139,12 @@ def main():
                     knife_zmin[_kk] = min(knife_zmin.get(_kk, 1.0), _zk)
             if row.get("advanced"):
                 fz, fy = float(row.get("fz", 0.0)), float(row.get("fy", 0.0))
+            if coupler.blown or not (math.isfinite(fz) and math.isfinite(fy)):
+                # 11-28 reports/87 시험 2 seed 3: 솔버가 터지면(힘 NaN·결합기 blown) 이 판은 실패로 적고 끝냄.
+                # 전에는 NaN 이 ForceGate 평균에 들어가 경로 포인터가 NaN → int() 오류로 실행 전체가 멈췄음.
+                coupler.blown = True
+                print(f"  [솔버 터짐] t {fol.t_ms * 1e-3:.2f} s 줄 {fol.s:.0f} {run.phase} Fz {fz} — 이 판은 실패(sim_blown)로 적고 다음 판으로", flush=True)
+                break
             fol.after(crossed, fz, fy)
             if fixes is not None:
                 last = any(j + 1 >= fol.n or PH[j + 1] != PH[j] for j in crossed)
@@ -2026,7 +2199,8 @@ def main():
              "pos_err_mm_median": round(float(np.median([r_.get("pos_err_mm", 0.0) for r_ in rows])) if rows else 0.0, 3),
              "physics_steps": len(rows), "ticks": len(run.rec), "plan_time_s": round(fol.t_ms * 1e-3, 3),
              "force_cap_N": cap, "wet": wet, "shift_m": shift.tolist(), "yaw_deg": math.degrees(yaw_w), "cuts": cuts,
-             "wall_s": round(time.time() - t_ep, 1), "fast3": bool(a.fast3)}
+             "wall_s": round(time.time() - t_ep, 1), "fast3": bool(a.fast3),
+             "food_variation": g.get("FOOD_VAR")}  # 11-27 reports/84: --vary_food 로 뽑은 크기·모양·단단함(z 포함), 없으면 None
         _phys = float(sum(r_.get("step_wall_s", 0.0) for r_ in rows))
         _mpm = float(sum(r_.get("mpm_wall_s", 0.0) or 0.0 for r_ in rows))
         _cap, _ncap, _wide, _nwide = run.t_cap - tm0[0], run.n_cap - tm0[1], run.t_wide - tm0[2], run.n_wide - tm0[3]
@@ -2105,7 +2279,9 @@ def main():
                     (out / "frames").mkdir(exist_ok=True)
                     imageio.imwrite(out / "frames" / f"ep{seed:05d}_{n_}_{i_:03d}.png", R[i_][n_])
         objs, recs, glued, mon, K_conv = [], [], [], None, None
-        if a.to_rigid:  # 단계 C1: 썬 조각 → PhysX 강체(조각 옮기기 과제의 시작 상태)
+        if a.to_rigid and coupler.blown:  # 11-28: 터진 판은 입자가 NaN 이라 강체로 못 넘김 — 떼기·옮기기 없이 다음 판으로(merge 는 cut_fail 로 뺌)
+            print(f"[food_robot] seed {seed}: 솔버가 터져 강체 넘기기·떼기를 건너뜀", flush=True)
+        if a.to_rigid and not coupler.blown:  # 단계 C1: 썬 조각 → PhysX 강체(조각 옮기기 과제의 시작 상태)
             import food_handoff as FH
             if run.points is not None:
                 run.points.points.GetPrim().SetActive(False)
@@ -2123,7 +2299,7 @@ def main():
             K_conv = run.knife_pose()
             stuck, glued, mon = glue_after_cut(objs, recs, wet, args_f)  # 11-25 reports/77: 칼에 붙은 편은 강체로도 붙여 둠
             unstick_rec = None
-            if glued and a.unstick != "off" and a.task_kind == "move":
+            if glued and a.unstick != "off" and a.task_kind in ("move", "cut_unstick"):  # 11-28: 접착 실험 데이터도 떼기까지
                 unstick_rec = do_unstick(objs, recs, glued, seed, e, args_f.veg, K_in_E, mon)  # 과제 ④: 접시 위에서 털기(기록)
             else:
                 up = run.knife_pose()
@@ -2199,7 +2375,10 @@ def main():
             E_in_K = np.linalg.inv(K_in_E)
             if mrec is None:
                 print(f"[food_robot] move seed {seed}: 옮길 조각을 못 고름(위 줄)", flush=True)
-        elif a.to_rigid and objs:  # 확인만(과제 ③ 아님): 다음 에피소드 전에 강체 조각을 치움
+        elif a.to_rigid and objs:  # 확인만(과제 ③ 아님)·cut_unstick: 다음 에피소드 전에 강체 조각을 치움
+            if glued:  # 11-28: 남은 접착 이음을 먼저 끔(이음이 남은 채 조각을 지우지 않게 — move 쪽과 같은 순서)
+                FH.unglue(og, glued)
+            run.post_step = None
             if run.food_view is not None:
                 run.food_view.hide()
                 run.food_view = None
@@ -2212,6 +2391,8 @@ def main():
         up = run.knife_pose()
         up[2, 3] += 0.08
         T.move_knife(run, K_in_E, up, T.CLOSE, speed=0.10, settle=0.2, phase="lift")
+        if a.task_kind == "cut_unstick" or a.skip_done:  # 11-28: 이 seed 다 끝남(--skip_done 이 건너뜀)
+            (out / f"ep_{seed:05d}.done").write_text(time.strftime("%Y-%m-%d %H:%M:%S"))
         del coupling, coupler
         g = None
         gc.collect()

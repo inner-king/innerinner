@@ -193,14 +193,24 @@ def carrot_colors(R, depth, skin, sec):
     return srgb(mix(col, sk, w))
 
 
-def zucchini_colors(R, depth, skin, sec):
-    """애호박(주키니, 11-12): 단면 = 옅은 크림색 과육 + 껍질 안쪽 1.5mm 연두 층 + 가운데 조금 반투명한 씨 자리(세 갈래, 작은 흰 씨).
-    껍질 = 짙은 초록 + 옅은 세로 줄 + 연두 반점. 색은 흔한 주키니 사진 어림(측정 아님)."""
+# 11-28 사용자 결정("바꿔 줘"): 애호박 겉색을 한국 애호박(인큐애호박)처럼 노란빛 연두로. 옛 판(11-12~11-27, 서양 주키니 짙은 녹색)은 "zucchini".
+#   색은 위키미디어 공용 애호박 사진 넷에서 잰 값(흰 접시로 보정한 반사색 약 0.36·0.48·0.14 = 그늘 포함 가운데값 → 조금 밝게)의 어림 — reports/86.
+ZUCCHINI_STYLE = "aehobak"
+
+
+def zucchini_colors(R, depth, skin, sec, style=None):
+    """애호박(11-12, 11-28 한국 애호박 색): 단면 = 옅은 크림색 과육 + 껍질 안쪽 1.5mm 연두 층 + 가운데 조금 반투명한 씨 자리(세 갈래, 작은 흰 씨).
+    껍질(style "aehobak", 기본) = 노란빛 연두 + 세로로 길쭉한 흰 잔줄 + 흰 잔점 + 넓은 얼룩(조금 짙게) — 사진에서 잰 색 어림.
+    style "zucchini" = 11-27 까지의 서양 주키니(짙은 초록 + 옅은 세로 줄 + 연두 반점, 흔한 주키니 사진 어림)."""
+    style = style or ZUCCHINI_STYLE
     rho, th = sec.coords(R)
     x = R[:, 0]
     rad = sec.radius(x)
     n1, n2 = vnoise(R, 0.004), vnoise(R + 0.37, 0.0011)
-    col = mix([0.95, 0.95, 0.84], [0.92, 0.94, 0.78], smoothstep(0.6, 0.95, rho))
+    if style == "aehobak":  # 썬 애호박 사진의 속살: 크림빛 연두(따뜻한 조명에서 0.75·0.78·0.62) → 옛 판보다 조금 노랗게
+        col = mix([0.94, 0.95, 0.80], [0.90, 0.93, 0.72], smoothstep(0.6, 0.95, rho))
+    else:
+        col = mix([0.95, 0.95, 0.84], [0.92, 0.94, 0.78], smoothstep(0.6, 0.95, rho))
     col = col * (1 + 0.015 * n1 + 0.012 * n2)[:, None]
     a0 = 0.4 + 0.2 * np.sin(x / 0.04)
     edge = 0.42 + 0.04 * np.cos(3 * (th - a0)) + 0.025 * n1
@@ -224,13 +234,25 @@ def zucchini_colors(R, depth, skin, sec):
                 col = mix(col, [0.97, 0.96, 0.88], smoothstep(1.0, 0.4, e) * 0.75)
     # 껍질 바로 안쪽 연두 층과 짙은 테두리. 겉면 점(skin=1)은 처음 겉면이라 깊이가 0 이므로, 토막 끝면에서는 반지름 쪽 깊이로 잰다
     dep = np.where(skin > 0.5, np.maximum((1 - rho) * rad, 0.0), depth)
-    col = mix(col, [0.60, 0.76, 0.40], smoothstep(0.0022, 0.0004, dep + 0.0003 * n1) * 0.85)
     w_rim = smoothstep(0.0007, 0.0003, dep + 0.0002 * n2) * 0.9
-    stripe = smoothstep(0.55, 0.95, np.cos(14 * th + 0.8 * vnoise(R + 0.9, 0.015)))
-    speck = smoothstep(0.55, 0.85, vnoise(R + 2.3, 0.0011))
-    sk = mix([0.09, 0.22, 0.08], [0.20, 0.36, 0.14], stripe * 0.35)
-    sk = mix(sk, [0.45, 0.58, 0.30], speck * 0.55)
-    sk = sk * (1 + 0.07 * n2)[:, None]
+    if style == "aehobak":
+        col = mix(col, [0.62, 0.77, 0.38], smoothstep(0.0022, 0.0004, dep + 0.0003 * n1) * 0.85)
+        blot = smoothstep(0.35, 0.85, vnoise(R + 1.7, 0.010))  # 넓은 얼룩(조금 짙은 초록)
+        fleck = smoothstep(0.55, 0.85, vnoise(R * np.array([0.25, 1.0, 1.0]) + 3.1, 0.0016))  # 길이 방향으로 4배 길쭉한 흰 잔줄
+        speck = smoothstep(0.62, 0.86, vnoise(R + 2.3, 0.0008))  # 흰 잔점
+        # 기본: 사진2 흰 접시 보정 반사색(0.36·0.48·0.14) 둘레 + 사진3(가게 인큐애호박)처럼 조금 푸르게. 11-28 첫 값(0.42·0.60·0.21)은
+        #   OmniGibson 장면에서 흰 도마 대비 밝기 비(선형 초록) 0.48~0.53 으로 사진2(0.23)의 2배 — 형광 연두처럼 보여 낮춤(reports/86 3절)
+        sk = mix([0.34, 0.50, 0.20], [0.26, 0.40, 0.14], blot * 0.4)
+        sk = mix(sk, [0.48, 0.62, 0.31], fleck * 0.55)
+        sk = mix(sk, [0.62, 0.72, 0.45], speck * 0.6)
+        sk = sk * (1 + 0.05 * n2)[:, None]
+    else:
+        col = mix(col, [0.60, 0.76, 0.40], smoothstep(0.0022, 0.0004, dep + 0.0003 * n1) * 0.85)
+        stripe = smoothstep(0.55, 0.95, np.cos(14 * th + 0.8 * vnoise(R + 0.9, 0.015)))
+        speck = smoothstep(0.55, 0.85, vnoise(R + 2.3, 0.0011))
+        sk = mix([0.09, 0.22, 0.08], [0.20, 0.36, 0.14], stripe * 0.35)
+        sk = mix(sk, [0.45, 0.58, 0.30], speck * 0.55)
+        sk = sk * (1 + 0.07 * n2)[:, None]
     w = np.maximum(smoothstep(0.30, 0.65, skin), w_rim)
     w = w * (1 - smoothstep(0.90, 0.82, rho))  # 토막 끝면(처음부터 잘린 면, 반지름 안쪽)은 껍질 아닌 단면 색
     return srgb(mix(col, sk, w))
@@ -351,6 +373,9 @@ def _new_food_colors(cat, R, depth, skin, base_skin, base_flesh):
         root = smoothstep(0.0108, 0.0118, x)
         flesh = mix(flesh, [0.70, 0.60, 0.40], root * 0.8)
         sk = mix(sk, [0.70, 0.60, 0.40], root * 0.8)
+    elif cat == "tofu_block":  # 11-27 두부(reports/84): 속은 고운 알갱이 결(작은 잡음), 겉은 틀에 눌린 매끈한 막이라 조금만 누렇게
+        flesh = np.asarray(base_flesh, float)[None] * (1 + 0.012 * n1 + 0.02 * vnoise(R + 7.1, 0.0004))[:, None]
+        w_skin = w_skin * 0.5
     elif cat in ("luncheon_block", "sausage_cased"):  # 다진 고기 + 작은 지방 점
         flesh = mix(flesh, [0.97, 0.88, 0.84], smoothstep(0.70, 0.85, vnoise(R + 4.2, 0.0007)) * 0.7)
         if cat == "luncheon_block":
@@ -361,7 +386,7 @@ def _new_food_colors(cat, R, depth, skin, base_skin, base_flesh):
 
 
 NEW_FOOD_CATS = ("garlic_clove", "onion_half", "green_onion_white", "luncheon_block", "sausage_cased", "pork_loin_block",
-                 "green_onion_v2", "pork_slab", "green_onion_v3", "pork_slab10")
+                 "green_onion_v2", "pork_slab", "green_onion_v3", "pork_slab10", "tofu_block")
 
 
 def veg_color_fn(cat, x_rest, p, base_skin=None, base_flesh=None):
@@ -462,7 +487,10 @@ def fold_torn(V, nb, w, keep, P):
     if (~has).any():
         from scipy.spatial import cKDTree
         kp = np.flatnonzero(keep)
-        tgt[~has] = P[kp[cKDTree(P[kp]).query(V[torn][~has])[1]]]
+        if kp.size:
+            tgt[~has] = P[kp[cKDTree(P[kp]).query(V[torn][~has])[1]]]
+        else:  # 11-28 reports/87 시험 2: 남은 입자가 하나도 없으면(조각 전체가 찢긴 쪽) 접지 않고 그 자리 — 빈 cKDTree 질의가 IndexError 로 실행을 멈췄음
+            tgt[~has] = V[torn][~has]
     V = V.copy()
     V[torn] = tgt
     return V

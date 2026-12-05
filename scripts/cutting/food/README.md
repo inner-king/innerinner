@@ -6,8 +6,13 @@ cutting solver in `simfoundry/cutting/mpm.py` in the same process. The episodes 
 `scripts/cutting/tofu_policy_episodes.py` and convert to LeRobot with `scripts/cutting/policy/npz_to_lerobot.py`.
 
 Code comments and help texts are in Korean (they come from the author's research repository); this README is the English entry point.
-What was done and why, with the results (more foods, knife adhesion, the knife force cap, unsticking slices from the knife), is in Korean in
+What was done and why, with the results (more foods, knife adhesion, the knife force cap, unsticking slices from the knife,
+per-episode food variation, the knife-adhesion learning experiment), is in Korean in
 [docs/FOOD_CUTTING_PROGRESS_ko.md](../../../docs/FOOD_CUTTING_PROGRESS_ko.md).
+
+**Running now (2026-12-05 to 12-06):** the six SmolVLA policies of the knife-adhesion experiment are evaluated closed-loop in test
+scenes they were not trained on (cucumber diameter, front camera pose, wider cucumber position and yaw; 90 episodes).
+Scripts in [../adhesion_ablation/](../adhesion_ablation/README.md), explanation in section 8 of the Korean document.
 
 ## What is in the branch
 
@@ -22,6 +27,8 @@ What was done and why, with the results (more foods, knife adhesion, the knife f
 | `food_mesh_prep.py`, `food_mesh_lib.py`, `food_mesh_view.py` | The food drawn as meshes (skin colours, cut-face textures) that follow the particles, then the rigid pieces |
 | `food_look.py`, `make_look_textures.py` | Scene looks: `--look real` (white plastic board, granite counter, tiled walls, ceiling light with shadows, an indoor photo dome) and `--look random` (boards, counters, walls, lights, dome and front camera drawn per episode). Rendering only |
 | `make_veg_meshes.py`, `veg_shape_prep.py`, `make_food_shapes.py`, `food_regions.py` | Food shapes (analytic, no scans) and the tough regions of raw pork |
+| `food_variation.py` | Per-episode size, shape and stiffness of the same food (tofu, cucumber, zucchini): centre × (1 + CV·z), z a normal cut at ±2. Writes the shape files and, for cucumber and zucchini, a render-only rest of the whole vegetable (`--rest_view`). Called by the runner with `--vary_food` |
+| `food_policy_eval.py` | Closed-loop policy evaluation (`--task_kind policy`): a policy server sends the next hand pose every 0.1 s, the knife phases are re-derived from the motion, pieces go to PhysX when the cutting is done, and the episode is judged like the expert ones |
 | `../policy/food_npz_to_lerobot.py` | The LeRobot converter with our task sentences and an optional 10th action column for the gripper (`--gripper_action`) |
 
 ## Set-up
@@ -70,7 +77,11 @@ Food arguments that differ from the cucumber line: zucchini `--wet 1.004 --Gc 12
 green onion `--dx 0.00125 --region_E_mul 0.4 --region_xmin 0.016`, luncheon `--plan 5,5,5,5`, sausage `--plan 5,5,5,5`
 (casing defaults on), raw pork `--wet 0.5 --knife_friction 0.5` (tough bottom layer defaults on).
 Tasks: `cut` (cut only), `move` (cut, then unstick slices from the knife — `--unstick tap` by default — and move a piece),
-`place` (put the whole food on the board). Speed: about 7–13 min per cut episode on an 8 GB laptop GPU.
+`place` (put the whole food on the board), `cut_unstick` (cut, then knock stuck slices off on the board — the demonstrations of the
+adhesion experiment), `policy` (a trained policy drives the knife; start the policy server first, see `../adhesion_ablation/`).
+Food variation: `--vary_food [--vary_scale 1] [--vary_fix E=0,sag=0]` with `--veg tofu|cucumber|zucchini` (tofu uses the teammate
+`FIRM_TOFU` material on a rounded box). Test-scene options of the policy runs: `--cam_jitter DPOS DLOOK` (front camera pose per episode),
+`--rearm_ref_D 0.030` (with `--vary_food`, measure the coupler's re-arm and hand-off heights from a 30 mm cucumber top). Speed: about 7–13 min per cut episode on an 8 GB laptop GPU.
 
 ## Checks done for this branch
 
@@ -79,10 +90,14 @@ Tasks: `cut` (cut only), `move` (cut, then unstick slices from the knife — `--
   (The board contact option was on by default in the author's copy; it is off here and `warp_fixes.py` turns it on.)
 - `tests/test_subgrid_blade_faces.py` calls `_grid_update` directly; the new arguments are passed with their off values.
 - New `tests/test_food_cutting_tools.py` (CPU): slice thickness judge, thickness plans, the gripper column, looks, force cap, hull fallback.
+- 2026-12-05 update: `tests/test_food_adhesion_ablation.py` (CPU): food variation draws, the knife phase tracker of the policy runs,
+  the state/action encoding. The solver (`mpm.py`) is unchanged since the first push. The runner code is the one that produced the
+  author's results; on this branch it was syntax- and CPU-tested only (the GPU was busy with the running evaluation).
 - Food mesh pieces made with `food_mesh_lib.py` are identical to the original renderer's.
 
 ## Known limits
 
 - The knife is held by assisted grasping with its gravity off (as in the tofu runner); the food is held by an invisible box in the solver.
 - Raw pork move fails when the chooser picks a lying slice; garlic pieces are too low for this gripper.
-- Look values are first guesses from a kitchen video; tofu is not among the ten foods yet.
+- Look values are first guesses from a kitchen video. Tofu runs only through `--vary_food` (not among the ten foods of the first push).
+- Cucumber diameter and tofu size centres of `food_variation.py` are assumptions until real food is measured.

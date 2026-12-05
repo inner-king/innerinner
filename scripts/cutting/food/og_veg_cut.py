@@ -1,6 +1,6 @@
 """OmniGibson 장면 안에서 팀원 Warp MPM 솔버로 채소를 써는 영상 (2026-11-13, reports/35).
 
-  OMNIGIBSON_HEADLESS=1 OMNIGIBSON_DATA_PATH=$HOME/innerinner/deps/BEHAVIOR-1K/datasets \\
+  OMNIGIBSON_HEADLESS=1 OMNIGIBSON_DATA_PATH=$PWD/deps/BEHAVIOR-1K/datasets \\
   PYTHONPATH=$PWD python scripts/cutting/food/og_veg_cut.py \\
       --veg cucumber --out reports/35_og_veg_cut/cucumber
 
@@ -36,7 +36,7 @@ VEG = {  # 우리 data/veg/meshes 와 같은 크기. 손 상자 = scripts/veg/ru
                      genesis="reports/33_veg_cut_adhesion/adhesion/T4_cucumber_off", skin=(0.10, 0.24, 0.08),
                      flesh_in=(0.92, 0.92, 0.80), flesh_out=(0.80, 0.86, 0.55)),
     "zucchini": dict(L=0.072, r0=0.018, r1=0.018, material="zucchini", hold=(-0.0135, 0, 0.046, 0.045, 0.045, 0.020),
-                     genesis="reports/33_veg_cut_adhesion/adhesion/T4_zucchini_strong", skin=(0.12, 0.28, 0.10),
+                     genesis="reports/33_veg_cut_adhesion/adhesion/T4_zucchini_strong", skin=(0.34, 0.50, 0.20),  # 11-28 한국 애호박 연두(옛 0.12·0.28·0.10)
                      flesh_in=(0.95, 0.94, 0.82), flesh_out=(0.86, 0.90, 0.66)),
     "carrot": dict(L=0.076, r0=0.0145, r1=0.0105, material="carrot", hold=(-0.0135, 0, 0.040, 0.049, 0.040, 0.020),
                    genesis="reports/33_veg_cut_adhesion/adhesion/T4_carrot_strong", skin=(0.85, 0.42, 0.10),
@@ -53,6 +53,10 @@ _NEW = dict(genesis="reports/33_veg_cut_adhesion/adhesion/T4_cucumber_off", skin
             flesh_out=(0.92, 0.92, 0.86))
 for _k, _h in (("garlic", 0.010), ("onion", 0.028), ("green_onion", 0.020), ("luncheon", 0.030), ("sausage", 0.022), ("pork", 0.030)):
     VEG[_k] = dict(_NEW, L=0.05, r0=_h / 2, r1=_h / 2, material=_k, hold=(-0.0135, 0, _h + 0.010, 0.04, 0.04, 0.020))
+# 11-27 두부(reports/84): 재료 = 팀원 FIRM_TOFU 그대로(E 26.4 kPa, ν 0.40, ρ 1060, G_c 3, 이완 E/4·2 s, 인장 E/10, 칼 마찰 0.3).
+#   모양은 늘 --shape(scripts/cutting/food/food_variation.py 가 만든 둥근 모서리 상자, 크기·단단함을 에피소드마다 뽑으면 --E·--Gc·--rho·--relaxed_E 도).
+VEG["tofu"] = dict(_NEW, L=0.08, r0=0.015, r1=0.015, material="firm_tofu", hold=(-0.0135, 0, 0.040, 0.04, 0.04, 0.020),
+                   skin=(0.92, 0.89, 0.78), flesh_in=(0.96, 0.94, 0.86), flesh_out=(0.95, 0.93, 0.84))
 # 재료(팀원 SoftSolidMaterial 필드). base 의 나머지(판 마찰 0.5·조각끼리 마찰 0.3·시작 균열 2 mm)는 그대로.
 NEW_MATS = {
     # 마늘: E = 2.8~15.5 MPa 의 기하 평균(시험법 차이 큼), ρ 실측 1,109~1,146, G_c 가정(감자 300·당근 389 사이), 마찰 = 팀원 당근 대체값
@@ -242,7 +246,7 @@ ap.add_argument("--pair_adh_face_cos", type=float, default=0.0,
                 help="> 0 이면 맞닿음 방향이 칼 평면 법선과 이 cos 이상인 곳(젖은 단면끼리)만 붙임 — 껍질 테두리끼리는 뺌. 0 = 모든 맞닿음")
 ap.add_argument("--pair_adh_gap", type=float, default=None, help="--pair_adh 닿음 판정 거리 [칸] (기본 = --gap_contact 값)")
 ap.add_argument("--shape", default=None,
-                help="실제 모양: scripts/cutting/food/veg_shape_prep.py 결과 앞부분 경로(예 data/veg/shapes/cucumber_k40). 주면 원기둥 대신 그 메쉬 안을 입자로 채움")
+                help="실제 모양: scripts/cutting/food/veg_shape_prep.py 결과 앞부분 경로(예 Data/food/shapes/cucumber_k40). 주면 원기둥 대신 그 메쉬 안을 입자로 채움")
 ap.add_argument("--planks", action="store_true", help="--shape 의 편 경계(plank_edges)로 처음부터 조각을 나눔(채썰기 시연: 편을 모아 세운 것)")
 ap.add_argument("--no_layers", action="store_true", help="11-20: --shape json 의 겹(layers)을 무시하고 한 덩어리로(양파·대파 비교용)")
 ap.add_argument("--shell_E", type=float, default=None,
@@ -282,6 +286,8 @@ ap.add_argument("--no_tearing", action="store_true",
 ap.add_argument("--saw_amp", type=float, default=None,
                 help="11-20: 칼질(cut) 동안 칼을 날 방향(y)으로 밀고 당기는 진폭 [m](0 이면 수직 누르기만). 기본 0(생 돼지는 0.010)")
 ap.add_argument("--saw_hz", type=float, default=None, help="11-20: 밀고 당기기 빈도 [Hz]. 기본 1.5(생 돼지는 2.0)")
+ap.add_argument("--saw_from", type=int, default=0,
+                help="11-26 4차 피드백 영상: 밀며 썰기(--saw_amp)를 이 번째 칼질(0 부터)부터만 켬. 앞 칼질은 수직 누르기만 (예: --plan 5,10 --saw_from 1 = 첫 칼질은 눌러 보다 힘 한계에 멈추면 칼을 빼고, 둘째 칼질은 밀며 썰기). 기본 0 = 모든 칼질(지금과 같음)")
 ap.add_argument("--force_cap", default="none",
                 help="11-24 reports/65: 칼 힘 한계. 숫자 [N] 또는 elrobot_console(12.1)·elrobot_motor(18.6)·none(기본, 지금과 똑같이 돎). "
                      "칼질(cut) 중 위쪽 힘이 한계에 다가가면 그 1 ms 는 덜 내려가고 넘으면 멈춤(scripts/cutting/food/force_cap.py). "
@@ -458,7 +464,7 @@ if args.plan:
             Qg[_iw, 1] += _yc[-1] * (1 - (np.arange(len(_iw)) + 1) / len(_iw))
 
     if args.saw_amp > 0:
-        _add_saw(range(len(plan_cuts)))
+        _add_saw(range(args.saw_from, len(plan_cuts)))  # 11-26: --saw_from 앞 칼질은 누르기만
     if args.pull_check:  # 11-21 reports/60 확인 동작: 칼은 마지막 자리 위에 든 채로, 손이 덩이를 -x 로 끔
         if args.hold_mode != "press":
             raise SystemExit("--pull_check 는 --hold_mode press 에서만")

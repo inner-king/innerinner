@@ -11,6 +11,8 @@
 - 나오는 것: <out>/mesh.npz(조각별 입자 번호·처음 자리·꼭짓점 이웃 가중치, 부분별 꼭짓점·삼각형·색 또는 uv), mesh.json(부분 목록·질감 이름·걸린 시간),
   tex/*.png(단면 질감). 프레임마다의 변형은 그리는 쪽(food_mesh_view.FoodMesh)이 한다.
 - --no_cuts: 칼질 평면으로 나누지 않음(놓기 과제의 통 식재료).
+- 11-27 저녁: meta 에 "rest"(food_variation.build_rest — 화면 전용 나머지 채소)가 있으면 그 메쉬에 토막 껍질과 같은 색을 칠해
+  mesh.npz 에 rest_V·rest_F·rest_C(꼭지 포함 한 메쉬) + rest_anchor·rest_Xr(따라갈 입자 = 토막 뒤 6 mm)로 넣는다.
 """
 import argparse
 import json
@@ -24,7 +26,86 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import food_mesh_lib as rs  # noqa: E402  (render_surface.py 에서 메쉬 나누기·질감 부분만 뗀 것)
 
-VERSION = 1  # 메쉬 만드는 방법이 바뀌면 올림(실행기 캐시 열쇠에 들어감)
+VERSION = 2  # 메쉬 만드는 방법이 바뀌면 올림(실행기 캐시 열쇠에 들어감). 2 = 11-27 화면 전용 나머지 채소(meta "rest")
+
+
+class RodSection:
+    """11-27 나머지 채소 색칠용 단면 좌표(render_surface.Section 대신): 휜 가운데선(원호)을 식으로 알고 있으므로 점마다 정확한
+    (rho, theta) 를 준다. Section 은 x 칸마다 입자 범위로 재서 먼 끝 둥근 부분에서 반지름을 크게 잡아(rho < 0.9) 애호박 껍질이
+    과육 색이 됐다. theta 는 Section 과 같은 약속(옆 = 실제 +y, 위 = +z, atan2(위, 옆)) → 토막 껍질 무늬와 이음매에서 이어진다."""
+
+    def __init__(self, rod, z_lift=0.0):
+        self.R, self.Rb = float(rod["R"]), (float(rod["Rb"]) if rod.get("Rb") else np.inf)
+        self.sgn, self.shift = float(rod["sgn"]), np.asarray(rod["shift"], float) + np.array([0.0, 0.0, float(z_lift)])
+        self.u1, self.Lc, self.ridges = float(rod["u1"]), float(rod["Lc"]), [tuple(r) for r in rod.get("ridges", [])]
+
+    def _local(self, P):
+        Q = np.asarray(P, float) - self.shift
+        Q[:, 1] *= self.sgn  # 굽히기 전 좌표(굽음 +y)
+        if np.isfinite(self.Rb):
+            rad = np.hypot(Q[:, 0], self.Rb - Q[:, 1])
+            u, ly = self.Rb * np.arctan2(Q[:, 0], self.Rb - Q[:, 1]), self.Rb - rad
+        else:
+            u, ly = Q[:, 0], Q[:, 1]
+        return u, ly, Q[:, 2] - self.R
+
+    def coords(self, P):
+        u, ly, lz = self._local(P)
+        th_c = np.arctan2(lz, ly)
+        rr = self.R * (1 + sum(a * np.cos(m * th_c + p) for m, a, p in self.ridges))
+        d = u + self.u1  # 먼 끝에서 가운데선 따라 거리
+        f = np.where(d < self.Lc, np.sqrt(np.clip(1 - (1 - d / self.Lc) ** 2, 1e-6, 1.0)), 1.0)
+        return np.hypot(ly, lz) / (rr * f), np.arctan2(lz, self.sgn * ly)
+
+    def radius(self, x):
+        return np.full(np.shape(x), self.R)
+
+
+def rest_parts(meta, x_rest, p):
+    """11-27 화면 전용 나머지 채소(meta "rest" = food_variation.build_rest 결과) → 꼭짓점·삼각형·색 + 따라갈 입자(토막 뒤 6 mm).
+    색은 토막 껍질과 같은 함수(오이 = cucumber_colors + 돌기, 애호박 = zucchini_colors)를 RodSection 으로. 꼭지는 따로 칠함."""
+    import trimesh
+
+    R = meta.get("rest")
+    if not R:
+        return None
+    zl = float(meta.get("z_lift", 0.0))
+    body = trimesh.load(R["body"], force="mesh", process=False)
+    V = np.asarray(body.vertices, float) + np.array([0.0, 0.0, zl])
+    F = np.asarray(body.faces, np.int64)
+    sec = RodSection(R["rod"], zl)
+    cat = meta.get("category", meta.get("veg", "cucumber"))
+    n = len(V)
+    zero, one = np.zeros(n), np.ones(n)
+    seam = float(R["seam_x"])
+    if cat == "zucchini":
+        C = rs.zucchini_colors(V, zero, one, sec)
+    elif cat == "cucumber":
+        C = rs.cucumber_colors(V, zero, one, sec, None, None)
+        nrm = trimesh.Trimesh(V, F, process=False).vertex_normals
+        V = V + nrm * (rs.cucumber_bumps(V, sec) * (np.abs(V[:, 0] - seam) > 0.0006))[:, None]  # 토막처럼 이음매 0.6 mm 안은 안 밂
+    else:
+        cols = meta.get("colors") or {}
+        C = rs.generic_colors(V, zero, one, np.array(cols.get("skin", [0.18, 0.37, 0.24])), np.array(cols.get("flesh", [0.78, 0.84, 0.72])))
+    Vs_l, Fs_l, Cs_l = [V], [F], [np.clip(C, 0, 1)]
+    if R.get("stem") and Path(R["stem"]).exists():
+        st = trimesh.load(R["stem"], force="mesh", process=False)
+        Vs = np.asarray(st.vertices, float) + np.array([0.0, 0.0, zl])
+        Fs = np.asarray(st.faces, np.int64)
+        ax = R["stem_axis"]
+        dr = np.asarray(ax["dir"], float)
+        along = (Vs - (np.asarray(ax["p0"], float) + [0.0, 0.0, zl])) @ dr
+        nrm = trimesh.Trimesh(Vs, Fs, process=False).vertex_normals
+        tip = (along > float(ax["length"]) - 1e-4) & (nrm @ dr > 0.6)  # 잘린 꼭지 끝면
+        Cs = np.asarray(R["stem_color"], float)[None] * (1 + 0.07 * rs.vnoise(Vs, 0.0015) + 0.04 * rs.vnoise(Vs + 0.5, 0.0005))[:, None]
+        Cs[tip] = np.asarray(R["stem_tip_color"], float)
+        Vs_l.append(Vs)
+        Fs_l.append(Fs + sum(len(v_) for v_ in Vs_l[:-1]))
+        Cs_l.append(np.clip(Cs, 0, 1))
+    idx = np.flatnonzero(x_rest[:, 0] < seam + 0.006)  # 토막 뒤 6 mm(손 상자가 잡아 거의 안 움직임)
+    if len(idx) < 100:
+        idx = np.argsort(x_rest[:, 0])[:100]
+    return dict(V=np.concatenate(Vs_l), F=np.concatenate(Fs_l), C=np.concatenate(Cs_l), idx=idx, Xr=x_rest[idx])
 
 
 def plane_splits(meta):
@@ -76,8 +157,8 @@ def build(x_rest, meta, tex_px=512, cuts=True):
     return pieces, m
 
 
-def save(out, pieces, meta_used, info_extra):
-    """mesh_export._export 의 '실제 모양' 길과 같은 꼴(껍질 = 꼭짓점 색 skin_vc, 단면 = 질감 cap)."""
+def save(out, pieces, meta_used, info_extra, rest=None):
+    """mesh_export._export 의 '실제 모양' 길과 같은 꼴(껍질 = 꼭짓점 색 skin_vc, 단면 = 질감 cap). rest = rest_parts() 결과(11-27)."""
     (out / "tex").mkdir(parents=True, exist_ok=True)
     A, info = {}, dict(info_extra, pieces=[])
     for i, pc in enumerate(pieces):
@@ -96,8 +177,14 @@ def save(out, pieces, meta_used, info_extra):
             off += n0
         info["pieces"].append(parts)
     info["pre_splits"] = meta_used["pre_splits"]
+    if rest is not None:
+        A["rest_V"], A["rest_F"], A["rest_C"] = rest["V"].astype(np.float32), rest["F"].astype(np.int32), rest["C"].astype(np.float32)
+        A["rest_anchor"], A["rest_Xr"] = rest["idx"].astype(np.int32), rest["Xr"].astype(np.float32)
+        info["rest"] = dict(vertices=int(len(rest["V"])), triangles=int(len(rest["F"])), anchors=int(len(rest["idx"])),
+                            seam_x=float(meta_used["rest"]["seam_x"]), far_x=float(meta_used["rest"].get("far_x", float("nan"))))
     np.savez_compressed(out / "mesh.npz", **A)
     (out / "mesh.json").write_text(json.dumps(info, ensure_ascii=False, indent=1, default=float))
+    return info
 
 
 def main():
@@ -112,14 +199,17 @@ def main():
     meta = json.loads(str(d["meta"]))
     x_rest = np.asarray(d["x_rest"], float)
     pieces, used = build(x_rest, meta, tex_px=a.tex, cuts=not a.no_cuts)
+    rest = rest_parts(meta, x_rest, float(meta["particle_size"]))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     n_v = int(sum(len(pt[1]) for pc in pieces for pt in pc.parts))
     n_f = int(sum(len(pt[2]) for pc in pieces for pt in pc.parts))
     info = dict(version=VERSION, src=str(Path(a.src).resolve()), veg=meta.get("veg"), category=meta.get("category"), tex_px=a.tex,
                 cuts=not a.no_cuts, n_particles=len(x_rest), vertices=n_v, triangles=n_f, build_s=round(time.time() - t0, 2))
-    save(out, pieces, used, info)
-    print(json.dumps({k: info[k] for k in ("veg", "vertices", "triangles", "build_s")} | {"pieces": len(pieces)}, ensure_ascii=False), flush=True)
+    info["build_s"] = round(time.time() - t0, 2)
+    info = save(out, pieces, used, info, rest)
+    print(json.dumps({k: info[k] for k in ("veg", "vertices", "triangles", "build_s")} | {"pieces": len(pieces), "rest": info.get("rest")},
+                     ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":

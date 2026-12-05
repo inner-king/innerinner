@@ -72,6 +72,9 @@ class ForceGate:
     # 힘 거르기: 최근 filter_steps 단계 평균(솔버 힘에는 칼날 끝이 새 격자점 줄에 닿을 때마다 생기는 톱니가 있어 그대로 쓰면 떨림)
     def push_force(self, fz):
         fz = float(fz)
+        if fz != fz or fz in (float("inf"), float("-inf")):  # 11-28 reports/87 시험 2 seed 3: 솔버가 터진 단계의 NaN 이 합에 들어가면 그 뒤 몫이 늘 NaN → 버리고 셈
+            self.n_bad = getattr(self, "n_bad", 0) + 1
+            return
         if len(self._buf) == self._buf.maxlen:
             self._sum -= self._buf[0]
         self._buf.append(fz)

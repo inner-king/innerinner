@@ -6,6 +6,8 @@
      og_mesh_render.py(끝난 실행을 그리는 것)의 deform·torn_off·fold_torn 과 같은 식(그 파일은 실행 스크립트라 import 못 해 옮겨 씀).
   ② 강체 따라가기(놓기·조각 옮기기): 넘겨준 PhysX 강체 자세로 메쉬를 통째로 옮김(그 강체의 볼록 껍질 그림은 숨김).
 - Isaac Sim(OmniGibson) 프로세스 안에서 쓴다(pxr). 계산은 numpy/scipy, 그리는 것은 USD Mesh 점·법선 갱신.
+- 11-27 저녁: 화면 전용 '나머지 채소'(mesh.npz rest_*, food_mesh_prep.rest_parts) — 물리 토막(40 mm) 뒤에 이어 붙는 전체 채소의 나머지.
+  꼭짓점은 처음 한 번만 넣고, 토막 뒤 6 mm 입자(rest_anchor)에 맞춘 강체 변환만 Xform 에 넣는다(강체로 넘긴 뒤에는 그 입자들이 든 강체를 따라감).
 """
 import json
 import time
@@ -57,7 +59,10 @@ def fold_torn(V, nb, w, keep, P):
         from scipy.spatial import cKDTree
 
         kp = np.flatnonzero(keep)
-        tgt[~has] = P[kp[cKDTree(P[kp]).query(V[torn][~has])[1]]]
+        if kp.size:
+            tgt[~has] = P[kp[cKDTree(P[kp]).query(V[torn][~has])[1]]]
+        else:  # 11-28 reports/87 시험 2: 남은 입자가 하나도 없으면(조각 전체가 찢긴 쪽) 접지 않고 그 자리 — 빈 cKDTree 질의가 IndexError 로 실행을 멈췄음
+            tgt[~has] = V[torn][~has]
     V = V.copy()
     V[torn] = tgt
     return V
@@ -117,6 +122,20 @@ class FoodMesh:
                 subs.append((prim, F, int(pt["v0"]), int(pt["n"])))
             self.pieces.append(dict(idx=idx, Xr=A[f"p{i}_Xr"].astype(float), nb=A[f"p{i}_nb"].astype(np.int64), w=A[f"p{i}_w"].astype(float),
                                     V0=np.concatenate(V0s), subs=subs, V=None, body=None, local=None, hidden=False))
+        self.rest = None
+        if info.get("rest") and "rest_V" in A.files:  # 11-27: 나머지 채소(화면 전용)
+            from pxr import Gf, UsdGeom, Vt
+
+            if "skin_vc" not in mats:
+                mats["skin_vc"] = self._vc_material(f"{path}/Looks/skin_vc", skin_rough)
+            xf = UsdGeom.Xform.Define(stage, f"{path}/rest")
+            op = xf.AddTransformOp()
+            Vr, Fr = A["rest_V"].astype(float), A["rest_F"].astype(np.int32)
+            prim = self._make_mesh(f"{path}/rest/skin", Vr, Fr, None, mats["skin_vc"], colors=A["rest_C"].astype(np.float32))
+            prim.GetNormalsAttr().Set(Vt.Vec3fArray.FromNumpy(vertex_normals(Vr, Fr).astype(np.float32)))
+            prim.GetExtentAttr().Set(Vt.Vec3fArray([Gf.Vec3f(*Vr.min(0).tolist()), Gf.Vec3f(*Vr.max(0).tolist())]))
+            self.rest = dict(xf=xf, op=op, idx=A["rest_anchor"].astype(np.int64), Xr=A["rest_Xr"].astype(float), M=np.eye(4),
+                             body=None, local=None, hidden=False, n_v=len(Vr))
         self.source = None  # 입자 따라가기: () → 월드 입자 자리 (N, 3)
         self.rigid = False
         self.n_refresh, self.t_refresh = 0, 0.0
@@ -185,6 +204,12 @@ class FoodMesh:
             used = Vp[np.unique(F)]
             prim.GetExtentAttr().Set(Vt.Vec3fArray([Gf.Vec3f(*used.min(0).tolist()), Gf.Vec3f(*used.max(0).tolist())]))
 
+    def _rest_set(self, M):
+        from pxr import Gf
+
+        self.rest["M"] = M
+        self.rest["op"].Set(Gf.Matrix4d(*np.asarray(M, float).T.reshape(-1).tolist()))  # USD 는 행 벡터(p·M) → 전치
+
     def _hide_piece(self, pc):
         from pxr import UsdGeom
 
@@ -247,6 +272,15 @@ class FoodMesh:
                 continue
             R, t = poses[k]
             pc["body"], pc["local"] = objs[k], (pc["V"] - t) @ R  # Rᵀ(v − t)
+        if self.rest is not None and not self.rest["hidden"]:  # 나머지 채소: 따라가던 입자 대부분이 든 강체에(없으면 그 자리에 둠)
+            g_ = np.asarray(groups_of_particles)[self.rest["idx"]]
+            u_, c_ = np.unique(g_, return_counts=True)
+            k = where.get(int(u_[c_.argmax()]), -1) if len(g_) else -1
+            if k >= 0:
+                R, t = poses[k]
+                Tb = np.eye(4)
+                Tb[:3, :3], Tb[:3, 3] = R, t
+                self.rest["body"], self.rest["local"] = objs[k], np.linalg.inv(Tb) @ self.rest["M"]
         self.rigid, self.source = True, None
         return bound
 
@@ -257,21 +291,40 @@ class FoodMesh:
                 pc["body"], pc["local"] = obj, np.asarray(V_local_of_piece[i], float)
             else:
                 self._hide_piece(pc)
+        if self.rest is not None:  # 통 식재료를 들어 옮기는 과제: 23 cm 그림은 물리(40 mm)와 안 맞으므로 숨김
+            from pxr import UsdGeom
+
+            UsdGeom.Imageable(self.rest["xf"].GetPrim()).MakeInvisible()
+            self.rest["hidden"] = True
         self.rigid, self.source = True, None
 
     def refresh(self):
         t0 = time.perf_counter()
+        rs_ = self.rest if (self.rest is not None and not self.rest["hidden"]) else None
         if self.rigid:
             for pc in self.pieces:
                 if pc["body"] is None or pc["hidden"]:
                     continue
                 R, t = _pose(pc["body"])
                 self._set(pc, pc["local"] @ R.T + t)
+            if rs_ is not None and rs_["body"] is not None:
+                R, t = _pose(rs_["body"])
+                Tb = np.eye(4)
+                Tb[:3, :3], Tb[:3, 3] = R, t
+                self._rest_set(Tb @ rs_["local"])
         elif self.source is not None:
             P = np.asarray(self.source(), float)
+            if not np.isfinite(P).all():  # 11-28 reports/87: 솔버가 터진 단계(입자 NaN)는 그리지 않고 지난 모양 그대로
+                self.n_bad = getattr(self, "n_bad", 0) + 1
+                return
             lab = self.labels() if getattr(self, "labels", None) is not None else None
             for pc in self.pieces:
                 self._set(pc, self.deform(pc, P, lab))
+            if rs_ is not None:  # 토막 뒤 6 mm 입자에 강체 맞춤(손 상자가 잡아 보통 그대로 — 식재료 자리·방향만 옮김)
+                R, t = kabsch(rs_["Xr"], P[rs_["idx"]])
+                M = np.eye(4)
+                M[:3, :3], M[:3, 3] = R, t
+                self._rest_set(M)
         self.n_refresh += 1
         self.t_refresh += time.perf_counter() - t0
 
@@ -281,7 +334,8 @@ class FoodMesh:
 
     def stats(self):
         return {"refreshes": self.n_refresh, "refresh_ms_mean": round(1e3 * self.t_refresh / max(self.n_refresh, 1), 2),
-                "pieces": len(self.pieces), "vertices": int(sum(len(pc["V0"]) for pc in self.pieces))}
+                "pieces": len(self.pieces), "vertices": int(sum(len(pc["V0"]) for pc in self.pieces)),
+                "rest_vertices": (self.rest["n_v"] if self.rest is not None else 0)}
 
 
 def hide_rigid_visuals(stage, objs):
