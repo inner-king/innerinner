@@ -162,6 +162,34 @@ def main():
               "L084dia": f"지름 {r['D_mm']} mm · 다시 칼질 문턱 윗면 + {r.get('rearm_mm')} mm"}.get(r["cond"], "")
         p(f"| {r['cond']} | {r['arm']} | {r['train_seed']} | {r['test_seed']} | {r['cuts_begun']} | {r['reason']} | {r['th4']} | {cv} |")
 
+    # ---- 5-2. 25 초 시간이 끝난 판(12-06 더함, 같은 날 고침).
+    #      timeout_in_food = 칼이 오이 속 → 떼기 단계로 안 넘김 → '칼 깨끗'은 정의상 실패.
+    #      timeout_above   = 칼이 오이 위 → 25 초에 떼기 단계로 넘겨 평소처럼 150 틱 더 봄(food_policy_eval.py 430행).
+    def cond_txt(r):
+        if r["cond"] == "L084" and r["test_seed"] in AFFECTED:
+            return "칼 방향이 튄 놓임 — 1-1 표·조건 비교에서 뺌"
+        return {"L084cam": f"카메라 {r['cam_dpos_mm']} mm", "L084wide": f"방향 {r['place_yaw']}°",
+                "L084dia": f"지름 {r['D_mm']} mm"}.get(r["cond"], "")
+    to = [r for r in rows if str(r.get("reason")).startswith("timeout")]
+    if to:
+        p("\n## 5-2. 25 초 시간이 끝난 판")
+        p("칼이 오이 속이면(`timeout_in_food`) 떼기 단계로 안 넘겨 '칼 깨끗'은 정의상 실패다. "
+          "칼이 오이 위면(`timeout_above`) 25 초에 떼기 단계로 넘겨 평소처럼 판정한다.")
+        p("| 조건 | 정책 | 학습 seed | 놓임 | 끝 까닭 | 칼질 시작 | 끝부터 편 | 계획 없는 썰기 | 칼 깨끗 | 그 판 조건 값 |")
+        p("|---|---|---|---|---|---|---|---|---|---|")
+        for r in to:
+            p(f"| {r['cond']} | {r['arm']} | {r['train_seed']} | {r['test_seed']} | {r['reason']} | {r['cuts_begun']} | {len(r['th4'])}장 | "
+              f"{'O' if r['cut_free'] else 'X'} | {'O' if r['clean'] else 'X'} | {cond_txt(r)} |")
+
+    # ---- 5-3. 편을 한 장도 못 썰었는데 '칼 깨끗'으로 센 판(12-06 더함) — 붙을 편이 없어 정의상 깨끗. '썰기+깨끗' 에는 영향 없음
+    tc = [r for r in rows if r["clean"] and len(r["th4"]) == 0]
+    if tc:
+        p("\n## 5-3. 편을 한 장도 못 썰었는데 '칼 깨끗'으로 센 판 — 칼에 붙을 편이 없었을 뿐('썰기+깨끗' 에는 영향 없음)")
+        p("| 조건 | 정책 | 학습 seed | 놓임 | 끝 까닭 | 칼질 시작 | 그 판 조건 값 |")
+        p("|---|---|---|---|---|---|---|")
+        for r in tc:
+            p(f"| {r['cond']} | {r['arm']} | {r['train_seed']} | {r['test_seed']} | {r['reason']} | {r['cuts_begun']} | {cond_txt(r)} |")
+
     # ---- 6. 곁가지: 튄 놓임을 고친 서버로 다시 돈 판(12-05 기준 단계를 멈추기 전에 끝난 것)
     side = []
     for arm in ARMS:

@@ -10,8 +10,9 @@ What was done and why, with the results (more foods, knife adhesion, the knife f
 per-episode food variation, the knife-adhesion learning experiment), is in Korean in
 [docs/FOOD_CUTTING_PROGRESS_ko.md](../../../docs/FOOD_CUTTING_PROGRESS_ko.md).
 
-**Running now (2026-12-05 to 12-06):** the six SmolVLA policies of the knife-adhesion experiment are evaluated closed-loop in test
+**Finished (2026-12-06):** the six SmolVLA policies of the knife-adhesion experiment were evaluated closed-loop in test
 scenes they were not trained on (cucumber diameter, front camera pose, wider cucumber position and yaw; 90 episodes).
+Cutting was similar for all three arms; only A1 cleaned the knife (cut + clean 40 % vs 3 % and 0 %). Yaw outside the training range failed for all.
 Scripts in [../adhesion_ablation/](../adhesion_ablation/README.md), explanation in section 8 of the Korean document.
 
 ## What is in the branch

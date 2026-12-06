@@ -4,10 +4,13 @@ Question: does a policy trained on demonstrations in which cucumber slices stick
 where slices really stick? Explanation and results in Korean: [docs/FOOD_CUTTING_PROGRESS_ko.md](../../../docs/FOOD_CUTTING_PROGRESS_ko.md)
 sections 7 and 8. Code comments are in Korean (they come from the author's research repository).
 
-**Running now (2026-12-05 19:34 to about 12-06 11:00):** `div_chain.sh` evaluates the six trained policies (A0, A1c, A1 × training
+**Finished (2026-12-05 19:34 to 12-06 12:52):** `div_chain.sh` evaluated the six trained policies (A0, A1c, A1 × training
 seeds 1 and 2) in test scenes they were not trained on — cucumber diameter 24.6–35.4 mm (`L084dia`), front camera moved by up to
 3 cm (`L084cam`), cucumber position ±20 mm and yaw ±25° (`L084wide`) — 5 placements × 6 policies × 3 conditions = 90 episodes.
-Results go to `$REP/results_div/summary.txt` (paired McNemar tests per condition and pooled).
+Cutting success was similar for all three arms (new scenes, 30 pairs each: A0 77 %, A1c 83 %, A1 80 %; McNemar p ≥ 0.62).
+Only A1 removed slices stuck to the knife (cut + clean knife: A1 40 %, A0 3 %, A1c 0 %; A1 vs A0 p 0.003). The two placements
+with yaw outside the training range (−18°, −22.5°) failed for every policy (12/12). Tables: `$REP/results_div/summary.txt`
+(`div_eval/div_summary.py`), figures: `div_eval/plot_div_results.py`. Explanation in section 8 of `docs/FOOD_CUTTING_PROGRESS_ko.md`.
 
 ## Arms
 
@@ -27,7 +30,7 @@ Results go to `$REP/results_div/summary.txt` (paired McNemar tests per condition
 | datasets | `merge_episodes.py`, `build_v2.py`, `encoding.py`, `shared_stats.py` (`build_datasets.sh` = first pilot) | join cut + unstick into one episode, pick paired placements, LeRobot v3 (front and wrist 224 px). v3 encoding: 11 state values (compressed hand position, cuts done, shift since the last cut), actions relative to the hand position at the chunk start; shared normalisation across arms |
 | training | `train_local.sh`, `train_rel.py`, `rel_dataset.py` | SmolVLA from `lerobot/smolvla_base`, 25 epochs, batch 16 (lerobot 0.6.1 environment) |
 | evaluation | `policy_server.py`, `eval.sh`, `../food/food_policy_eval.py` | the policy server answers every 0.1 s (same protocol as `scripts/cutting/policy/policy_server.py`); one simulator process per episode; `--quat_fix 1` keeps the hand quaternion sign fixed before the knife is lifted |
-| results | `analyze.py`; `div_chain.sh`, `div_after.sh`, `div_eval/` | tables of the main experiment; the running test-scene evaluation and its summary |
+| results | `analyze.py`; `div_chain.sh`, `div_after.sh`, `div_eval/` | tables of the main experiment; the test-scene evaluation (12-06), its summary (`div_summary.py`) and figures (`plot_div_results.py`) |
 
 Environments: `PYB` = the repository's Isaac Sim / OmniGibson python (simulation), `LR` = a separate lerobot 0.6.1 python
 (server, conversion, training). Data go to `Data/adh*` and checkpoints to `outputs/adh*` (not committed). The author's runs used a
