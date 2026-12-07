@@ -87,6 +87,9 @@ def parse():
     ap.add_argument("--handoff_wait_s", type=float, default=1.1, help="policy: 계획 칼질을 다 시작한 뒤 위에 이만큼 있으면 넘김 [s](전문가 top 0.6 + rest 0.5)")
     ap.add_argument("--handoff_rise", type=float, default=0.030, help="policy: 계획 칼질 뒤 날 끝이 재료 윗면 + 이 값 위로 오르면 바로 넘김 [m](떼기 동작 시작)")
     ap.add_argument("--handoff_rise_any", type=float, default=0.0, help="policy(11-29): > 0 이면 칼질 1번 이상 시작한 뒤 날 끝이 재료 윗면 + 이 값 위로 오르면 칼질 수와 상관없이 넘김 [m](0 = 끔, 2차 시범 0.06)")
+    ap.add_argument("--hide_all_rigid_visuals", type=int, default=0,
+                    help="policy(12-07 투명 조각 고침): 0(기본) = 메쉬 칸을 받은 강체만 자체 그림(볼록 껍질)을 숨김 → 칸을 못 받은 조각도 보임. "
+                         "1 = 12-07 이전 동작(모든 강체 그림 숨김 → 칼질 자리가 계획 칸과 어긋나면 조각이 화면에서 사라짐, docs/FOOD_CUTTING_PROGRESS_ko.md 9절)")
     ap.add_argument("--policy_save_phys", type=int, default=1, help="policy: 1 이면 MPM 프레임(ep_*_phys/frames.npz, 영상 다시 그리기용) 저장")
     ap.add_argument("--skip_done", action="store_true",
                     help="11-28: <out>/ep_<seed>.done 이 있는 seed 는 건너뜀(끊긴 묶음 이어 하기 — cut_unstick·policy 가 에피소드 끝에 남김)")

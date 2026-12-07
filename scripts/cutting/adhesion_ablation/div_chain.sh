@@ -16,7 +16,7 @@
 # 멈추기: 모델 사이 = touch Data/adh_main/STOP_DIV / 바로 = pkill -f "[d]iv_chain.sh" 뒤(다른 호출에서)
 #         pkill -f "[e]val.sh", pkill -f "[f]ood_robot_episodes.py", pkill -f "[p]olicy_server.py"
 # 이어 하기: 그냥 다시 띄우면 됨(단계 표시 Data/adh_main/stage_div_<단계>.done, 평가는 .done 있는 판 건너뜀).
-# 결과: reports/87_adhesion_ablation/results_div/summary.txt(모델 하나 끝날 때마다 다시 만듦), 판 기록 Data/adh_main/eval/<모델>/<조건>/.
+# 결과: Data/adh_results/results_div/summary.txt(모델 하나 끝날 때마다 다시 만듦), 판 기록 Data/adh_main/eval/<모델>/<조건>/.
 # 12-05 밤 실제 실행(사용자 결정으로 줄임, 12-05 19:34 시작 · 12-06 오전 끝 예상): Data/adh_main/div_overrides.sh 에
 #   SKIP_STAGES="div_base"  CONDS="L084dia L084cam L084wide"  DIV_SEEDS="1009 1015 1002 1004 1008"  → 조건 3 × 놓임 5 × 정책 6 = 90판.
 #   기본 장면은 다시 돌리지 않고 본 실험(L084) 중 칼 방향이 안 튄 판을 쓴다(div_eval/div_summary.py 1절).

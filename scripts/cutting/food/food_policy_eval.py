@@ -311,16 +311,26 @@ def run_policy_episode(c):
         t_c = time.time()
         objs, recs, small, groups_p = FH.pieces_to_rigid(og, c.env.scene, sim, coupling.world_from_sim(), pd / "pieces", albedo=c.albedo,
                                                          prefix=f"ep{seed}_piece", spacing=spacing)
+        unbound = []
         if run.food_view is not None and objs:
-            run.food_view.bind_rigid(objs, groups_p, [r_["group"] for r_ in recs])
-            c.FMV.hide_rigid_visuals(og.sim.stage, objs)
+            bound = run.food_view.bind_rigid(objs, groups_p, [r_["group"] for r_ in recs])
+            if getattr(a, "hide_all_rigid_visuals", 0):  # 12-07 이전 동작(투명 조각 버그 재현용)
+                c.FMV.hide_rigid_visuals(og.sim.stage, objs)
+            else:  # 12-07 고침: 메쉬 칸이 붙은 강체(+ 나머지 채소 그림이 붙은 강체)만 숨김 → 칸을 못 받은 조각은 볼록 껍질 그림으로 보임
+                keep_hidden = {k_ for k_ in bound if k_ >= 0}
+                rest_ = getattr(run.food_view, "rest", None)
+                if rest_ is not None and rest_.get("body") is not None:
+                    keep_hidden |= {k_ for k_, o_ in enumerate(objs) if o_ is rest_["body"]}
+                c.FMV.hide_rigid_visuals(og.sim.stage, [objs[k_] for k_ in sorted(keep_hidden)])
+                unbound = [recs[k_]["name"] for k_ in range(len(objs)) if k_ not in keep_hidden]
         stuck, glued, mon = c.glue_after_cut(objs, recs, c.wet, args_f)
         handoff.update(done=True, reason=reason, tick=tick, t_s=round(t_ms * 1e-3, 3), convert_s=round(time.time() - t_c, 2),
-                       rigid_pieces=len(objs), small_groups_left_out=small,
+                       rigid_pieces=len(objs), small_groups_left_out=small, unbound_visible=unbound,
+                       hide_all_rigid_visuals=int(getattr(a, "hide_all_rigid_visuals", 0)),
                        stuck=[{k_: v for k_, v in s_.items() if k_ not in ("cells_xz",)} for s_ in stuck],
                        glued=[gl["name"] for gl in glued], break_N=[round(float(gl["break_N"]), 4) for gl in glued])
         print(f"[policy] seed {seed}: 강체로 넘김({reason}, t {t_ms * 1e-3:.2f} s, 칼질 {sim.n_cuts}/{n_plan}) — 조각 {len(objs)}, "
-              f"칼에 붙은 편 {len(glued)}", flush=True)
+              f"칼에 붙은 편 {len(glued)}, 칸 못 받은 조각(볼록 껍질로 보임) {len(unbound)}", flush=True)
 
     while True:
         rec = run.capture()
