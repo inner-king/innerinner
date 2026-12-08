@@ -50,7 +50,9 @@ to the knocking spot (153–170 mm to the side) in 13 of 13 episodes, like A1 (1
 it knocked depended on stuck slices. A2's removal looked slightly weaker than A1's (knife cleaned in 5 of 7 vs 9 of 9 `L060`
 episodes with stuck slices; Fisher p 0.175). Of the 8 episodes where all stuck slices fell without a knock, 5 fell while the
 policy was moving the knife (69–93 mm from the handoff point), not at rest. `hand_drift_mm_max` (the summary's drift column)
-is how far the knife slid inside the gripper, not a cucumber displacement. The videos are not in this branch.
+is how far the knife slid inside the gripper, not a cucumber displacement. The videos are not in this branch; they are on the team
+drive under `Inner-King/reports/87_adhesion_ablation/` (`adh_sweep/videos/`, `adh_sweep/video_audit/videos_4arm/` and
+`videos_missing/`, and `videos_all/` for every earlier evaluation episode), each folder with an `INDEX.md` or `FILES.md`.
 
 ## Arms
 

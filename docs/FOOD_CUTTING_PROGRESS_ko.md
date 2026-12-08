@@ -755,7 +755,8 @@ python scripts/cutting/adhesion_ablation/adh_sweep/video_audit/verify_all_322.py
 python scripts/cutting/adhesion_ablation/adh_sweep/video_audit/recheck_1208.py     # 위 json 과 Data/adh_main/merged 를 읽어 → recheck_1208.txt
 ```
 
-영상 112편은 이 저장소에 없어요(드라이브에도 아직 안 올렸어요).
+영상 112편은 이 저장소에 없고, 팀 드라이브 `Inner-King/reports/87_adhesion_ablation/` 에 있어요(12-08 올림, 13절).
+정책 넷 비교는 `adh_sweep/video_audit/videos_4arm/`, 그동안 없던 판은 `adh_sweep/video_audit/videos_missing/`, 7·8절 판은 `videos_all/` 이에요. 점검 시트 그림은 드라이브에 없어요.
 
 ## 13. 영상·결과
 
@@ -776,4 +777,4 @@ python scripts/cutting/adhesion_ablation/adh_sweep/video_audit/recheck_1208.py  
 | `84_food_variation` | 크기·모양·단단함 무작위: 식재료마다 한눈에 보기 그림, 로봇 판 그림·영상 |
 | `85_food_rest_view` | 화면 전용 나머지 채소: 고치기 전·후 비교, 휜 오이·애호박 |
 | `86_aehobak_color` | 애호박 겉색(사진에서 잰 색 견본) |
-| `87_adhesion_ablation` | 칼 접착 학습 실험: `RESULTS.md`(결과 정리), `videos/`(시연·평가 영상 — 먼저 볼 것 `eval_highlights_A0_A1c_A1.mp4`, 8절 `div_highlights_A0_A1c_A1.mp4`), `results_div/`(8절 그림 `div_bars.png` · `div_scenes.png`). 9·12절 영상 점검의 영상·그림과 10·11절 결과는 아직 드라이브에 없어요 |
+| `87_adhesion_ablation` | 칼 접착 학습 실험: `RESULTS.md`(결과 정리), `videos/`(시연·평가 영상 — 먼저 볼 것 `eval_highlights_A0_A1c_A1.mp4`, 8절 `div_highlights_A0_A1c_A1.mp4`), `results_div/`(8절 그림 `div_bars.png` · `div_scenes.png`). 12-08 더함: `videos_all/`(9절, 모든 평가 판 영상 75편 — 세 정책 위아래), `adh_sweep/videos/`(10절, 세 정책 비교 21편 — 먼저 볼 것 `sweep_highlights.mp4`), `adh_sweep/video_audit/videos_4arm/`(11·12절, A2 를 넣은 정책 넷 비교 21편)·`videos_missing/`(12절, 그동안 없던 판 17편). 영상 폴더마다 `INDEX.md`·`FILES.md` 가 안내예요. 9·12절 점검 그림과 10·11절 결과 표·그림은 아직 드라이브에 없어요 |
