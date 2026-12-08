@@ -2,7 +2,7 @@
 
 Question: does a policy trained on demonstrations in which cucumber slices stick to the knife (and are knocked off) do better
 where slices really stick? Explanation and results in Korean: [docs/FOOD_CUTTING_PROGRESS_ko.md](../../../docs/FOOD_CUTTING_PROGRESS_ko.md)
-sections 7 to 10. Code comments are in Korean (they come from the author's research repository).
+sections 7 to 12. Code comments are in Korean (they come from the author's research repository).
 
 **Finished (2026-12-05 19:34 to 12-06 12:52):** `div_chain.sh` evaluated the six trained policies (A0, A1c, A1 × training
 seeds 1 and 2) in test scenes they were not trained on — cucumber diameter 24.6–35.4 mm (`L084dia`), front camera moved by up to
@@ -27,11 +27,30 @@ re-counted (`video_audit/`). Four things the numbers had missed:
    `l0_tap_eval.sh`, 20 episodes) A1 knocked less than at `L084` on the same placements (mean 0.75 vs 2.40; 15 pairs fewer,
    0 more, sign test p 0.00006): it reacts to the stuck slices, with a habit of about one knock left.
 
-**Running now (started 2026-12-07 13:12, expected to finish 12-08 around noon, section 10):** `sweep_chain.sh` evaluates the
-same six policies at five adhesion strengths of the test level — `L0` (off), `L060` (3 mm border), `L084` (main experiment),
-`L120` (5–6 mm slices still stick), `L200` (very strong, outside the A1 training distribution) — 5 placements × 6 policies ×
-5 levels = 150 episodes, all with the rendering fix. Summary: `adh_sweep/sweep_summary.py` (`$REP/adh_sweep/summary.txt`,
-`episodes.csv`, `adh_sweep.png`).
+**Adhesion sweep (2026-12-07 13:12 to 22:06, section 10):** `sweep_chain.sh` evaluated the same six policies with less
+adhesion than the main experiment — `L0` (adhesion off) and `L060` (3 mm border) — 2 levels × 6 policies × 5 placements =
+60 episodes, all with the rendering fix. The script also knows `L084` (main experiment; its old episodes on the same placements
+serve as the baseline) and the stronger `L120` and `L200` (postponed); the run limited the levels with `SWEEP_LEVELS="L0 L060"`
+in `$ADH/sweep_overrides.sh`. Where slices stick (`L060`) only A1 cleaned the knife (10/10 vs A0 4/10 and A1c 3/10; A1 vs A0
+6:0, p 0.031). Where nothing sticks (`L0`) A1 lifted the knife after three cuts in 4 of 10 episodes, while A0 and A1c cut 10/10
+(p 0.125; the same pattern appeared in the earlier `L0` run). A1 knocked more the more slices stuck (mean 0.4, 1.0, 2.7 knocks
+at `L0`, `L060`, `L084`). Summary: `adh_sweep/sweep_summary.py` (`$REP/adh_sweep/summary.txt`, `episodes.csv`, `adh_sweep.png`).
+
+**New arm A2 (2026-12-07 21:12 to 12-08 12:38, section 11):** `a2_chain.sh` trained SmolVLA on a 50/50 mix of the existing
+demonstrations — A0 episodes on the 49 even seeds and A1 episodes on the 50 odd seeds of the 99 placements used for A0, A1 and
+A1c (no new simulation, same training settings, A0/A1 shared normalisation) — and evaluated it at `L0` and `L060` like the sweep
+(20 episodes). Strict cut + clean knife over both levels: A2 18/20, A1 14, A0 13, A1c 13. A2 never lifted early at `L0` (strict
+cut vs A1 6:0, p 0.031), but no pairwise "both" comparison is below 0.05 (A2 vs A0, A1c, A1: p 0.125, 0.062, 0.29), and A2 was
+not run at stronger adhesion (`L084` and above).
+
+**Full video audit (2026-12-08, section 12):** all 322 evaluation episodes so far were checked in 112 videos (17 newly rendered
+from the saved frames) against the logs (`adh_sweep/video_audit/verify_all_322.py`, then `recheck_1208.py`). The arm
+differences above are visible in the videos. A2 did not learn to unstick only when needed: with an empty knife it still moved
+to the knocking spot (153–170 mm to the side) in 13 of 13 episodes, like A1 (11/11), while A0 and A1c stayed put; only how often
+it knocked depended on stuck slices. A2's removal looked slightly weaker than A1's (knife cleaned in 5 of 7 vs 9 of 9 `L060`
+episodes with stuck slices; Fisher p 0.175). Of the 8 episodes where all stuck slices fell without a knock, 5 fell while the
+policy was moving the knife (69–93 mm from the handoff point), not at rest. `hand_drift_mm_max` (the summary's drift column)
+is how far the knife slid inside the gripper, not a cucumber displacement. The videos are not in this branch.
 
 ## Arms
 
@@ -40,6 +59,7 @@ same six policies at five adhesion strengths of the test level — `L0` (off), `
 | A0 | knife adhesion off: slices never stick, no unsticking |
 | A1 | adhesion on (water-film strength drawn per episode around the estimate for real cucumber) + knock stuck slices off on the board |
 | A1c | the A1 episodes with the unsticking part removed (cutting only, no new simulation) |
+| A2 (2026-12-07) | a 50/50 mix of the two above: A0 episodes on the 49 even and A1 episodes on the 50 odd seeds of the 99 shared placements (no new simulation; `a2_chain.sh`). Not the `ARM_R[A2]` of `common.sh`, which was never run |
 
 ## Files and order
 
@@ -53,7 +73,9 @@ same six policies at five adhesion strengths of the test level — `L0` (off), `
 | evaluation | `policy_server.py`, `eval.sh`, `../food/food_policy_eval.py` | the policy server answers every 0.1 s (same protocol as `scripts/cutting/policy/policy_server.py`); one simulator process per episode; `--quat_fix 1` keeps the hand quaternion sign fixed before the knife is lifted; `--hide_all_rigid_visuals 0` (12-07, default) keeps pieces visible that received no mesh chunk |
 | results | `analyze.py`; `div_chain.sh`, `div_after.sh`, `div_eval/` | tables of the main experiment; the test-scene evaluation (12-06), its summary (`div_summary.py`) and figures (`plot_div_results.py`) |
 | video audit | `video_audit/bind_repro.py`, `video_audit/verify_audit.py`; `l0_tap_eval.sh`, `l0_tap/l0_summary.py` | which rigid pieces got no mesh chunk (invisible) in each episode; the re-counted audit numbers; A1 without adhesion (`L0`) compared pairwise with `L084` |
-| adhesion sweep | `sweep_chain.sh`, `adh_sweep/sweep_summary.py`, `adh_sweep/sweep_smoke_check.py` | 5 adhesion levels × 6 policies × 5 placements; summary table and figure; the automatic check of the first episode |
+| adhesion sweep | `sweep_chain.sh`, `adh_sweep/sweep_summary.py`, `adh_sweep/sweep_smoke_check.py` | up to 5 adhesion levels × 6 policies × 5 placements (run: `L0`, `L060`); summary table and figure, including the A2 rows and A2 pairwise comparisons; the automatic check of the first episode |
+| mixed arm A2 | `a2_chain.sh`, `server_v2_check.py` | pick the mixed demonstrations, build the v3 dataset, 40-step smoke training and policy-server check, train seeds 1 and 2, evaluate each at the sweep levels, summarise; resumable, settings in `$ADH/a2_overrides.sh` |
+| video audit 12-08 | `adh_sweep/video_audit/verify_all_322.py`, `adh_sweep/video_audit/recheck_1208.py` | counts from every evaluation log (strict cut, clean knife, pauses, cut counts, hand path and blade height after the handoff, drops without a knock); then the hand position at each drop, the end of the demonstrations, and paired McNemar tests. Output: `Data/adh_results/video_audit_1208/` |
 
 Environments: `PYB` = the repository's Isaac Sim / OmniGibson python (simulation), `LR` = a separate lerobot 0.6.1 python
 (server, conversion, training). Data go to `Data/adh*` and checkpoints to `outputs/adh*` (not committed). The author's runs used a

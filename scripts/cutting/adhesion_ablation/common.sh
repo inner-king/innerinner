@@ -20,7 +20,8 @@ FOODA="--veg cucumber $COMMON ${FOOD[cucumber]} $SAW15 --force_cap elrobot_motor
 declare -A ARM_R ARM_F
 ARM_R[A0]="--glue off";                               ARM_F[A0]="--adhesion none"   # 접착 끔: 물막 없음 + 강체 단계 접착 없음(편이 안 붙음 → 떼기 없음)
 ARM_R[A1]="--glue on --wet_lognormal 0.837 0.228";    ARM_F[A1]=""                  # 현실 추정 접착(reports/52 확률표: 3 mm 85 %·6 mm 8 %) + 떼기(도마 내리치기)
-ARM_R[A2]="--glue on --wet_loguniform 0.45 2.2";      ARM_F[A2]=""                  # (선택) 넓은 접착: 시험 수준 범위를 덮는 log 균등
+ARM_R[A2]="--glue on --wet_loguniform 0.45 2.2";      ARM_F[A2]=""                  # (선택, 11-28 — 시연 안 만듦) 넓은 접착: 시험 수준 범위를 덮는 log 균등
+# 12-07 의 A2 는 위 정의가 아니다: 새 시뮬 없이 짝수 seed A0 시연 + 홀수 seed A1 시연을 섞은 것(a2_chain.sh, docs/FOOD_CUTTING_PROGRESS_ko.md 11절)
 # A1c(선택) = A1 데이터에서 떼기 부분만 뺀 것(새 시뮬 없음, merge_episodes.py --cut_only)
 
 # ---- 시험 접착 수준(level): 실제 접착 세기를 모르므로 끔 ~ 아주 셈까지 고정 값으로

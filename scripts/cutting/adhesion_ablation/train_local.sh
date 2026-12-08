@@ -38,8 +38,14 @@ echo "[$(date +%T)] 학습 시작 $ARM $POLICY seed $SEED steps $STEPS batch $BA
 ENTRY=("$LRBIN/lerobot-train")
 [ "${ENCODING:-}" = v3 ] && ENTRY=("$LRBIN/python" scripts/cutting/adhesion_ablation/train_rel.py)
 echo "[$(date +%T)] 실행기: ${ENTRY[*]}"
-HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1} systemd-inhibit --what=sleep:idle:handle-lid-switch --who=adh-train --why="접착 실험 학습" \
-  "${ENTRY[@]}" "${args[@]}"
+# 12-07: 잠자기 막기(systemd-inhibit)가 "Failed to inhibit: Access denied" 로 거부되는 셸에서는 학습 명령이 아예 안 돈다
+#   → 먼저 되는지 보고, 안 되면 막기 없이 돌린다(그때는 컴퓨터가 잠들지 않게 따로 설정할 것).
+INH=(systemd-inhibit --what=sleep:idle:handle-lid-switch --who=adh-train --why="접착 실험 학습")
+if ! "${INH[@]}" true 2>/dev/null; then
+  echo "[$(date +%T)] systemd-inhibit 거부됨 → 잠자기 막기 없이 학습"
+  INH=()
+fi
+HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1} "${INH[@]}" "${ENTRY[@]}" "${args[@]}"
 rc=$?
 echo "[$(date +%T)] 학습 끝 코드 $rc"
 [ $rc = 0 ] && { echo "{\"arm\": \"$ARM\", \"policy\": \"$POLICY\", \"seed\": $SEED, \"steps\": $STEPS, \"batch\": $BATCH, \"dataset\": \"$DS\", \"encoding\": \"${ENCODING:-}\", \"where\": \"local\", \"done\": \"$(date '+%F %T')\"}" > $OUT/RUN.json; }
