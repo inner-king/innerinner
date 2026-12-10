@@ -67,6 +67,7 @@ import elrobot_strokes as ES  # noqa: E402 - each knife stroke's depth, place an
 import elrobot_home as EHOME  # noqa: E402 - the nominal home0 of a sawing run (pure numpy)
 import dice_pieces_report as DPR  # noqa: E402 - a piece count that does not follow the solver's bonded pairs, reported only (pure numpy)
 
+from simfoundry.cutting import food_albedo as FA  # noqa: E402
 from simfoundry.cutting.cosim import KnifeCoupling, matrix_to_quat_xyzw, pose_from_axes  # noqa: E402
 from simfoundry.cutting.knife import CHEF_KNIFE  # noqa: E402
 from simfoundry.cutting.materials import PRESETS  # noqa: E402
@@ -1408,6 +1409,8 @@ def setup_args(args):
             continue
         elif k == "knife" and v is None:  # --knife appears only when given (setup.json's knife has the one used)
             continue
+        elif k == "food_albedo" and v == "tofu":  # --food-albedo appears only when it is not the default (drawing only)
+            continue
         elif k == "knife_material" and v is None:  # --knife-material appears only when given (opt-in visual override)
             continue
         elif k == "robot_material" and v is None:  # --robot-material appears only when given (opt-in visual override)
@@ -1676,6 +1679,9 @@ def main():
     ap.add_argument("--food-shape", choices=["box", "hull", "mesh"], default="box",
                     help="the solid the solver fills (real2sim.fit_food); mesh is the scene's food as reconstructed")
     ap.add_argument("--no-photo-fit", action="store_true", help="keep the scene's food size (fit_food fit=False)")
+    ap.add_argument("--food-albedo", choices=["tofu", "material"], default="tofu",
+                    help="tofu: every food is drawn in the tofu's colours; material: the colours of the --material's food "
+                         "(simfoundry/cutting/food_albedo.py; a material without colours is refused). Drawing only")
     ap.add_argument("--mass-from-scene", action="store_true",
                     help="density = the scene's mass for the food (stage 11, the VL model's estimate) over the solid's "
                          "volume, so the solver's food weighs what the scene says")
@@ -1940,6 +1946,11 @@ def main():
 
     rec = load_reconstruction(args.scene)
     H0, W0_ = imageio.imread(args.photo).shape[:2]
+    if args.food_albedo == "material":
+        try:
+            FA.food_colors(args.material)
+        except ValueError as err:
+            raise SystemExit(str(err)) from None
     if args.food_height is not None and args.food_shape != "box":
         raise SystemExit("--food-height sets a box's height; it has no meaning for --food-shape " + args.food_shape)
     if args.food_mass_g is not None and (args.food_density is None or args.food_shape != "box"
@@ -2603,6 +2614,8 @@ def main():
             sim, S, knife_in_link=EK.get(args.knife)["mpm"]["knife_in_link"], settle=0.15, linger=1.0)
         coupler = Coupler(coupling, knife.root_link.prim_path, apply_wrench=True)
         albedo, _ = tofu_look(sim.x0, sim.skin, cloth=0.0)
+        if args.food_albedo == "material":
+            albedo = FA.material_albedo(sim.x0, sim.skin, args.material)
         if run.points is not None:
             run.points.points.GetPrim().SetActive(False)
         run.points = FoodPoints(og.sim.stage, f"/World/mpm_tofu_{points_n}", sim.skin,

@@ -26,7 +26,8 @@ ELROBOT_ARG_FLAGS = ("--robot", "--robot-base-json", "--robot-base-rule", "--tof
                      "--joint-state-meta", "--plan-budget-s", "--dice-board-gap-mm", "--knife", "--knife-material", "--robot-material",
                      "--floor-plane-visible", "--skybox",
                      "--dice-saw-cycles", "--dice-saw-push-m", "--dice-saw-pull-m", "--dice-saw-pitch-deg", "--dice-saw-speed",
-                     "--food-footprint-mm", "--wrist-mount-json", "--wrist-focal-mm", "--render-16-9-resize", "--dice-home-saw", "--wrist-render-16-9-resize")
+                     "--food-footprint-mm", "--wrist-mount-json", "--wrist-focal-mm", "--render-16-9-resize", "--dice-home-saw", "--wrist-render-16-9-resize",
+                     "--food-albedo")
 # --self-eye-gate: whether a unit under the dice's knife-self or eye bar is run (elrobot_self_eye.py)
 # --joint-state-meta: the joint policy's state columns (elrobot_joint_policy.py)
 # --tofu-yaw-file and --tofu-yaw-rule: the dice's nominal tofu yaw from placement rule v9b addendum 3 (tofu_yaw.py)
@@ -92,7 +93,8 @@ EXPECTED = {
     "write_episode_npz(...) (the base's np.savez_compressed statement)": 1,
     "ElRobot-only top-level assignments (removed)": 8,  # 7, then the yaw file's staging name
     "--action-mode's joint choice (removed)": 1,  # the ElRobot policy's choice on the base's option
-    "ElRobot options (removed)": 25,  # 24, then --wrist-render-16-9-resize (12-10).  # 23, then --dice-home-saw (12-10).  # 22, then --render-16-9-resize (Item 7).  # 14, then 8 real-align P2 options (--dice-saw-{cycles,push-m,pull-m,pitch-deg,speed}, --food-footprint-mm, --wrist-mount-json, --wrist-focal-mm).  # 13, then --robot-material.  # 12, then --knife-material.  # 11, then --skybox.  # 10, then --floor-plane-visible.  # 9, then --knife.  # 6, then --joint-state-meta.  # 3, then the yaw file and its rule's file, then --self-eye-gate
+    "ElRobot options (removed)": 26,  # 25, then --food-albedo (12-10).  # 24, then --wrist-render-16-9-resize (12-10).  # 23, then --dice-home-saw (12-10).  # 22, then --render-16-9-resize (Item 7).  # 14, then 8 real-align P2 options (--dice-saw-{cycles,push-m,pull-m,pitch-deg,speed}, --food-footprint-mm, --wrist-mount-json, --wrist-focal-mm).  # 13, then --robot-material.  # 12, then --knife-material.  # 11, then --skybox.  # 10, then --floor-plane-visible.  # 9, then --knife.  # 6, then --joint-state-meta.  # 3, then the yaw file and its rule's file, then --self-eye-gate
+    "if args.food_albedo == 'material' (removed)": 2,  # its argument's check in main() and the material's colours over the tofu look
     "if args.food_footprint_mm is not None (removed)": 1,  # opt-in real-aligned tofu footprint override in main()
     "floor_plane_visible(args, visual_bg) (the base's expression)": 1,  # the scene's floor flag: the base's conditional (the Franka's draw)
     "if EO is not None and args.skybox == 'neutral' (removed)": 1,  # the dome's neutral texture, after the environment is made
@@ -162,6 +164,9 @@ def _prune(stmts, counts):
             continue
         if isinstance(s, ast.If) and _is_test(s.test, "background_run is not None"):
             counts["if background_run is not None (removed)"] += 1
+            continue
+        if isinstance(s, ast.If) and _is_test(s.test, "args.food_albedo == 'material'"):
+            counts["if args.food_albedo == 'material' (removed)"] += 1
             continue
         if isinstance(s, ast.If) and _is_test(s.test, "args.food_footprint_mm is not None"):
             counts["if args.food_footprint_mm is not None (removed)"] += 1

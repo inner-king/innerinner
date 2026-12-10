@@ -59,10 +59,10 @@ READER_FIELDS = frozenset({
 #: The sources of the readings that are not T1 lines: the P3 judge's piece code, the solver's and the coupling's, the T1 camera rule and the T1
 #: knife box. Each line must say what the reading follows (a test reads the file). Paths are relative to the repository root.
 SOURCE_MAP = (
-    ("piece groups", "scripts/cutting/tofu_policy_episodes.py", 723, "groups = sim.piece_groups()[sim.pieces()]"),
-    ("smallest piece share", "scripts/cutting/tofu_policy_episodes.py", 726, "smallest = float(counts.min() / counts.sum())"),
-    ("connected pieces", "scripts/cutting/tofu_policy_episodes.py", 729, '"connected_pieces": int(sim.connected_pieces()),'),
-    ("ligament", "scripts/cutting/tofu_policy_episodes.py", 732, "sim.ligament_height(0, sim.positions())"),
+    ("piece groups", "scripts/cutting/tofu_policy_episodes.py", 724, "groups = sim.piece_groups()[sim.pieces()]"),
+    ("smallest piece share", "scripts/cutting/tofu_policy_episodes.py", 727, "smallest = float(counts.min() / counts.sum())"),
+    ("connected pieces", "scripts/cutting/tofu_policy_episodes.py", 730, '"connected_pieces": int(sim.connected_pieces()),'),
+    ("ligament", "scripts/cutting/tofu_policy_episodes.py", 733, "sim.ligament_height(0, sim.positions())"),
     ("cut frame (blade normal e_v)", "simfoundry/cutting/mpm.py", 1905, "self._cut_frames.append((o, e_u, e_v, e_w))"),
     ("camera frame rule", "scripts/elrobot/twoarm/tofu_record.py", 836, "is_black, is_flat, is_occluded = mean < black_mean, std < flat_std, dark > occluded_fraction"),
     ("wall band blow", "simfoundry/cutting/two_tool_cosim.py", 432, 'self._blow("wall_band")'),
