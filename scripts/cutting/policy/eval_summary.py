@@ -7,8 +7,14 @@ strict  basic and largest force on the knife <= 3 N and the knife held (drift <=
 Failure kinds (an episode can have several): missed (no cut started), incomplete (started, not through or a
 sliver), force (> 3 N), knife (lost or turned > 5 deg in the hand), board_dig (edge > 1 mm under the board's
 collider top), board_push (board moved > 2 mm), sim (the solver diverged; its wrench was capped before PhysX).
+An ElRobot episode passes neither rate without a safety record that saw no contact (safety_posthoc.py): safety_contact,
+or safety_no_verdict when there is no record (no verdict: not a pass, and not a policy failure by itself).
 Every seed stays in the denominator, simulation failures included.
-Usage: eval_summary.py <label>=<run dir> [...]   (labels go into the table as given)
+ElRobot episodes read together (all the labels of one call) carry one draw_range record, from the base file unless --trial
+(draw_gate.py).
+ElRobot dice episodes need --board-gap-mm X (no default): each one's dice_board_gap_mm must be X (draw_gate.py).
+ElRobot episodes need --knife KEY (no default): each one's knife (an old record: v4_handmade) must be KEY.
+Usage: eval_summary.py [--trial] [--board-gap-mm X] <label>=<run dir> [...]   (labels go into the table as given)
 """
 import json
 import math
@@ -17,6 +23,10 @@ import sys
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import draw_gate as DG  # noqa: E402
+import safety_verdict as SV  # noqa: E402
 
 # (나) LiDAR scene: the in-sim board-top measure is not trusted there yet (NOTES 16:20), so its dig rule is left out.
 IGNORE_DIG = __import__("os").environ.get("IGNORE_DIG") == "1"
@@ -33,7 +43,14 @@ def wilson(k, n, z=1.96):
 
 
 def score(j):
-    o = json.loads(j.read_text())["outcome"]
+    info = json.loads(j.read_text())
+    o = info["outcome"]
+    safety, _ = SV.verdict(j, info)  # an ElRobot episode passes only with a safety record without a contact
+    # an ElRobot dice episode with a unit under the knife-self or eye bar (elrobot_self_eye) fails; no key: no rule
+    under = o.get("rule_self_eye", {}).get("ok") is False
+    if under and not j.with_suffix(".npz").is_file():  # refused before its first recorded step: no readings at all
+        return dict(basic=False, strict=False, kinds=["self_eye"], fmax=None, second=None, edge_board=None, edge_tofu=None,
+                    bottom=None, no_arrays=True)
     e = np.load(j.with_suffix(".npz"))
     fmax = float(np.linalg.norm(e["steps"][:, 1:4], axis=1).max())
     basic = bool(o["cut_complete"] and o["connected_pieces"] >= 2 and o["second_piece_frac"] >= 0.2)
@@ -73,6 +90,12 @@ def score(j):
         b = h[np.isfinite(h) & (h < 5.0)]
         if len(b) >= 12:  # at least 0.1 s near the floor
             bottom = dict(p10=float(np.percentile(b, 10)), sd=float(b.std()), steps=int(len(b)))
+    if under:  # its readings up to the refused unit may look like a success
+        basic, strict = False, False
+        kinds.append("self_eye")
+    if not SV.counts_as_pass(safety):  # "safety_contact", or "safety_no_verdict" (no record: not a pass)
+        basic, strict = False, False
+        kinds.append(safety)
     return dict(basic=basic, strict=strict, kinds=kinds, fmax=fmax, second=o["second_piece_frac"],
                 edge_board=o["edge_min_above_board_mm"], edge_tofu=edge_tofu, bottom=bottom)
 
@@ -94,10 +117,15 @@ def start_turn_deg(paths):
     """Each episode's hand orientation at its first tick, in degrees from the run's most typical one. Before 19:05
     a process's first episode kept the setup grasp and started 30 deg off; this shows any such split, whatever
     causes it."""
-    q = np.array([np.load(j.with_suffix(".npz"))["state"][0, 12:16].astype(np.float64) for j in paths])
-    q /= np.linalg.norm(q, axis=1, keepdims=True)
-    a = np.degrees(2 * np.arccos(np.clip(np.abs(q @ q.T), 0.0, 1.0)))
-    return a[int(np.argmin(np.median(a, axis=1)))]
+    # an episode refused before its first recorded step has no arrays: nan, which no threshold counts
+    has = [k for k, j in enumerate(paths) if j.with_suffix(".npz").is_file()]
+    turn = np.full(len(paths), np.nan)
+    if has:
+        q = np.array([np.load(paths[k].with_suffix(".npz"))["state"][0, 12:16].astype(np.float64) for k in has])
+        q /= np.linalg.norm(q, axis=1, keepdims=True)
+        a = np.degrees(2 * np.arccos(np.clip(np.abs(q @ q.T), 0.0, 1.0)))
+        turn[has] = a[int(np.argmin(np.median(a, axis=1)))]
+    return turn
 
 
 def depth(sc, n_boot=10000):
@@ -107,6 +135,7 @@ def depth(sc, n_boot=10000):
     of -1 mm); these move less. Reference: the board's collider top, or in the LiDAR scene (IGNORE_DIG) the tofu's
     bottom face."""
     key = "edge_tofu" if IGNORE_DIG else "edge_board"
+    sc = [s for s in sc if not s.get("no_arrays")]  # no readings: left out of the depth, still counted in the tally
     x = np.array([s[key] for s in sc], dtype=float) if all(s[key] is not None for s in sc) else None
     if x is None or len(x) == 0:
         return None
@@ -168,9 +197,14 @@ def report(label, r):
 def main():
     """<label>=<dir> gives one row; <label>=<dir>+<dir> gives one row per run of the same evaluation (same checkpoint,
     seeds and guards), which results_table.py follows with their repeat range."""
+    argv, trial = DG.take_trial_flag(sys.argv[1:])
+    argv, board_gap = DG.take_option(argv, "--board-gap-mm")
+    argv, knife = DG.take_str_option(argv, "--knife")
+    # every episode of every label is one bundle, checked before anything is printed or written
+    DG.require([j for a in argv for d in a.split("=", 1)[1].split("+") for j in sorted(Path(d).glob("ep_*.json"))], trial, board_gap, knife)
     rows = {}
     print(f"{'run':34s} {'n':>3s}  {'basic':>17s}  {'strict':>17s}  failure kinds")
-    for arg in sys.argv[1:]:
+    for arg in argv:
         label, ds = arg.split("=", 1)
         runs = ds.split("+")
         for i, d in enumerate(runs):

@@ -150,8 +150,9 @@ Pipeline B와 C 사이에서 사람이 editor로 pipeline이 틀린 부분을 �
 
 이 저장소의 pipeline으로 만든 simulation 주방에서 한 팔 ElRobot이 칼로 음식을 써는 expert demonstration을 Hugging Face에 공개했습니다. 폴더 하나가 LeRobot dataset(v3.0) 하나입니다(두부 깍둑썰기 두 판, 오이 재질 상자, SimFoundry로 복원한 오이 끝 토막).
 
-- Hugging Face: [hanbin5/innerking-sim-cutting-demos](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos)
-- 같은 두부 시연(옛 손목 카메라, 150개)의 Git LFS 사본: branch [`dataset/kitchen-tofu-dice-demos-oldwrist-20261203`](https://github.com/inner-king/innerinner/tree/dataset/kitchen-tofu-dice-demos-oldwrist-20261203)
+- 시연 데이터셋(Hugging Face): [hanbin5/innerking-sim-cutting-demos](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos)
+- 학습한 정책 체크포인트(Hugging Face): [hanbin5/innerking-sim-cutting-policies](https://huggingface.co/hanbin5/innerking-sim-cutting-policies)
+- 실험마다 결과 숫자와 데이터 · 체크포인트 · 영상 링크: [docs/RESULTS.md](docs/RESULTS.md)
 
 ## Reproduction Status
 

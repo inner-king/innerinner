@@ -417,7 +417,7 @@ git에는 코드와 이 기록만 넣습니다. 영상·이미지·로그, 장�
 | `checkpoints/` | 우리가 학습한 가중치. 지금은 13장의 배경 splat (splatfacto 30k·80k 반복). 학습 run 폴더를 통째로 `put_marker_in_cup_bg/splatfacto_{80k,30k}/<타임스탬프>/`에 둠(`config.yml`, `nerfstudio_models/*.ckpt` 등) | `Data/put_marker_in_cup_bg/auto_bg/{splat,splat_30k}/outputs/ns_data/splatfacto/<타임스탬프>/` |
 
 - 장면 tar에는 `*.ckpt`를 넣지 않습니다. 시뮬레이션에 쓰는 splat 결과(`auto_bg/splat/export/*.ply`, 7단계 USDZ)는 tar에 있습니다. 학습을 이어 가려면 장면을 받은 뒤 `pull checkpoint`로 run 폴더를 제자리에 받습니다(아래 예).
-- 배경 관련 장면(`put_marker_in_cup_bg`, `put_cup_in_bowl_v2_bg`, `put_marker_in_cup_v2_bg`)에는 단계가 입력을 절대 경로로 걸어 둔 심볼릭 링크가 그대로 들어 있습니다(예: `auto_bg/splat_30k/ns_data/images/*.png -> /home/inner/real2sim/SimFoundry/Data/<scene>/…`). 링크 대상은 같은 tar에 들어 있으므로, `pull scene`이 압축을 푼 뒤 이 링크를 풀어 놓은 사본을 가리키는 상대 링크로 바꿉니다. 장면 밖을 가리키는 링크는 바꾸지 않고 목록만 보여 줍니다.
+- 배경 관련 장면(`put_marker_in_cup_bg`, `put_cup_in_bowl_v2_bg`, `put_marker_in_cup_v2_bg`)에는 단계가 입력을 절대 경로로 걸어 둔 심볼릭 링크가 그대로 들어 있습니다(예: `auto_bg/splat_30k/ns_data/images/*.png -> /path/to/real2sim/SimFoundry/Data/<scene>/…`). 링크 대상은 같은 tar에 들어 있으므로, `pull scene`이 압축을 푼 뒤 이 링크를 풀어 놓은 사본을 가리키는 상대 링크로 바꿉니다. 장면 밖을 가리키는 링크는 바꾸지 않고 목록만 보여 줍니다.
 - 밖에서 받는 사전 학습 가중치(Hunyuan3D-2.1, DA3, SAM 2.1/3, VOID, Ollama·ComfyUI 모델)는 올리지 않습니다. 원래 배포처에서 받습니다(일부는 게이트가 있음).
 - 올리고 받기는 `repro/drive_sync.sh`(rclone)로 합니다. 올릴 때는 복사만 하고 Drive에서 지우지 않습니다.
 
@@ -616,7 +616,7 @@ rclone config create innerking drive scope=drive root_folder_id=<Inner-King 폴�
 | `fruit_slicing/check_cut_reload.py` | 3: `og.Environment`·`og.sim.restore()`로 다시 읽기, 두 재생 래퍼 |
 
 ```bash
-S=/home/inner/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json
+S=/path/to/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json
 P=results/diagnostics/fruit_slicing
 ~/miniforge3/envs/3dgrut/bin/python -I repro/fruit_slicing/prepare_cut_pieces.py export --scene $S --out $P/pieces
 PYTHONPATH=$PWD python repro/fruit_slicing/prepare_cut_pieces.py cut --out $P/pieces   # CPU, 약 20분(대부분 CoACD)
@@ -1823,7 +1823,7 @@ python repro/policy_eval_ours/correlate.py --check-paper --results ~/simfoundry_
 **후속: OmniGibson 패치, 저장 장면에 마찰 기록**
 - **패치.** `patches/BEHAVIOR-1K-link-physics-materials.patch`는 `BaseObject.__init__`이 받은 `link_physics_materials`를 링크별로 복사해 두게 합니다(`object_base.py` 한 곳). 만든 `PhysicsMaterial`은 복사본에만 들어가고, init info와 장면 JSON의 dict는 받은 그대로 남습니다. 로봇의 손가락 마찰도 복사본에 들어갑니다.
 - **설치.** `deps/`는 직접 고치지 않습니다. `install_simfoundry.sh`가 BEHAVIOR-1K를 고정 커밋에 맞춘 뒤 패치를 붙입니다(`git_safe.sh`의 `git_safe_checkout_patched`, `PATCH_PROVENANCE.md`). 붙은 패치 때문에 작업 트리가 "수정됨"으로 보여서 예전 방식으로는 고정 커밋을 옮기지 못하므로, 옮길 때만 패치를 뗐다가 다시 붙입니다(`tests/test_git_safe_checkout.sh`).
-- **이 머신.** 사용자 확인을 받고 `/home/inner/real2sim/SimFoundry/deps/BEHAVIOR-1K`에 붙였습니다. simfoundry env가 쓰는 OmniGibson은 이것 하나라서, 이후 시작하는 모든 작업이 패치된 코드를 씁니다. 업스트림 `main`에도 같은 코드가 `usd_object.py`에 남아 있지만, PR은 올리지 않았습니다(사용자 결정).
+- **이 머신.** 사용자 확인을 받고 `/path/to/real2sim/SimFoundry/deps/BEHAVIOR-1K`에 붙였습니다. simfoundry env가 쓰는 OmniGibson은 이것 하나라서, 이후 시작하는 모든 작업이 패치된 코드를 씁니다. 업스트림 `main`에도 같은 코드가 `usd_object.py`에 남아 있지만, PR은 올리지 않았습니다(사용자 결정).
 - **기록.** `set_obj_materials`는 붙인 마찰을 물체의 init info에도 `{<링크>: {static_friction, dynamic_friction}}`로 적습니다. 링크 이름은 로드한 물체에서 읽습니다(이 장면은 `link_textured_mesh`). 패치가 없는 OmniGibson이면 적지 않고 경고만 남깁니다(생성자 소스에서 패치의 복사를 찾음).
   - 그래서 14단계, B6, 텔레옵이 저장하는 장면에 11단계 추정값이 들어가고, 그 장면을 읽는 쪽은 로드할 때 같은 마찰을 받습니다.
   - 평가 단계는 예전처럼 0.5/2.0을 덮어씁니다.
@@ -2616,7 +2616,7 @@ PYTHONPATH=$PWD python repro/friction/check_friction.py --scene-dir Data/put_cup
 
 Colab을 더 쓰지 않기로 해서(2026-10-19), Colab에서 돌리던 π0·π0.5 평가를 이 머신으로 옮겼습니다. 에피소드는 Colab 때와 같은 `run_table_g1.sh`의 평가 함수로 돌리므로 평가 단계, 설정, 출력 구조가 같습니다. 다른 것은 경로와 서버를 띄우는 방법입니다(`repro/policy_eval_ours/run_local_openpi.sh`).
 
-- openpi는 Colab과 같은 커밋 `15a9616`을 `/home/inner/real2sim/tools/openpi`에 uv 환경으로 두었습니다. 서버는 그 환경의 python으로 직접 띄웁니다. `uv run`은 띄울 때마다 환경을 다시 맞추려 하기 때문입니다. simfoundry 환경은 `openpi_client`를 설치하지 않고 openpi 소스에서 읽습니다(`PYTHONPATH`).
+- openpi는 Colab과 같은 커밋 `15a9616`을 `/path/to/real2sim/tools/openpi`에 uv 환경으로 두었습니다. 서버는 그 환경의 python으로 직접 띄웁니다. `uv run`은 띄울 때마다 환경을 다시 맞추려 하기 때문입니다. simfoundry 환경은 `openpi_client`를 설치하지 않고 openpi 소스에서 읽습니다(`PYTHONPATH`).
 - 체크포인트(π0.5 12.4 GB, π0 12.0 GB)는 공개 버킷에서 익명으로 받았습니다.
   - openpi의 내려받기(gcsfs)는 11 GB 근처에서 두 번 멈췄습니다. 연결은 열려 있는데 바이트가 오지 않았습니다.
   - `repro/policy_eval_ours/fetch_openpi_ckpt.py`는 gcsfs로 목록만 받고, 파일마다 curl로 받습니다. 끊긴 곳에서 이어받고, 30 s 동안 100 kB/s 아래면 끊고 다시 받습니다. π0을 받을 때도 한 번 멈췄고, 이어받아 끝났습니다.
@@ -2627,7 +2627,7 @@ Colab을 더 쓰지 않기로 해서(2026-10-19), Colab에서 돌리던 π0·π0
   - 이렇게 하면 서버와 평가를 합쳐 10.9–11.1 GB입니다.
 - **속도.** π0.5로 Cup in Bowl 25회(성공 22번)가 Isaac Sim 시작을 포함해 18분 걸렸습니다. 시뮬레이션은 초당 7.6–9.3스텝(제어 15 Hz)으로 돕니다.
 - GPU는 다른 세션과 같이 씁니다. 그래서 서버는 다른 세션의 파이프라인 단계나 VLM 재생이 없고, Ollama에 올라간 모델이 없고, GPU 메모리가 1 GB 미만일 때만 띄웁니다.
-- 사용자가 허락한 두 번째 머신 super2(같은 RTX 3060 12 GB)에서도 같은 스크립트로 돌렸습니다(30.6부터).
+- 사용자가 허락한 두 번째 머신 server2(같은 RTX 3060 12 GB)에서도 같은 스크립트로 돌렸습니다(30.6부터).
   - 그곳의 SimFoundry 작업 사본은 다른 세션이 쓰고 있어서 건드리지 않았습니다. 이 저장소의 추적 파일과 필요한 장면만 별도 폴더(`~/real2sim/claude-eval-54d9e2`)에 두고, `deps`는 그 작업 사본의 것을 읽기만 합니다(같은 OmniGibson 커밋 `d89aae4e`).
   - openpi 환경과 체크포인트는 이 머신에서 같은 경로로 복사했습니다(약 32 GB, 100 MB/s).
   - 결과는 이 머신의 `results/`로 가져와 함께 집계합니다.
@@ -2638,7 +2638,7 @@ Colab을 더 쓰지 않기로 해서(2026-10-19), Colab에서 돌리던 π0·π0
   - 질량: 29장의 방법으로 11단계가 낸 값(컵 15 g, 그릇 293 g, 펜 4.5 g)
   - 손가락 관절의 속도·힘 제한을 매 리셋마다 적용(28장, 태스크 `ours_cup_in_bowl_limits`)
   - physical 잡기(26.4)
-- 세 정책 모두 25회씩 두 번 돌렸고, 순위를 가르는 π0와 GR00T는 두 번 더 돌렸습니다. GR00T N1.6은 19장과 같은 방법, π0·π0.5는 30.3의 방법입니다(π0의 반복 3·4는 super2).
+- 세 정책 모두 25회씩 두 번 돌렸고, 순위를 가르는 π0와 GR00T는 두 번 더 돌렸습니다. GR00T N1.6은 19장과 같은 방법, π0·π0.5는 30.3의 방법입니다(π0의 반복 3·4는 server2).
 
 | 정책 | 25회씩 | 합계 | 논문 시뮬 | 논문 실제 |
 |---|---|---|---|---|
@@ -2701,7 +2701,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
   - 질량: 11단계가 낸 값(마커 11.8 g, 컵 12.5 g. 21장은 18 g, 15 g)
   - 손가락 제한(`ours_marker_in_cup_limits`)과 physical 잡기
   - 장면 파일은 `args.mass` 두 값만 다르고, 시작 상태 25개도 같습니다.
-- π0·π0.5는 super2에서, GR00T N1.6은 이 머신에서 25회씩 두 번 돌렸습니다.
+- π0·π0.5는 server2에서, GR00T N1.6은 이 머신에서 25회씩 두 번 돌렸습니다.
 
 | 정책 | 25회 ×2 | 합계 | 21장 (assisted 잡기) | 논문 시뮬 | 논문 실제 |
 |---|---|---|---|---|---|
@@ -2749,7 +2749,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
   - 질량: 29장의 방법으로 11단계가 낸 값(배 100 g, 바나나 135 g, 사과 137 g, 주황 접시 36 g, 오렌지 138 g, 청록 쟁반 180 g). 22장은 USD에 들어 있던 값으로, 바나나가 610 g, 쟁반이 30 g이었습니다.
   - 손가락 제한(`ours_serve_fruits_limits`)과 physical 잡기
   - 우리 주황 접시는 그대로 두었습니다(22.4에서 저자 것으로 바꿔 본 물체).
-- 25회씩 두 번 돌렸습니다. π0.5와 GR00T N1.6(외부 카메라 하나, 22장과 같음)은 이 머신에서, π0는 super2에서 돌렸습니다.
+- 25회씩 두 번 돌렸습니다. π0.5와 GR00T N1.6(외부 카메라 하나, 22장과 같음)은 이 머신에서, π0는 server2에서 돌렸습니다.
 
 | 정책 | 25회 ×2 | 합계 | 22장 (assisted, USD 질량) | 논문 시뮬 | 논문 실제 |
 |---|---|---|---|---|---|
@@ -2760,7 +2760,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
 - **순위와 상관은 논문과 맞습니다.** r 0.997(95% 구간 +0.94..+1.00), MMRV 0입니다. 논문은 0.960, 0.016입니다.
 - **성공률은 크게 낮아졌습니다.** π0.5는 80%에서 42%로(p = 0.003), GR00T는 52%에서 6%로(p < 0.001) 내려갔습니다. π0.5는 논문 시뮬 80%와 다릅니다(p = 0.003).
   - 22.4에서 GR00T를 높였던 우리 주황 접시가 그대로인데도, GR00T는 논문 실제값(4%)에 가까운 6%가 됐습니다.
-  - 질량과 잡기 방식이 함께 바뀌어서, 어느 쪽 때문인지 따로 쟀습니다. 다른 수정은 그대로 두고 잡기만 장면의 assisted로 돌린 π0.5(25회 ×2, super2)는 20, 22 → **42/50 = 84%**입니다. physical의 42%와는 크게 다르고(p < 0.001), 22장의 80%와 논문 80%와는 같습니다(p = 0.75).
+  - 질량과 잡기 방식이 함께 바뀌어서, 어느 쪽 때문인지 따로 쟀습니다. 다른 수정은 그대로 두고 잡기만 장면의 assisted로 돌린 π0.5(25회 ×2, server2)는 20, 22 → **42/50 = 84%**입니다. physical의 42%와는 크게 다르고(p < 0.001), 22장의 80%와 논문 80%와는 같습니다(p = 0.75).
   - **그래서 π0.5의 하락은 질량이 아니라 physical 잡기에서 왔습니다.** 새 질량에서도 assisted 잡기면 π0.5는 논문 수준입니다. 실패 8번은 네 단계 중 셋 5번, 둘 3번입니다.
 - 실패한 에피소드가 네 단계(바나나와 사과를 집고 각각 접시에 놓기) 중 어디까지 갔는지:
   - π0.5 29번: 두 단계 15, 세 단계 8, 한 단계 4, 없음 2
@@ -2790,7 +2790,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
 
 - **Marker in Cup에서는 N1.7이 논문 수준입니다.** 실패 4번 중 3번은 마커를 집은 뒤 컵에 넣지 못했고, 1번은 단계는 다 거쳤지만 마지막 판정에서 실패했습니다. 같은 장면에서 π0.5는 58%였습니다. 그래서 physical 잡기가 강한 정책을 모두 낮추는 것은 아닙니다.
 - **Cup in Bowl에서는 논문보다 크게 낮습니다.** 실패 24번은 컵에 닿았지만 못 집음 14번, 집은 뒤 못 넣음 10번입니다.
-- **잡기만 assisted로 바꾸면 N1.7은 Cup in Bowl에서도 논문 수준입니다.** 같은 장면과 시작 상태에서 다른 수정은 그대로 두고 잡기만 장면의 assisted로 돌렸습니다(25회 ×2, super2). 결과는 22, 23 → **45/50 = 90%**로 논문 92%와 같고(p = 1.00), physical의 52%와는 크게 다릅니다(p < 0.001). 실패 5번은 못 집음 4, 닿지도 않음 1입니다.
+- **잡기만 assisted로 바꾸면 N1.7은 Cup in Bowl에서도 논문 수준입니다.** 같은 장면과 시작 상태에서 다른 수정은 그대로 두고 잡기만 장면의 assisted로 돌렸습니다(25회 ×2, server2). 결과는 22, 23 → **45/50 = 90%**로 논문 92%와 같고(p = 1.00), physical의 52%와는 크게 다릅니다(p < 0.001). 실패 5번은 못 집음 4, 닿지도 않음 1입니다.
   - 그래서 N1.7의 Cup in Bowl 차이는 physical 잡기에서 15 g 종이컵을 놓치는 데서 나옵니다.
   - 공개된 저자 장면은 모두 assisted 잡기로 설정돼 있습니다. 이것과 함께 보면, 논문의 시뮬 수치는 assisted 잡기로 낸 것일 가능성이 큽니다. 평가 코드의 저자 메모에 있는 "physical 잡기로 바꾸기"(26.4)는 공개 장면과 맞지 않습니다.
 
@@ -2802,7 +2802,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
 - Marker in Cup은 정책 넷으로도 논문에 가깝습니다. 어긋남은 π0.5(우리 58%, 실제 92%) 하나입니다.
 - Cup in Bowl은 N1.7을 더하자 더 멀어졌습니다. 실제로 92%인 N1.7이 우리 시뮬에서 52%이기 때문입니다.
 
-**저자 Marker in Cup 장면의 N1.7**(18장과 같은 조건: 장면의 assisted 잡기, 같은 시작 상태, 25회 ×2, super2): 23, 20 → **43/50 = 86%**입니다. 논문 시뮬 88%와 같습니다(p = 1.00).
+**저자 Marker in Cup 장면의 N1.7**(18장과 같은 조건: 장면의 assisted 잡기, 같은 시작 상태, 25회 ×2, server2): 23, 20 → **43/50 = 86%**입니다. 논문 시뮬 88%와 같습니다(p = 1.00).
 
 | 저자 Marker in Cup | 우리 시뮬 | 논문 시뮬 | 차이 (Fisher p) |
 |---|---|---|---|
@@ -2818,7 +2818,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
   - 평가 단계의 동작 처리(관절 7 + 그리퍼, 그리퍼 반전과 0.5 이진화)는 모든 정책이 같습니다.
 - 남는 후보는 렌더된 화면에 대한 민감도입니다. π0·π0.5-DROID는 실제 DROID 데이터로만 학습했고, GR00T N1.x는 사전학습에 시뮬 데이터를 씁니다. 평가 코드의 저자 메모에는 렌더 후처리 색 보정을 맞췄다는 항목이 있고(26.4), 그 값은 공개되지 않았습니다. 톤매퍼만 바꾼 시험(20.2)에서는 차이가 없었습니다.
 - 정책 넷으로 낸 r은 0.883(95% 구간 +0.74..+0.95), MMRV는 0.080입니다. 같은 넷의 논문 값은 0.999, 0.010입니다.
-- **외부 카메라를 바꿔 본 π0.5.** π0·π0.5는 외부 카메라 중 `exterior_image_1_left` 하나만 봅니다. 저자가 어느 쪽 카메라를 넣었는지는 기록이 없어서, 반대쪽 카메라(`external_cam1_left`)를 넣어 돌렸습니다(`BASE_CAMERA_1`, 두 카메라 모두 렌더, 25회 ×2, super2). 결과는 9, 9 → 18/50 = 36%로, 원래 카메라(55%)보다 낮습니다(p = 0.037). 원래 쪽이 맞다고 보고 이 후보는 뺐습니다.
+- **외부 카메라를 바꿔 본 π0.5.** π0·π0.5는 외부 카메라 중 `exterior_image_1_left` 하나만 봅니다. 저자가 어느 쪽 카메라를 넣었는지는 기록이 없어서, 반대쪽 카메라(`external_cam1_left`)를 넣어 돌렸습니다(`BASE_CAMERA_1`, 두 카메라 모두 렌더, 25회 ×2, server2). 결과는 9, 9 → 18/50 = 36%로, 원래 카메라(55%)보다 낮습니다(p = 0.037). 원래 쪽이 맞다고 보고 이 후보는 뺐습니다.
 
 **Serve Fruits의 N1.7**
 
@@ -2833,7 +2833,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
 ### 30.10 assisted 잡기로 네 정책 × 세 과제
 
 - **왜 assisted인가.** 잡기만 assisted로 바꾸자 N1.7의 Cup in Bowl(52→90%)과 π0.5의 Serve Fruits(42→84%)가 논문 값으로 돌아왔습니다(30.8, 30.9). 공개된 저자 장면도 모두 assisted로 설정돼 있습니다. 그래서 우리 세 장면을 네 정책 모두 assisted 잡기로 돌렸습니다. 나머지 수정(11단계 새 질량, 손가락 제한)은 그대로이고, 시작 상태도 같습니다.
-- 칸마다 25회씩 두 번 돌렸습니다(이 머신과 super2). 두 번의 차이는 모든 칸에서 우연 범위입니다(Fisher p ≥ 0.07).
+- 칸마다 25회씩 두 번 돌렸습니다(이 머신과 server2). 두 번의 차이는 모든 칸에서 우연 범위입니다(Fisher p ≥ 0.07).
 
 | 과제 / 정책 | assisted (25회 ×2) | physical (30.4–30.9) | 논문 시뮬 | 논문 실제 |
 |---|---|---|---|---|
@@ -2874,7 +2874,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
 - **왜.** 30.10에서 Serve Fruits는 GR00T 두 버전과 π0가 실제보다 높아 r이 0.802였습니다. 22.4에서는 방해물인 주황 접시만 저자 것으로 바꾸자 N1.6이 13/25에서 4/25로 떨어졌습니다. 그래서 30.10의 장면(`serve_fruits_ours_real`: 11단계 새 질량, 손가락 제한, assisted 잡기)에서 접시만 저자 것으로 바꿨습니다(`serve_fruits_ours_real_authplate`).
   - 저자 접시에는 우리 11단계가 추정한 접시 질량(36 g)을 줍니다. 두 장면은 접시의 모양과 겉모습만 다릅니다. `build_droid_scene.py`의 `keep`이 `{이름: {mass: kg}}`도 받게 했습니다.
   - 시작 상태는 22.4의 것(우리 시작 상태에서 접시 항목만 저자의 같은 에피소드 것)을 그대로 씁니다.
-- 네 정책 모두 25회씩 두 번 돌렸습니다(이 머신: N1.6, π0.5 / super2: N1.7, π0).
+- 네 정책 모두 25회씩 두 번 돌렸습니다(이 머신: N1.6, π0.5 / server2: N1.7, π0).
 
 | 정책 | 우리 접시 (30.10) | 저자 접시 | 차이 (Fisher p) | 논문 시뮬 | 논문 실제 |
 |---|---|---|---|---|---|
@@ -2901,7 +2901,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
 - **손가락 제한은 상관없습니다.** 제한을 꺼도 44%로, 켠 48%와 같습니다(p = 0.81).
 - **22.4의 접시 효과는 다시 나오지 않았습니다.** 같은 장면을 다시 돌리니 4/25가 아니라 11/25였습니다(두 번의 차이 p = 0.06). 합친 15/50은 우리 접시의 13/25와 유의하게 다르지 않습니다(p = 0.08). 접시가 GR00T에 약간 영향을 줄 수는 있지만, 22.4에서 쓴 것처럼 접시 하나로 결과가 갈리지는 않습니다. 22.4의 결론은 이 표를 기준으로 고쳐 읽어야 합니다.
 
-**저자 장면의 N1.6도 다시 돌렸습니다**(18장과 같은 조건, 25회 ×2, 이 머신과 super2). 8/25, 10/25로, 18장의 4/25와 합치면 **22/75 = 29%**입니다.
+**저자 장면의 N1.6도 다시 돌렸습니다**(18장과 같은 조건, 25회 ×2, 이 머신과 server2). 8/25, 10/25로, 18장의 4/25와 합치면 **22/75 = 29%**입니다.
 
 - 논문 시뮬 20%와는 같고(p = 0.44), 실제 4%보다는 높습니다(p = 0.01). 18장의 16%도 처음 25회가 낮게 나온 값이었습니다.
 - 이 값으로 다시 낸 저자 장면의 정책 넷 r은 **0.957**(95% 구간 +0.88..+0.99), MMRV는 **0**입니다(30.9의 0.982에서 고침). 논문의 같은 넷 0.955와 여전히 맞습니다.
@@ -2937,7 +2937,7 @@ python repro/policy_eval_ours/correlate.py --summary results/diagnostics/policy_
 평가 단계 맨 위의 저자 메모(시뮬을 맞춘 항목 목록)에 "렌더 후처리 색 보정 값 조정"이 있고, 값은 공개되지 않았습니다. 톤매퍼는 20.2에서 바꿔 봤지만, 정책이 받는 이미지의 밝기는 바꿔 보지 않았습니다.
 
 - 정책이 받는 세 이미지(외부 카메라 둘, 손목)의 화소값 v(0–1)를 v^γ로 바꿨습니다. γ가 1보다 크면 어두워지고, 작으면 밝아집니다. 이 절의 첫 표는 openpi 클라이언트 안에서 바꾼 것입니다.
-- 저자 Marker in Cup, π0.5, 25회씩입니다(이 머신과 super2).
+- 저자 Marker in Cup, π0.5, 25회씩입니다(이 머신과 server2).
 
 | γ | 성공 | 기준 55/100과 (p) |
 |---|---|---|
@@ -3022,7 +3022,7 @@ $G stop; GR00T_VERSION=n17 $G server
 GR00T_VERSION=n17 EXTERNAL_SENSORS=nv_franka_droid_single_cam $G all 25 assisted_g14 \
   $Y:marker_in_cup_ours_real $Y:cup_in_bowl_ours_real $Y:serve_fruits_ours_real
 
-# super2에서 돈 실행을 같은 results/ 아래로 모은 뒤, 칸마다 합쳐 r과 MMRV를 냄
+# server2에서 돈 실행을 같은 results/ 아래로 모은 뒤, 칸마다 합쳐 r과 MMRV를 냄
 python repro/policy_eval_ours/pool_runs.py g14.json cup_in_bowl_ours_real,marker_in_cup_ours_real,serve_fruits_ours_real \
   assisted_g14,assisted_g14_rep2
 python repro/policy_eval_ours/correlate.py --summary g14.json --draws 20000

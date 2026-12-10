@@ -1,0 +1,149 @@
+{
+ "source": {
+  "folder": "_crashcheck_4",
+  "episode_json_sha256": "093fc3359e08c959",
+  "episode_npz_sha256": "5a73ba81fdea6f3e",
+  "runner_sha256": "81b391151076",
+  "note": "crash check 4, seed 0, sigma 0, commit 9bddf0b; the facts below are computed from the folder"
+ },
+ "phases_run": [
+  "S0",
+  "P1",
+  "P2a",
+  "PRESS",
+  "R1",
+  "R2",
+  "R3",
+  "R3b",
+  "R4",
+  "L5"
+ ],
+ "stopped": null,
+ "stop_source": null,
+ "press_stage_reached": "GATE",
+ "gate": {
+  "passed": true,
+  "failure": null,
+  "conditions": {
+   "1_force": {
+    "passed": true
+   },
+   "2_move_yaw": {
+    "passed": true
+   },
+   "3_normal": {
+    "passed": true
+   },
+   "4_face_spot": {
+    "passed": true
+   },
+   "5_other_link": {
+    "passed": true
+   },
+   "6_two_arm": {
+    "passed": true
+   }
+  }
+ },
+ "after_gate": {
+  "max_push_mm": 0.00018459009991041546,
+  "max_push_deg": 4.384331905684372e-05,
+  "first_tick": 100,
+  "last_tick": 128,
+  "ticks": 29
+ },
+ "arm_collision": false,
+ "cut_log": [
+  {
+   "knife": "knife",
+   "cuttable": "tofu_box",
+   "force_n": 13.108160774570486,
+   "force_mean_n": 11.76448149265939,
+   "threshold_n": 10.11290701272294,
+   "L_max_mm": 94.76685131087275,
+   "fractions": [
+    0.7240843275664206,
+    0.2426911537620227
+   ],
+   "half_gap_m": 0.0015999999940395355,
+   "pieces": [
+    "half_tofu_box_0",
+    "half_tofu_box_1"
+   ],
+   "piece_volumes_m3": [
+    0.0001921397934285139,
+    6.43994440640414e-05
+   ]
+  }
+ ],
+ "pieces_in_scene_at_end": [
+  "half_tofu_box_0",
+  "half_tofu_box_1"
+ ],
+ "tofu_size_m": [
+  0.096315,
+  0.091836,
+  0.03
+ ],
+ "slice_thickness_mm": 25.172044847626765,
+ "knife_not_down": {
+  "threshold_mm": 2.0,
+  "min_mm": 0.013107027582733022,
+  "reached": true,
+  "knife_not_down": false,
+  "ticks": 13
+ },
+ "blade_edge_min_mm": 0.013107027858495712,
+ "joint_limit": {
+  "left": {
+   "failed": false
+  },
+  "right": {
+   "failed": false
+  }
+ },
+ "torque_at_cap": {
+  "max_run_steps": 0,
+  "arm": null,
+  "joint": null,
+  "start_stage": null,
+  "end_stage": null,
+  "first_step": null,
+  "total_steps_at_cap": 0,
+  "cap_Nm": 2.94
+ },
+ "record_errors": {},
+ "board": {
+  "max_move_mm": 0.0,
+  "max_turn_deg": 0.0
+ },
+ "visual_penetration": {
+  "min_mm": 0.204,
+  "steps": 1668,
+  "tick": 0,
+  "part": "Gripper_Jaw_01_v1_1",
+  "phase": "P2b",
+  "planned_min_mm": -1.211
+ },
+ "knife_mount_drift": {
+  "max_mm": 0.0,
+  "max_deg": 0.0,
+  "step": 0,
+  "tick": 0,
+  "phase": "R3b",
+  "steps": 2052
+ },
+ "bolster": {
+  "clearance_mm": 16.3,
+  "first_touch_tick": 125,
+  "other_shape_touch": false,
+  "touch_names": [],
+  "axis_offset_mm": 6.2
+ },
+ "synthetic_clean": [
+  "board",
+  "visual_penetration",
+  "knife_mount_drift",
+  "bolster"
+ ]
+}

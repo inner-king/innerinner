@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Self-collision filters for the ElRobot (coder 2, 2026-11-12). apply_collision_filter.py writes them into the converted USD
+# as UsdPhysics filtered pairs (both directions).
+#
+# Rule: a pair is filtered when its two links are not adjacent in the kinematic tree (two or more joints apart) AND their
+# convex collision hulls overlap at the zero pose. The depths in usd_hull_depth_mm are measured on the corrected USD hulls
+# (collider scale 0.001, see fix_collision_scale.py; twoarm: overlap_zero_pose_usd.json). stl_depth_mm are research 1's
+# depths on the URDF's STL meshes at the zero pose (twoarm/robot/figs/mesh_overlap.json); null means research 1 did not list
+# the pair. Both are kept side by side on purpose.
+#
+# Not filtered: adjacent pairs (one joint apart). The articulation should not collide joint-connected neighbours; this is
+# checked in Kit (zero-pose contact forces and sag with the filters on). The gripper gear has no collider in the converted
+# asset (visual only, B'), so research 1's gear pairs are not PhysX pairs.
+filters:
+  - {a: Joint_01_1, b: base_link, joints_between: 2, usd_hull_depth_mm: 20.819, stl_depth_mm: null,
+     reason: "zero pose: hulls overlap 20.8 mm; base_link and Joint_01_1 are separated by ST3215_1"}
+  - {a: Gripper_Base_v1_1, b: Joint_06_v1_1, joints_between: 2, usd_hull_depth_mm: 7.145, stl_depth_mm: 2.58,
+     reason: "zero pose: hulls overlap 7.1 mm (STL 2.6 mm); separated by ST3215_7"}
+  - {a: Joint_04_v1_1, b: Joint_05_v1_1, joints_between: 2, usd_hull_depth_mm: 6.958, stl_depth_mm: 2.56,
+     reason: "zero pose: hulls overlap 7.0 mm (STL 2.6 mm; 8.5 mm at P1 and P2); separated by ST3215_5"}
+  - {a: Joint_02_1, b: Joint_03_v1_1, joints_between: 2, usd_hull_depth_mm: 4.021, stl_depth_mm: null,
+     reason: "zero pose: hulls overlap 4.0 mm; separated by ST3215_3"}
+  - {a: Joint_05_v1_1, b: Joint_06_v1_1, joints_between: 2, usd_hull_depth_mm: 4.015, stl_depth_mm: null,
+     reason: "zero pose: hulls overlap 4.0 mm; separated by ST3215_6"}
+  - {a: Joint_01_1, b: Joint_02_1, joints_between: 2, usd_hull_depth_mm: 4.010, stl_depth_mm: null,
+     reason: "zero pose: hulls overlap 4.0 mm; separated by ST3215_2"}
+  - {a: Joint_03_v1_1, b: Joint_04_v1_1, joints_between: 2, usd_hull_depth_mm: 4.010, stl_depth_mm: null,
+     reason: "zero pose: hulls overlap 4.0 mm; separated by ST3215_4"}
+  - {a: Gripper_Jaw_01_v1_1, b: Gripper_Jaw_02_v1_1, joints_between: 2, usd_hull_depth_mm: 0.672, stl_depth_mm: null,
+     reason: "zero pose: the two jaw hulls overlap 0.7 mm; both hang from Gripper_Base"}

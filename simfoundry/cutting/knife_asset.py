@@ -26,8 +26,10 @@ BOLSTER_LEN = 0.012
 HANDLE_LEN, HANDLE_H, HANDLE_T = 0.11, 0.024, 0.016
 KNIFE_MASS = 0.18
 
-#: The ``cutting`` entry that marks this knife (objects_info.init_info[name].args.cutting).
-CUTTING_SPEC = {"role": "knife", "blade": "blade"}
+#: The ``cutting`` entry that marks this knife (objects_info.init_info[name].args.cutting). ``edge_axis`` is the blade's straight
+#: edge in the link frame. The longest axis of the blade's vertices tilts 6.9 deg off it (the blade narrows toward the tip), so
+#: the rule measures its cuts along this declaration instead (cut_checks.edge_direction).
+CUTTING_SPEC = {"role": "knife", "blade": "blade", "edge_axis": (1.0, 0.0, 0.0)}
 
 
 def _box(lo, hi):

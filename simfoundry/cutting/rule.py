@@ -13,21 +13,29 @@ the knife actually is. This rule does that instead:
   info args (``objects_info.init_info[name].args.cutting``), which OmniGibson
   passes to the constructor's ``**kwargs``, records in the object's init info and
   writes back on every save, like ``args.mass``. ``{"role": "knife", "blade":
-  "blade"}`` marks a knife whose blade is the collision mesh (or link) named
-  ``blade``; ``{"role": "cuttable"}`` marks an object it may cut. A cuttable's
-  entry may override ``min_force_n``, ``max_hulls``, ``min_piece_fraction``,
-  ``min_piece_volume_m3`` and ``interior_color`` for itself, a knife's
-  ``min_force_n`` and ``rearm_s`` (CuttingSettings).
+  "blade"}`` marks a knife whose blade is the collision mesh named ``blade`` (any
+  link), or ``"link/mesh"`` for one link's mesh; a bare name matches exactly, never
+  a prefix. ``{"role": "cuttable"}`` marks an object it may cut. A cuttable's
+  entry may override ``force_per_mm_n``, ``min_force_n``, ``sustain_s``,
+  ``start_overlap_m``, ``max_hulls``, ``min_piece_fraction``,
+  ``min_piece_volume_m3`` and ``interior_color`` for itself; a knife's entry may
+  override ``min_force_n``, ``sustain_s``, ``start_overlap_m`` and ``rearm_s``
+  (CuttingSettings).
 - **When.** Only the blade counts. PhysX's contact report gives every contact's
   collider, so a contact with the handle is never mistaken for one with the
   blade, whether the blade is a link of its own or a collider of the knife's one
-  link. The rule takes, over the physics steps of each simulator step, the largest
-  normal force the blade exerts on a cuttable (summed normal impulse / physics
-  dt), and cuts above ``min_force_n`` (10 N: iGibson 2.0's threshold on its
-  ``slicer`` link). After a cut the knife is disarmed until its blade has touched
-  no cuttable for ``rearm_s``, as OmniGibson's ``SlicerActive`` re-arms a slicer.
-  PhysX reports only what it simulates: a kinematic knife moved by setting its
-  pose does not wake a sleeping fruit, and passes through it unreported, so
+  link. The rule follows each knife/cuttable contact physics step by physics
+  step: the normal force the blade exerts (summed normal impulse / physics dt)
+  and the smallest separation. A cuttable with ``force_per_mm_n`` is cut at that
+  force times the knife-edge section width (the width of the cut along the blade's
+  edge, mm), otherwise at ``min_force_n`` (10 N: iGibson 2.0's threshold on its
+  ``slicer`` link). The force must stay at or above the threshold for ``sustain_s``
+  (``sustain_s``, 20 ms, but never fewer than three physics steps: 25 ms at 120 Hz), so a one-step shock does not cut.
+  A contact that starts already overlapped (separation below -``start_overlap_m``)
+  cannot cut until it has ended. After a cut the knife is disarmed until its blade
+  has touched no cuttable for ``rearm_s``, as OmniGibson's ``SlicerActive`` re-arms
+  a slicer. PhysX reports only what it simulates: a kinematic knife moved by setting
+  its pose does not wake a sleeping fruit, and passes through it unreported, so
   whatever drives one wakes the cuttables it moves toward.
 - **Where.** The cut plane is the blade's mid-plane at that moment, taken from
   the knife's pose; the pieces are what geometry.cut_geometry() makes of the
@@ -63,6 +71,7 @@ import copy
 from dataclasses import dataclass, field, fields
 import os
 import time
+from types import SimpleNamespace
 
 import numpy as np
 import torch as th
@@ -75,6 +84,7 @@ from omnigibson.transition_rules import BaseTransitionRule, ObjectCandidateFilte
 from omnigibson.utils.python_utils import classproperty
 from omnigibson.utils.ui_utils import create_module_logger
 
+from simfoundry.cutting import cut_checks
 from simfoundry.cutting import geometry as geo
 from simfoundry.cutting import usd_io
 
@@ -93,7 +103,9 @@ class CuttingSettings:
 
     Attributes:
         pieces_dir (str): where piece USD files are written. Saved scenes point at them, so it should outlive the run
-        min_force_n (float): normal force the blade must exert to cut (N)
+        min_force_n (float): normal force the blade must exert to cut (N), for objects without force_per_mm_n
+        sustain_s (float): how long the force must stay at or above the threshold (s)
+        start_overlap_m (float): a contact that begins this far inside the other object cannot cut until it has ended (m)
         rearm_s (float): seconds the blade must touch no cuttable before it cuts again
         max_hulls (int): convex colliders per piece (OmniGibson's add costs 6-8 ms per collider prim)
         min_piece_fraction (float): smallest share of the object's collider volume a piece may get; a cut that
@@ -107,6 +119,8 @@ class CuttingSettings:
     pieces_dir: str = os.environ.get("SIMFOUNDRY_CUT_PIECES_DIR",
                                      os.path.join(os.path.expanduser("~"), ".cache", "simfoundry", "cut_pieces"))
     min_force_n: float = 10.0
+    sustain_s: float = 0.02
+    start_overlap_m: float = cut_checks.DEFAULT_START_OVERLAP_M
     rearm_s: float = 1.0
     max_hulls: int = 8
     min_piece_fraction: float = 0.03
@@ -176,25 +190,34 @@ class Window:
     Attributes:
         peak (dict): (knife, cuttable) -> (largest normal force in one physics step in N, world contact point)
         touching (set): knives whose blade touched a cuttable
+        runs (list): (knife, cuttable, steps) for each contact that is in progress or ended since the last look, where
+            steps is one (force_n, separation_m, world contact point) per consecutive physics step of that contact
     """
 
     peak: dict = field(default_factory=dict)
     touching: set = field(default_factory=set)
+    runs: list = field(default_factory=list)
 
 
 class BladeContactMonitor:
-    """Reads PhysX's contact report after every physics step, keeping only blade-on-cuttable contacts.
+    """Reads PhysX's contact report every physics step, keeping only blade-on-cuttable contacts.
 
     OmniGibson's RigidContactAPI aggregates contacts per rigid body and keeps only the last physics step of a
-    simulator step; this keeps the collider, so a knife's blade and handle are told apart even in one rigid body,
-    and the largest force over all physics steps.
+    simulator step; this keeps the collider, so a knife's blade and handle are told apart even in one rigid body, and
+    keeps every physics step of a contact, since the cut is decided over a sustained force, not a peak.
+
+    The physics step counter is advanced by a pre-step event, which runs before each physics step, and the contact
+    report of a step is read with the counter of the step it came from. A step with no contact reports nothing, but
+    the counter still advances, so a gap in the counter is a contact that ended.
     """
 
     def __init__(self):
-        self._subscription = None
+        self._subscriptions = []
         self._blades = {}  # collider path id -> knife
         self._bodies = {}  # rigid body path id -> cuttable
         self._window = Window()
+        self._step = -1  # index of the physics step that is running or ran last
+        self._runs = cut_checks.ContactRuns()  # the contacts in progress, by (knife, cuttable)
 
     def track(self, blade_colliders, cuttable_bodies):
         """Watch these colliders and bodies from now on.
@@ -205,20 +228,36 @@ class BladeContactMonitor:
         """
         self._blades = {_path_id(p): k for p, k in blade_colliders.items()}
         self._bodies = {_path_id(p): c for p, c in cuttable_bodies.items()}
-        if self._subscription is None:
-            self._subscription = lazy.omni.physx.get_physx_simulation_interface().subscribe_contact_report_events(
-                self._on_contact)
+        knives, cuttables = set(blade_colliders.values()), set(cuttable_bodies.values())
+        self._runs.forget(lambda k: k[0] not in knives or k[1] not in cuttables)
+        if not self._subscriptions:
+            # The step events are on the PhysX interface, the contact report on the simulation interface (as in
+            # OmniGibson's simulator.py and og_cosim.py)
+            self._subscriptions = [
+                lazy.omni.physx.get_physx_interface().subscribe_physics_on_step_events(
+                    fn=self._on_pre_step, pre_step=True, order=0),
+                lazy.omni.physx.get_physx_simulation_interface().subscribe_contact_report_events(self._on_contact)]
 
     def take(self):
-        """The window since the last call; a new one starts."""
+        """The window since the last call; a new one starts. Contacts still in progress stay in progress."""
         window, self._window = self._window, Window()
+        self._runs.close_stale(self._step)
+        window.runs = [(k[0], k[1], steps) for k, steps in self._runs.take_ended()]
+        window.runs += [(k[0], k[1], list(run["steps"])) for k, run in self._runs.current.items()]
         return window
+
+    def forget(self, cuttable):
+        """Drop the contacts of a cuttable that has been removed."""
+        self._runs.forget(lambda k: k[1] is cuttable)
+
+    def _on_pre_step(self, dt):
+        self._step += 1
 
     def _on_contact(self, headers, data):
         if not self._blades or not self._bodies:
             return
         lost = lazy.omni.physx.bindings._physx.ContactEventType.CONTACT_LOST
-        impulses = {}
+        impulses = {}  # (knife, cuttable) -> [normal impulse sum, smallest separation, point of the largest impulse]
         for h in headers:
             knife, cuttable = self._blades.get(h.collider0), self._bodies.get(h.actor1)
             if knife is None or cuttable is None:
@@ -227,31 +266,39 @@ class BladeContactMonitor:
                     continue
             if h.type == lost:
                 continue
-            total, point, near = 0.0, None, False
+            total, separation, point, best = 0.0, np.inf, None, -1.0
+            near = False
             for i in range(h.contact_data_offset, h.contact_data_offset + h.num_contact_data):
                 c = data[i]
                 n, j = c.normal, c.impulse
                 jn = abs(n[0] * j[0] + n[1] * j[1] + n[2] * j[2])
                 total += jn
+                separation = min(separation, c.separation)
                 near = near or c.separation <= SETTINGS.contact_separation_m
-                if point is None or jn > 0:
-                    point = (c.position[0], c.position[1], c.position[2])
+                if jn > best:
+                    best, point = jn, (c.position[0], c.position[1], c.position[2])
             if total > 0 or near:
                 self._window.touching.add(knife)
             key = (knife, cuttable)
-            j0, p0 = impulses.get(key, (0.0, None))
-            impulses[key] = (j0 + total, point if p0 is None else p0)
+            if key not in impulses:
+                impulses[key] = [0.0, np.inf, None, -1.0]
+            acc = impulses[key]
+            acc[0] += total
+            acc[1] = min(acc[1], separation)
+            if best > acc[3]:
+                acc[2], acc[3] = point, best
         if not impulses:
             return
         dt = og.sim.get_physics_dt()
-        for key, (impulse, point) in impulses.items():
+        for key, (impulse, separation, point, _) in impulses.items():
             force = impulse / dt
             if force > self._window.peak.get(key, (0.0, None))[0]:
                 self._window.peak[key] = (force, point)
+            self._runs.record(key, self._step, force, float(separation), point)
 
 
 class BladeForceCondition(RuleCondition):
-    """Keeps knife/cuttable pairs whose blade pressed hard enough, and updates each knife's re-arming."""
+    """Keeps knife/cuttable contacts that sustained enough force, and updates each knife's re-arming."""
 
     def __init__(self, rule):
         self._rule = rule
@@ -259,28 +306,50 @@ class BladeForceCondition(RuleCondition):
     def __call__(self, object_candidates):
         rule = self._rule
         window = rule.last_window = rule.monitor.take()
-        dt = og.sim.get_sim_step_dt()
+        elapsed = rule.elapsed_sim_time()  # the simulated time since the last look (the re-arm counts this)
+        dt = og.sim.get_physics_dt()
         knives = set(object_candidates["knife"])
         cuttables = set(object_candidates["cuttable"])
         for knife in knives:
             state = rule.knife_state.setdefault(knife, {"armed": True, "clear_s": 0.0})
-            if knife in window.touching:
-                state["clear_s"] = 0.0
-            else:
-                state["clear_s"] += dt
-                if not state["armed"] and state["clear_s"] >= setting("rearm_s", cutting_spec(knife)):
-                    state["armed"] = True
+            state["clear_s"], state["armed"] = cut_checks.rearm_step(
+                state["clear_s"], state["armed"], knife in window.touching, elapsed, setting("rearm_s", cutting_spec(knife)))
         best = {}
-        for (knife, cuttable), (force, point) in window.peak.items():
+        for knife, cuttable, steps in window.runs:
             if knife not in knives or cuttable not in cuttables or not rule.knife_state[knife]["armed"]:
                 continue
-            threshold = setting("min_force_n", cutting_spec(cuttable), cutting_spec(knife))
-            rule.last_forces[(knife.name, cuttable.name)] = force
-            if force >= threshold and force > best.get(cuttable, (None, 0.0))[1]:
-                best[cuttable] = (knife, force, point)
-        rule.pending = [(knife, cuttable, force, point) for cuttable, (knife, force, point) in best.items()]
-        object_candidates["knife"] = list({k for k, _, _, _ in rule.pending})
-        object_candidates["cuttable"] = [c for _, c, _, _ in rule.pending]
+            key = (knife.name, cuttable.name)
+            spec_c, spec_k = cutting_spec(cuttable), cutting_spec(knife)
+            rule.last_forces[key] = max(f for f, _, _ in steps)
+            width = None
+            if spec_c and "force_per_mm_n" in spec_c:
+                width = rule.section_width_mm(knife, cuttable)
+                if width <= 0:
+                    rule.last_decisions[key] = {"cut": False, "reason": "plane_misses_cuttable", "L_max_mm": width}
+                    continue
+            threshold = cut_checks.threshold_newtons(spec_c, width, setting("min_force_n", spec_c, spec_k))
+            sustain_s = setting("sustain_s", spec_c, spec_k)
+            decision = cut_checks.cut_decision([(f, s) for f, s, _ in steps], threshold, dt, sustain_s,
+                                               setting("start_overlap_m", spec_c, spec_k))
+            rule.last_decisions[key] = dict(decision, threshold_n=threshold, L_max_mm=width)
+            if not decision["cut"]:
+                continue
+            needed = cut_checks.sustain_steps(sustain_s, dt)
+            i = decision["step"]
+            sustained = steps[i - needed + 1:i + 1]
+            forces = [f for f, _, _ in sustained]
+            info = {"threshold_n": threshold, "L_max_mm": width,
+                    "force_per_mm_n": None if width is None else float(spec_c["force_per_mm_n"]),
+                    "sustain_forces_n": forces, "force_mean_n": float(np.mean(forces)),
+                    "force_max_n": float(max(forces)), "point": max(sustained, key=lambda e: e[0])[2],
+                    "sustain_s": float(sustain_s), "sustain_steps": needed,
+                    "contact_steps_before_cut": i + 1, "blocked_contacts": decision["blocked_contacts"],
+                    "force_steps_before_cut": cut_checks.forces_run_before([f for f, _, _ in steps], i)}
+            if cuttable not in best or info["force_max_n"] > best[cuttable][1]["force_max_n"]:
+                best[cuttable] = (knife, info)
+        rule.pending = [(knife, cuttable, info) for cuttable, (knife, info) in best.items()]
+        object_candidates["knife"] = list({k for k, _, _ in rule.pending})
+        object_candidates["cuttable"] = [c for _, c, _ in rule.pending]
         return len(rule.pending) > 0
 
     @property
@@ -296,17 +365,26 @@ class PlaneCuttingRule(BaseTransitionRule):
         self.monitor = BladeContactMonitor()
         #: knife -> {"armed": bool, "clear_s": seconds since the blade last touched a cuttable}
         self.knife_state = {}
-        #: (knife, cuttable, force, point) pairs the condition passed this step
+        #: (knife, cuttable, info) the condition passed this step, info as BladeForceCondition builds it
         self.pending = []
-        #: (knife name, cuttable name) -> last peak force seen while the knife was armed (N), for diagnostics
+        #: (knife name, cuttable name) -> largest force in the last contact seen while the knife was armed (N)
         self.last_forces = {}
+        #: (knife name, cuttable name) -> the last decision (cut_checks.cut_decision, plus threshold_n and L_max_mm)
+        self.last_decisions = {}
         #: the blade contacts of the last simulator step (a Window), whatever the knives' arming
         self.last_window = Window()
         #: one record per cut made or refused, in order (see _plan())
         self.cut_log = []
-        self._blades = {}  # knife -> (blade link, Plane in its frame, thickness in its units)
+        self._blades = {}  # knife -> (blade link, Plane in its frame, thickness in its units, blade collider prim paths)
+        self._edges = {}  # knife -> blade edge direction in the blade link frame (unit)
+        self._edge_sources = {}  # knife -> "declared" or "pca": where that edge direction came from
         self._sources = OrderedDict()  # usd path -> (SourceGeometry, SourceInfo), most recently used last
         self._counters = {}  # source name -> next piece number
+        self._rearm_clock = cut_checks.RearmClock()
+
+    def elapsed_sim_time(self):
+        """The simulated seconds since the rule last looked (see cut_checks.RearmClock)."""
+        return self._rearm_clock.elapsed(og.sim.current_time)
 
     @classproperty
     def candidate_filters(cls):
@@ -342,24 +420,30 @@ class PlaneCuttingRule(BaseTransitionRule):
         """(blade link, blade mid-plane in the link frame, thickness in link units, blade collider prim paths)."""
         if knife not in self._blades:
             name = (cutting_spec(knife) or {}).get("blade", "blade")
+            declared = (cutting_spec(knife) or {}).get("edge_axis")
             stage = og.sim.stage
             cache = lazy.pxr.UsdGeom.XformCache()
-            found = []
+            entries = []
             for link_name, link in knife.links.items():
                 for mesh in link.collision_meshes.values():
-                    prim_name = mesh.prim_path.rsplit("/", 1)[-1]
-                    if link_name != name and not prim_name.startswith(name):
-                        continue
-                    prim = stage.GetPrimAtPath(mesh.prim_path)
-                    M = np.array(cache.ComputeRelativeTransform(prim, stage.GetPrimAtPath(link.prim_path))[0])
-                    pts = np.asarray(prim.GetAttribute("points").Get(), np.float64)
-                    found.append((link, pts @ M[:3, :3] + M[3, :3], mesh.prim_path))
+                    entries.append((link_name, mesh.prim_path.rsplit("/", 1)[-1], link, mesh))
+            chosen = set(cut_checks.blade_mesh_names([(l, m) for l, m, _, _ in entries], name))
+            found = []
+            for link_name, prim_name, link, mesh in entries:
+                if (link_name, prim_name) not in chosen:
+                    continue
+                prim = stage.GetPrimAtPath(mesh.prim_path)
+                M = np.array(cache.ComputeRelativeTransform(prim, stage.GetPrimAtPath(link.prim_path))[0])
+                pts = np.asarray(prim.GetAttribute("points").Get(), np.float64)
+                found.append((link, pts @ M[:3, :3] + M[3, :3], mesh.prim_path))
             if not found:
-                raise ValueError(f"knife {knife.name}: no collider or link named {name!r} for the blade")
+                raise ValueError(f"knife {knife.name}: no collider named {name!r} for the blade")
             links = {id(f[0]) for f in found}
             if len(links) != 1:
                 raise ValueError(f"knife {knife.name}: blade colliders {name!r} span {len(links)} links")
-            plane, thickness = geo.blade_plane_from_points(np.concatenate([f[1] for f in found]))
+            points = np.concatenate([f[1] for f in found])
+            plane, thickness = geo.blade_plane_from_points(points)
+            self._edges[knife], self._edge_sources[knife] = cut_checks.edge_direction(points, declared)
             self._blades[knife] = (found[0][0], plane, thickness, [f[2] for f in found])
         return self._blades[knife]
 
@@ -369,6 +453,41 @@ class PlaneCuttingRule(BaseTransitionRule):
         pos, quat = link.get_position_orientation()
         world, q = geo.plane_to_world(plane, _np(pos), _np(quat), _np(knife.scale))
         return world, thickness / q
+
+    def edge_fields(self, knife):
+        """The knife's edge direction in its link frame and where it came from ("declared" or "pca"), for the cut log and the
+        episode's json. Both are None until the knife's blade has been read (when the knife enters the scene)."""
+        if knife not in self._edges:
+            return {"edge_axis": None, "edge_axis_source": None}
+        return {"edge_axis": [float(v) for v in self._edges[knife]], "edge_axis_source": self._edge_sources[knife]}
+
+    def blade_edge(self, knife):
+        """The blade's edge direction in the world (unit), from the knife's current pose."""
+        link = self._blade(knife)[0]
+        _, quat = link.get_position_orientation()
+        s = np.broadcast_to(_np(knife.scale), (3,))
+        v = geo.quat_xyzw_to_matrix(_np(quat)) @ (s * self._edges[knife])
+        return v / np.linalg.norm(v)
+
+    def section_width_mm(self, knife, cuttable):
+        """The knife-edge width (mm) of the cuttable's section by the blade plane, measured along the blade's edge.
+
+        Zero if the plane misses the cuttable. The width is taken from the cuttable's own colliders (the uncut object at
+        the moment of contact), in world units: the section's extent in its link frame times the edge's length in that
+        frame, which is exact for a uniform scale.
+        """
+        plane_w, _ = self.blade_plane(knife)
+        pos, quat = (_np(x) for x in cuttable.get_position_orientation())
+        scale = np.broadcast_to(_np(cuttable.scale), (3,))
+        plane_l, _ = geo.plane_to_local(plane_w, pos, quat, scale)
+        along = scale * (geo.quat_xyzw_to_matrix(quat).T @ self.blade_edge(knife))
+        source, _ = self._source(cuttable)
+        hulls = [SimpleNamespace(points=h) for h in source.hulls]
+        try:
+            width = geo.section_extent(hulls, plane_l, along)
+        except ValueError:  # the edge lies along the plane's normal in this frame: the blade cannot section it
+            return 0.0
+        return 1000.0 * width * float(np.linalg.norm(along))
 
     # ------------------------------------------------------------------------------------------------ the cut
     def _source(self, obj):
@@ -389,15 +508,15 @@ class PlaneCuttingRule(BaseTransitionRule):
     def transition(self, object_candidates):
         t_start = time.perf_counter()
         plans = []
-        for knife, cuttable, force, point in self.pending:
+        for knife, cuttable, info in self.pending:
             self.knife_state[knife]["armed"] = False  # refused or failed too: no retrying every step of the stroke
             self.knife_state[knife]["clear_s"] = 0.0
             try:
-                plan = self._plan(knife, cuttable, force, point)
+                plan = self._plan(knife, cuttable, info)
             except Exception as e:  # noqa: BLE001 - a cut that cannot be planned must not stop the simulation
                 log.error(f"cutting {cuttable.name} failed: {type(e).__name__}: {e}", exc_info=True)
-                self.cut_log.append({"knife": knife.name, "cuttable": cuttable.name, "force_n": float(force),
-                                     "refused": f"error: {type(e).__name__}: {e}"})
+                self.cut_log.append({"knife": knife.name, "cuttable": cuttable.name, "force_n": info["force_max_n"],
+                                     "refused": f"error: {type(e).__name__}: {e}", **self.edge_fields(knife)})
                 plan = None
             if plan is not None:
                 plans.append(plan)
@@ -406,6 +525,8 @@ class PlaneCuttingRule(BaseTransitionRule):
             return TransitionResults(add=[], remove=[])
 
         t0 = time.perf_counter()
+        for p in plans:
+            self.monitor.forget(p["parent"])
         og.sim.batch_remove_objects([p["parent"] for p in plans])
         t1 = time.perf_counter()
         pieces = [USDObject(**args) for p in plans for args in p["args"]]
@@ -432,11 +553,18 @@ class PlaneCuttingRule(BaseTransitionRule):
                      f"{plan['record']['force_n']:.1f} N into {plan['record']['pieces']}")
         return TransitionResults(add=[], remove=[])
 
-    def _plan(self, knife, cuttable, force, point):
+    def _plan(self, knife, cuttable, info):
         """Everything the swap needs for one cut, with the piece files written; None if the cut is refused."""
         timings = {}
         spec = cutting_spec(cuttable) or {}
-        record = {"knife": knife.name, "cuttable": cuttable.name, "force_n": float(force),
+        point = info["point"]
+        record = {"knife": knife.name, "cuttable": cuttable.name, "force_n": info["force_max_n"],
+                  "force_mean_n": info["force_mean_n"], "sustain_forces_n": info["sustain_forces_n"],
+                  "threshold_n": info["threshold_n"], "force_per_mm_n": info["force_per_mm_n"],
+                  "L_max_mm": info["L_max_mm"], "sustain_s": info["sustain_s"], "sustain_steps": info["sustain_steps"],
+                  "contact_steps_before_cut": info["contact_steps_before_cut"],
+                  "force_steps_before_cut": info["force_steps_before_cut"], **self.edge_fields(knife),
+                  "blocked_contacts": info["blocked_contacts"],
                   "contact_point": None if point is None else list(point), "sim_time_s": float(og.sim.current_time),
                   "timings": timings}
         t = time.perf_counter()
@@ -445,13 +573,16 @@ class PlaneCuttingRule(BaseTransitionRule):
         scale = _np(cuttable.scale)
         plane_l, k = geo.plane_to_local(plane_w, pos, quat, scale)
         half_gap = (thickness / 2 + SETTINGS.gap_margin_m) / k
+        blade_link = self._blade(knife)[0]
         record.update(plane_origin=plane_w.origin.tolist(), plane_normal=plane_w.normal.tolist(),
                       blade_thickness_m=float(thickness), half_gap_m=float(half_gap * k), parent_pos=pos.tolist(),
-                      parent_quat=quat.tolist(), parent_scale=scale.tolist())
+                      parent_quat=quat.tolist(), parent_scale=scale.tolist(),
+                      blade_edge_world=self.blade_edge(knife).tolist(),
+                      blade_approach_mps=float(_np(blade_link.get_linear_velocity()) @ plane_w.normal))
         timings["plane_s"] = time.perf_counter() - t
         try:
             t = time.perf_counter()
-            source, info = self._source(cuttable)
+            source, info_src = self._source(cuttable)
             timings["read_source_s"] = time.perf_counter() - t
             result = geo.cut_geometry(source, plane_l, half_gap, max_hulls=setting("max_hulls", spec),
                                       min_fraction=setting("min_piece_fraction", spec))
@@ -488,9 +619,9 @@ class PlaneCuttingRule(BaseTransitionRule):
         for piece, mass in zip(result.pieces, masses):
             name = self._piece_name(root)
             path, digest, materials = usd_io.write_piece(
-                SETTINGS.pieces_dir, name, piece, info, category=f"half_{root_category}", mass=float(mass),
+                SETTINGS.pieces_dir, name, piece, info_src, category=f"half_{root_category}", mass=float(mass),
                 interior_color=setting("interior_color", spec), generation=generation)
-            self._remember(path, usd_io.piece_source(piece, path, info, generation, materials))
+            self._remember(path, usd_io.piece_source(piece, path, info_src, generation, materials))
             piece_spec = {k: copy.deepcopy(v) for k, v in spec.items()}
             piece_spec.update(role="cuttable", source=root, source_category=root_category, parent=cuttable.name,
                               generation=generation)

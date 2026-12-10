@@ -19,6 +19,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from elrobot_main_allowance import EXPECTED as ELROBOT_EXPECTED
+from elrobot_main_allowance import normalise_main
+
 ROOT = Path(__file__).resolve().parents[1]
 GEN = ROOT / "scripts/cutting/tofu_policy_episodes.py"
 # integration's runner before this option (the port's base): no DART block, and setup.json writes vars(args)
@@ -169,8 +172,10 @@ def _if_index(body, test_text):
     return [i for i, s in enumerate(body) if isinstance(s, ast.If) and _is_test(s.test, test_text)]
 
 
-MAIN = _function(CURRENT, "main")
+MAIN_RAW = _function(CURRENT, "main")
 MAIN_BASE = _function(BASE, "main")
+# main with the ElRobot's nodes taken out, each listed in elrobot_main_allowance.py and counted
+MAIN, ELROBOT_COUNTS = normalise_main(MAIN_RAW, MAIN_BASE)
 
 
 def _is_probe_arg(stmt):
@@ -471,7 +476,7 @@ def test_kit_settings_block_content_and_place():
 
 
 def test_kit_settings_are_set_only_inside_the_kit_branch_and_before_the_environment():
-    parents = _parents(CURRENT)
+    parents = _parents(MAIN)
     body = MAIN.body
     kit_stmt = body[next(i for i, s in enumerate(body) if _is_kit_if(s))]
     calls = [n for n in ast.walk(MAIN) if isinstance(n, ast.Call) and _text(n.func) == "og.app.set_setting"]
@@ -510,6 +515,10 @@ def test_visual_bg_is_defined_on_every_path_before_its_use():
     init = [i for i, s in enumerate(body) if _is_visual_init(s)]
     assert len(init) == 1 and init[0] < next(i for i, s in enumerate(body) if _is_visual_if(s))
     assert init[0] < next(i for i, s in enumerate(body) if _is_kit_if(s))
+
+
+def test_the_elrobot_nodes_of_main_are_exactly_the_listed_ones():
+    assert ELROBOT_COUNTS == ELROBOT_EXPECTED, "the ElRobot's nodes in main differ from the list in elrobot_main_allowance.py"
 
 
 def test_main_matches_the_base_outside_the_allowed_additions():
@@ -563,9 +572,9 @@ def test_ccm_hook_content_and_place():
 
 
 def test_ccm_is_applied_only_inside_its_branch_and_then_renders_three_times():
-    parents = _parents(CURRENT)
+    parents = _parents(MAIN)
     branch = MAIN.body[_ccm_index(MAIN.body)]
-    calls = [n for n in ast.walk(CURRENT) if isinstance(n, ast.Call) and _text(n.func) == "apply_splat_ccm"]
+    calls = [n for n in ast.walk(MAIN) if isinstance(n, ast.Call) and _text(n.func) == "apply_splat_ccm"]
     assert len(calls) == 1
     assert any(s is branch for s in _enclosing_ifs(calls[0], parents))
     loops = [s for s in branch.body if isinstance(s, ast.For)]

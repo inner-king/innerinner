@@ -40,7 +40,7 @@ links).
 
 Example (repository root; boots Isaac Sim and needs the GPU, which is shared: see --allow-busy-gpu;
 a cook run takes about 140 s on an RTX 3060, of which 96 s cutting):
-    PYTHONPATH=$PWD OMNIGIBSON_DATA_PATH=/home/inner/real2sim/SimFoundry/deps/BEHAVIOR-1K/datasets \\
+    PYTHONPATH=$PWD OMNIGIBSON_DATA_PATH=/path/to/real2sim/SimFoundry/deps/BEHAVIOR-1K/datasets \\
         ~/miniforge3/envs/simfoundry/bin/python scripts/cutting/tofu_og_cut.py --stroke cook \\
         --reference Data/tofu_reference/chefd_side.mp4 --out results/tofu_og/cook
 """
@@ -529,7 +529,13 @@ def grasp_knife(run, knife, robot, arm):
 
 
 def move_knife(run, K_in_E, K_target, gripper, speed=0.15, ang_speed=0.8, settle=0.4, phase="approach"):
-    """Takes the held knife to ``K_target`` along a minimum-jerk path, then holds it there for ``settle`` s."""
+    """Takes the held knife to ``K_target`` along a minimum-jerk path, then holds it there for ``settle`` s.
+
+    A run with a ``planner`` (the ElRobot) plans the move whole, retimes it within the joint speed limit and runs it (elrobot_path).
+    """
+    planner = getattr(run, "planner", None)
+    if planner is not None and planner.take_move_unit():
+        return planner.move(run, K_in_E, K_target, gripper, speed=speed, ang_speed=ang_speed, settle=settle, phase=phase)
     run.phase = phase
     K0 = run.knife_pose()
     dist = float(np.linalg.norm(K_target[:3, 3] - K0[:3, 3]))
@@ -547,7 +553,13 @@ def move_knife(run, K_in_E, K_target, gripper, speed=0.15, ang_speed=0.8, settle
 
 # ------------------------------------------------------------------------------------------------ strokes
 def cook(run, K_in_E, traj, W, lead=0.0, after=1.0):
-    """The cook's stroke: the knife pose of the trajectory at every physics step."""
+    """The cook's stroke: the knife pose of the trajectory at every physics step.
+
+    A run with a ``planner`` (the ElRobot) plans the stroke whole and retimes it; its bottoms are the lowest height (elrobot_path).
+    """
+    planner = getattr(run, "planner", None)
+    if planner is not None:
+        return planner.cook(run, K_in_E, traj, W, lead=lead, after=after, gripper=CLOSE, to_world=knife_world, bottoms=False)
     E_in_K = np.linalg.inv(K_in_E)
     n = int(math.ceil(traj.duration / run.dt))
     cut_t = traj.cut_times[0]

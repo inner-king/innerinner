@@ -1,0 +1,592 @@
+{
+ "what": "reference joint paths and values for elrobot_self_eye (see scripts/cutting/tools/self_eye_reference.py)",
+ "expected_from": "path_check_v9c.dists",
+ "paths_npz": "self_eye_reference_v9b3_paths.npz",
+ "paths_npz_sha256": "40b74cd9a831cf8a9b80de88d6c804c865e3a8ae665a0545f452ab85a000b0e3",
+ "tools_md5": {
+  "path_check_v9b4.py": "9fe863b6341236b83788ac7a18060faf",
+  "path_check_v9b5dirs.py": "a7bafc41a4fba5b4285a49cdd6644ac8",
+  "path_check_v9b3r3.py": "c5692c326395614f39c64f140c693aaf",
+  "path_check_v9.py": "e9e6a2c8cca4244ed7c57fa2c9982863",
+  "path_check_v3.py": "9cc22043e1024e2df289f1a851aba81a",
+  "path_check_v8.py": "0aca64068d0837a7dcd8d1cb1a05a2b1",
+  "path_check_v6.py": "3e4a643bdf591d679327e54ed6f8fc54",
+  "path_check.py": "d55d20f53144d09b984a5f194da89ba9",
+  "scene_path.py": "ef3f16065216a825436a575436e3788c",
+  "path_check_v9c.py": "27caecc7a2fc9e66ef556c277d0d6f0f"
+ },
+ "ONEARM_SRC": "/path/to/simfoundry_logs/one_arm_elrobot/src_803a015",
+ "base_json": {
+  "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9b3_robot_base_20261130_220854.json",
+  "sha256": "a06ee70a66a8538535742471e716ceadb497fb5977982cb1f9400a96833fb14d"
+ },
+ "digest_ref": {
+  "path": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/runs/v9b4/digest_ref.json",
+  "md5": "215640325308fa179bb705344a1b78e0",
+  "same_input": true
+ },
+ "scene": "/path/to/simfoundry_logs/onearm_dice_policy/scenes/lidar_kitchen_full_lidar_boardfit",
+ "camera": {
+  "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/topdown_camera_20261128_214129.json",
+  "md5": "cec166d5ec20eba142e1647f1316b2ed"
+ },
+ "versions": {
+  "python": "3.11.17",
+  "numpy": "1.26.4"
+ },
+ "B": [
+  [
+   0.983185481928226,
+   0.18260971530989786,
+   0.0,
+   -0.2759613481424469
+  ],
+  [
+   -0.18260971530989786,
+   0.983185481928226,
+   0.0,
+   -0.17957445768112706
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.0853
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "pedestal_v9": [
+  [
+   -0.05,
+   -0.0107,
+   -0.0853
+  ],
+  [
+   0.05,
+   0.0566,
+   0.0
+  ]
+ ],
+ "pedestal_v3": [
+  [
+   -0.05,
+   -0.0107,
+   -0.0853
+  ],
+  [
+   0.05,
+   0.0566,
+   0.0
+  ]
+ ],
+ "T_G_knife": [
+  [
+   0.011940342870111724,
+   -0.9999287115650519,
+   1.4228071420015655e-11,
+   0.00042381434993205014
+  ],
+  [
+   0.5075489150681937,
+   0.00606074011768605,
+   -0.8616016285049174,
+   0.12417286071363112
+  ],
+  [
+   0.8615402062731862,
+   0.010287818869016554,
+   0.5075851000154303,
+   -0.04153508487129276
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "T_G_cam": [
+  [
+   0.6554448118824947,
+   -0.3643018245382685,
+   0.6615710689067429,
+   0.14095389311788625
+  ],
+  [
+   0.3833592356502216,
+   -0.5942485413380396,
+   -0.7070391556054663,
+   0.0
+  ],
+  [
+   0.6507132970963471,
+   0.7170445256437714,
+   -0.24983865438778644,
+   -0.051303021498850306
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "CAM_PTS": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -0.01
+  ],
+  [
+   0.004365625,
+   0.004365625,
+   -0.01
+  ],
+  [
+   -0.004365625,
+   0.004365625,
+   -0.01
+  ],
+  [
+   0.004365625,
+   -0.004365625,
+   -0.01
+  ],
+  [
+   -0.004365625,
+   -0.004365625,
+   -0.01
+  ]
+ ],
+ "hand_links": [
+  "Gripper_Base_v1_1",
+  "Gripper_Jaw_01_v1_1",
+  "Gripper_Jaw_02_v1_1",
+  "ST3215_8_v1_1"
+ ],
+ "own_links": [
+  "Joint_01_1",
+  "Joint_02_1",
+  "Joint_03_v1_1",
+  "Joint_04_v1_1",
+  "Joint_05_v1_1",
+  "Joint_06_v1_1",
+  "ST3215_1_v1_1",
+  "ST3215_2_v1_1",
+  "ST3215_3_v1_1",
+  "ST3215_4_v1_1",
+  "ST3215_5_v1_1",
+  "ST3215_6_v1_1",
+  "ST3215_7_v1_1",
+  "base_link"
+ ],
+ "self_mm": 10.0,
+ "eye_mm": 10.0,
+ "cases": {
+  "C1_s2": {
+   "source": {
+    "control": "C1",
+    "second_deg": 90,
+    "seed": 2,
+    "cut": null,
+    "synthetic": false,
+    "cut_ranges": [
+     [
+      487,
+      697
+     ],
+     [
+      787,
+      997
+     ],
+     [
+      1087,
+      1297
+     ],
+     [
+      2023,
+      2233
+     ],
+     [
+      2323,
+      2533
+     ],
+     [
+      2623,
+      2833
+     ]
+    ],
+    "v9b4_why": "b IK residual 101.40 mm 30.62 deg at retimed pose 1662 (turn)"
+   },
+   "poses": 2833,
+   "knife_self": {
+    "mm": 61.011,
+    "pose": 1830,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 100.134,
+    "pose": 1165,
+    "mesh": "Joint_06_v1_1"
+   },
+   "v9b4_knife_self": {
+    "mm": 61.011,
+    "pose": 1830,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle"
+   },
+   "h_ped": {
+    "mm": 35.754,
+    "pose": 1309,
+    "part": "knife_handle"
+   }
+  },
+  "C1_s4": {
+   "source": {
+    "control": "C1",
+    "second_deg": 90,
+    "seed": 4,
+    "cut": null,
+    "synthetic": false,
+    "cut_ranges": [
+     [
+      499,
+      709
+     ],
+     [
+      799,
+      1009
+     ],
+     [
+      1099,
+      1309
+     ],
+     [
+      2047,
+      2257
+     ],
+     [
+      2347,
+      2557
+     ],
+     [
+      2647,
+      2857
+     ]
+    ],
+    "v9b4_why": "b IK residual 92.77 mm 28.20 deg at retimed pose 1641 (turn)"
+   },
+   "poses": 2857,
+   "knife_self": {
+    "mm": 61.011,
+    "pose": 1799,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 100.134,
+    "pose": 1629,
+    "mesh": "Joint_06_v1_1"
+   },
+   "v9b4_knife_self": {
+    "mm": 61.011,
+    "pose": 1799,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle"
+   },
+   "h_ped": {
+    "mm": 43.789,
+    "pose": 2152,
+    "part": "Joint_02_1"
+   }
+  },
+  "C2_s0": {
+   "source": {
+    "control": "C2",
+    "second_deg": -90,
+    "seed": 0,
+    "cut": null,
+    "synthetic": false,
+    "cut_ranges": [
+     [
+      499,
+      709
+     ],
+     [
+      799,
+      1009
+     ],
+     [
+      1099,
+      1309
+     ],
+     [
+      1999,
+      2209
+     ],
+     [
+      2299,
+      2509
+     ],
+     [
+      2599,
+      2809
+     ]
+    ],
+    "v9b4_why": "(i) knife_self 0.0 mm base_link (P3_turn, turn)"
+   },
+   "poses": 2809,
+   "knife_self": {
+    "mm": 0.0,
+    "pose": 1511,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 0.0,
+    "pose": 1720,
+    "mesh": "Joint_02_1"
+   },
+   "v9b4_knife_self": {
+    "mm": 0.0,
+    "pose": 1511,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "h_ped": {
+    "mm": 10.003,
+    "pose": 1644,
+    "part": "knife_handle"
+   }
+  },
+  "C2_s4": {
+   "source": {
+    "control": "C2",
+    "second_deg": -90,
+    "seed": 4,
+    "cut": null,
+    "synthetic": false,
+    "cut_ranges": [
+     [
+      499,
+      709
+     ],
+     [
+      799,
+      1009
+     ],
+     [
+      1099,
+      1309
+     ],
+     [
+      1999,
+      2209
+     ],
+     [
+      2299,
+      2509
+     ],
+     [
+      2599,
+      2809
+     ]
+    ],
+    "v9b4_why": "(i) knife_self 0.0 mm base_link (P3_turn, turn)"
+   },
+   "poses": 2809,
+   "knife_self": {
+    "mm": 0.0,
+    "pose": 1660,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 33.905,
+    "pose": 2700,
+    "mesh": "base_link"
+   },
+   "v9b4_knife_self": {
+    "mm": 0.0,
+    "pose": 1660,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "h_ped": {
+    "mm": 10.019,
+    "pose": 1904,
+    "part": "knife_handle"
+   }
+  },
+  "C2_s0_before_knife_self": {
+   "source": {
+    "control": "C2",
+    "second_deg": -90,
+    "seed": 0,
+    "cut": [
+     0,
+     1511
+    ],
+    "synthetic": false,
+    "cut_ranges": null,
+    "v9b4_why": "(i) knife_self 0.0 mm base_link (P3_turn, turn)"
+   },
+   "poses": 1511,
+   "knife_self": {
+    "mm": 0.573,
+    "pose": 1510,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 100.134,
+    "pose": 344,
+    "mesh": "Joint_06_v1_1"
+   },
+   "h_ped": {
+    "mm": 10.487,
+    "pose": 748,
+    "part": "knife_handle"
+   }
+  },
+  "C2_s0_before_eye": {
+   "source": {
+    "control": "C2",
+    "second_deg": -90,
+    "seed": 0,
+    "cut": [
+     0,
+     1720
+    ],
+    "synthetic": false,
+    "cut_ranges": null,
+    "v9b4_why": "(i) knife_self 0.0 mm base_link (P3_turn, turn)"
+   },
+   "poses": 1720,
+   "knife_self": {
+    "mm": 0.0,
+    "pose": 1511,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 0.058,
+    "pose": 1719,
+    "mesh": "Joint_02_1"
+   },
+   "h_ped": {
+    "mm": 10.003,
+    "pose": 1644,
+    "part": "knife_handle"
+   }
+  },
+  "C2_s4_before_knife_self": {
+   "source": {
+    "control": "C2",
+    "second_deg": -90,
+    "seed": 4,
+    "cut": [
+     0,
+     1660
+    ],
+    "synthetic": false,
+    "cut_ranges": null,
+    "v9b4_why": "(i) knife_self 0.0 mm base_link (P3_turn, turn)"
+   },
+   "poses": 1660,
+   "knife_self": {
+    "mm": 0.318,
+    "pose": 1659,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 100.134,
+    "pose": 261,
+    "mesh": "Joint_06_v1_1"
+   },
+   "h_ped": {
+    "mm": 10.127,
+    "pose": 1602,
+    "part": "knife_handle"
+   }
+  },
+  "synthetic_to_contact": {
+   "source": {
+    "control": null,
+    "second_deg": null,
+    "seed": null,
+    "cut": null,
+    "synthetic": true,
+    "from": [
+     "C1_s2",
+     1830
+    ],
+    "to": [
+     "C2_s0",
+     1511
+    ]
+   },
+   "poses": 50,
+   "knife_self": {
+    "mm": 0.0,
+    "pose": 49,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 100.134,
+    "pose": 12,
+    "mesh": "Joint_06_v1_1"
+   },
+   "h_ped": {
+    "mm": 14.342,
+    "pose": 44,
+    "part": "knife_handle"
+   }
+  },
+  "synthetic_to_box": {
+   "source": {
+    "control": null,
+    "second_deg": null,
+    "seed": null,
+    "cut": null,
+    "synthetic": true,
+    "from": [
+     "C2_s0",
+     1644
+    ],
+    "walk_steps": 15
+   },
+   "poses": 40,
+   "knife_self": {
+    "mm": 0.0,
+    "pose": 24,
+    "link": "base_link",
+    "knife_part": "knife_handle"
+   },
+   "eye": {
+    "mm": 41.578,
+    "pose": 0,
+    "mesh": "Joint_02_1"
+   },
+   "h_ped": {
+    "mm": 4.94,
+    "pose": 39,
+    "part": "knife_handle"
+   }
+  }
+ },
+ "h_ped_from": "path_check_v9c.dists (--add-h-ped on the stored paths)"
+}

@@ -31,7 +31,7 @@ set -uo pipefail
 HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 REPO="$(cd "${HERE}/../.." && pwd)"
 export SIMFOUNDRY_PY="${SIMFOUNDRY_PY:-${HOME}/miniforge3/envs/simfoundry/bin/python}"
-export OPENPI_DIR="${OPENPI_DIR:-/home/inner/real2sim/tools/openpi}"
+export OPENPI_DIR="${OPENPI_DIR:-${SIMFOUNDRY_TOOLS:-tools}/openpi}"
 export OPENPI_DATA_HOME="${OPENPI_DATA_HOME:-${HOME}/.cache/openpi}"
 export EVAL_ROOT="${EVAL_ROOT:-${REPO}/results/policy_eval_ours/openpi_local}"
 export PYTHONPATH="${REPO}:${OPENPI_DIR}/packages/openpi-client/src${PYTHONPATH:+:${PYTHONPATH}}"

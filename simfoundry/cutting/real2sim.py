@@ -100,8 +100,24 @@ def _quat_xyzw_to_matrix(q):
     )
 
 
+def object_scales(scene_dir):
+    """The scale each object has in the scene JSON (``args.scale``, default 1), by object name; {} without a scene JSON.
+
+    OmniGibson applies this scale to the object's own mesh, in its own frame, before the object's pose. A reconstruction
+    reads the stage-11 mesh, so it must apply the same scale to stay the object the scene holds.
+    """
+    path = Path(scene_dir) / "s14_og" / "reconstructed_og_scene.json"
+    if not path.exists():
+        return {}
+    init = json.loads(path.read_text(encoding="utf-8")).get("objects_info", {}).get("init_info", {})
+    return {name: np.asarray(entry.get("args", {}).get("scale", [1.0, 1.0, 1.0]), dtype=float).reshape(3)
+            for name, entry in init.items()}
+
+
 def load_reconstruction(scene_dir, img_idx=None) -> Reconstruction:
     """Reads a finished Pipeline A scene (stages 2, 4, 11 and 12 or 14).
+
+    The objects' meshes are scaled by the scene JSON's ``args.scale`` (1 leaves them as they are), then posed.
 
     Args:
         scene_dir: ``<root_dir>/<scene_name>``.
@@ -119,6 +135,7 @@ def load_reconstruction(scene_dir, img_idx=None) -> Reconstruction:
     if pose_file is None:
         raise FileNotFoundError(f"no object poses in {scene_dir} (looked for {POSE_FILES})")
     poses = json.loads((scene_dir / pose_file).read_text())
+    scales = object_scales(scene_dir)
     objects = {}
     for entry in info.values():
         name, cat, model = entry["name"], entry["category"], entry["model"]
@@ -126,6 +143,9 @@ def load_reconstruction(scene_dir, img_idx=None) -> Reconstruction:
             continue
         obj = scene_dir / "s11_sim" / "objects" / cat / model / "urdf" / "shape" / "visual" / f"{cat}_{model}_link_textured_mesh.obj"
         mesh = trimesh.load(obj, process=False, force="mesh")
+        scale = scales.get(name)
+        if scale is not None and not np.allclose(scale, 1.0):
+            mesh.apply_scale(scale)
         pos, quat = poses[name]
         T = np.eye(4)
         T[:3, :3] = _quat_xyzw_to_matrix(quat)

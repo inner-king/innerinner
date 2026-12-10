@@ -1,0 +1,1800 @@
+{
+ "seed": 952,
+ "mode": "dice",
+ "draw": {
+  "shift_m": [
+   -0.006136733658961604,
+   -0.003574805048608489
+  ],
+  "yaw_deg": 2.304978705729777,
+  "start_m": [
+   -0.018972704678497404,
+   0.010010539441823223,
+   -0.011945022185550616
+  ],
+  "tilt_deg": 33.098805768212635,
+  "descend_m_s": 0.059543960693923044
+ },
+ "outcome": {
+  "n_cuts": 6,
+  "cut_complete": true,
+  "connected_pieces": 16,
+  "piece_masses_g": [
+   15.4,
+   15.2,
+   15.1,
+   14.4,
+   14.3,
+   14.1,
+   14.1,
+   13.8,
+   13.8,
+   13.2,
+   12.9,
+   12.7,
+   12.6,
+   11.7,
+   11.7,
+   10.8
+  ],
+  "second_piece_frac": 0.0706,
+  "smallest_piece_frac": 0.0499,
+  "ligament_mm": 0.0,
+  "edge_min_above_board_mm": -0.72,
+  "board_moved_mm": 0.0,
+  "held": true,
+  "hand_drift_deg": 0.056,
+  "sim_blown": false,
+  "floor_hits": null,
+  "max_force_n": 1.6849,
+  "max_force_at": {
+   "t": 6.525,
+   "phase": "stroke",
+   "clear_mm": 8.559
+  },
+  "physics_steps": 2966,
+  "solver_steps": 2350,
+  "ticks": 247,
+  "mpm_step_ms": 37.74,
+  "wall_s": 291.5,
+  "mount_drift_max_mm": 0.0336,
+  "mount_drift_max_deg": 0.0564,
+  "ik_max_residual_mm": 0.00156,
+  "ik_max_residual_deg": 0.000541,
+  "ik_max_residual_rad": 9.44e-06,
+  "ik_iterations_max": 200,
+  "ik_over_limit": false,
+  "ik_over_limit_steps": 0,
+  "ik_over_limit_ticks": 0,
+  "tracking_mm_max": 10.5163,
+  "tracking_mm_median": 1.8959,
+  "tracking_deg_max": 2.4521,
+  "tracking_deg_median": 0.0634,
+  "joint_track_max_rad": [
+   0.030777,
+   0.040424,
+   0.094775,
+   0.085544,
+   0.124177,
+   0.04837,
+   0.133676
+  ],
+  "cut_clearance": [
+   {
+    "cut": 0,
+    "measured_min_mm": -0.42978356566478887,
+    "command_min_mm": 0.9426218726031697
+   },
+   {
+    "cut": 1,
+    "measured_min_mm": -0.7198290949848394,
+    "command_min_mm": 0.526079435603441
+   },
+   {
+    "cut": 2,
+    "measured_min_mm": -0.5272236949088078,
+    "command_min_mm": 0.0794627682900173
+   },
+   {
+    "cut": 3,
+    "measured_min_mm": -0.5241315424267413,
+    "command_min_mm": -0.20953528666593432
+   },
+   {
+    "cut": 4,
+    "measured_min_mm": -0.5727112922483836,
+    "command_min_mm": -0.6525584670470566
+   },
+   {
+    "cut": 5,
+    "measured_min_mm": -0.13258112935972746,
+    "command_min_mm": -0.5734460286278276
+   }
+  ],
+  "board_contact": {
+   "max_n": 1.1949328817066458,
+   "step": 2135,
+   "t_s": 19.85,
+   "phase": "stroke",
+   "steps_in_contact": 8
+  },
+  "success": false,
+  "other_objects_moved_mm": {
+   "iter_6": 0.23,
+   "iter_5": 0.0,
+   "iter_3": 0.0,
+   "iter_2": 0.0,
+   "counter_patch_1": 0.0,
+   "counter_patch_2": 0.0,
+   "counter_patch_3": 0.0,
+   "counter_patch_4": 0.0
+  },
+  "dice": {
+   "expected_pieces": 16,
+   "planned_cuts": 6,
+   "n_cuts": 6,
+   "cut_complete": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "all_cuts_complete": true,
+   "pieces": 16,
+   "pieces_over_tenth": 16,
+   "piece_mass_g": [
+    15.37,
+    15.22,
+    15.06,
+    14.39,
+    14.28,
+    14.08,
+    14.06,
+    13.84,
+    13.79,
+    13.2,
+    12.89,
+    12.67,
+    12.57,
+    11.74,
+    11.73,
+    10.75
+   ],
+   "mass_ratio_to_ideal": [
+    1.14,
+    1.129,
+    1.117,
+    1.068,
+    1.06,
+    1.045,
+    1.043,
+    1.027,
+    1.023,
+    0.979,
+    0.957,
+    0.94,
+    0.933,
+    0.871,
+    0.87,
+    0.798
+   ],
+   "mass_cv": 0.0962,
+   "ratio_min": 0.798,
+   "ratio_max": 1.14,
+   "crumbs_mass_frac": 0.0,
+   "escaped_frac": 0.0,
+   "pieces_report": {
+    "pieces": 16,
+    "pieces_over_tenth": 16,
+    "mass_ratio_to_ideal": [
+     1.207,
+     1.135,
+     1.129,
+     1.11,
+     1.087,
+     1.069,
+     1.054,
+     1.018,
+     0.99,
+     0.977,
+     0.961,
+     0.937,
+     0.892,
+     0.849,
+     0.826,
+     0.76
+    ],
+    "complete_cuts": 6,
+    "method": "cells of the complete cuts' planes (dice_pieces_report.py)"
+   }
+  },
+  "dice_plan": {
+   "counts": [
+    3,
+    3
+   ],
+   "food_shift_mm": [
+    0.0,
+    0.0
+   ],
+   "plan_clear": true,
+   "directions": [
+    {
+     "yaw_deg": 0.0,
+     "food_along_edge_m": -0.0208,
+     "clearance_m": 0.021
+    },
+    {
+     "yaw_deg": -90.0,
+     "food_along_edge_m": -0.0213,
+     "clearance_m": 0.023
+    }
+   ],
+   "plan_obstacles": [
+    "iter_6",
+    "iter_5",
+    "iter_3",
+    "iter_2",
+    "counter_patch_1",
+    "counter_patch_2",
+    "counter_patch_3",
+    "counter_patch_4",
+    "pedestal_onearm"
+   ],
+   "first_candidates": 1,
+   "second_candidates": 1,
+   "strokes": [
+    {
+     "direction": 0,
+     "index": 1,
+     "yaw_deg": 0.0,
+     "at_m": 0.0434,
+     "axis": 1,
+     "food_along_edge_m": -0.0213,
+     "began_cut": true,
+     "cut": 0,
+     "knife_end_z_m": 0.0446,
+     "end_margin_mm": [
+      5.0,
+      5.0
+     ],
+     "slip_m": 0.007319,
+     "bottom_ticks": 3,
+     "slip_command_m": [
+      -0.003659,
+      0.003659
+     ],
+     "slip_measured_m": [
+      -0.216348,
+      -0.209662
+     ]
+    },
+    {
+     "direction": 0,
+     "index": 2,
+     "yaw_deg": 0.0,
+     "at_m": 0.0646,
+     "axis": 1,
+     "food_along_edge_m": -0.0213,
+     "began_cut": true,
+     "cut": 1,
+     "knife_end_z_m": 0.045,
+     "end_margin_mm": [
+      5.0,
+      5.0
+     ],
+     "slip_m": 0.007746,
+     "bottom_ticks": 3,
+     "slip_command_m": [
+      -0.003873,
+      0.003873
+     ],
+     "slip_measured_m": [
+      -0.237528,
+      -0.230852
+     ]
+    },
+    {
+     "direction": 0,
+     "index": 3,
+     "yaw_deg": 0.0,
+     "at_m": 0.0885,
+     "axis": 1,
+     "food_along_edge_m": -0.0213,
+     "began_cut": true,
+     "cut": 2,
+     "knife_end_z_m": 0.0453,
+     "end_margin_mm": [
+      5.0,
+      5.0
+     ],
+     "slip_m": 0.008088,
+     "bottom_ticks": 3,
+     "slip_command_m": [
+      -0.004044,
+      0.004044
+     ],
+     "slip_measured_m": [
+      -0.261432,
+      -0.254752
+     ]
+    },
+    {
+     "direction": 1,
+     "index": 1,
+     "yaw_deg": -90.0,
+     "at_m": 0.0442,
+     "axis": 0,
+     "food_along_edge_m": -0.0213,
+     "began_cut": true,
+     "cut": 3,
+     "knife_end_z_m": 0.0454,
+     "end_margin_mm": [
+      5.0,
+      5.0
+     ],
+     "slip_m": 0.012921,
+     "bottom_ticks": 3,
+     "slip_command_m": [
+      -0.006461,
+      0.006461
+     ],
+     "slip_measured_m": [
+      0.055012,
+      0.062942
+     ]
+    },
+    {
+     "direction": 1,
+     "index": 2,
+     "yaw_deg": -90.0,
+     "at_m": 0.0667,
+     "axis": 0,
+     "food_along_edge_m": -0.0213,
+     "began_cut": true,
+     "cut": 4,
+     "knife_end_z_m": 0.0457,
+     "end_margin_mm": [
+      5.0,
+      5.0
+     ],
+     "slip_m": 0.013731,
+     "bottom_ticks": 3,
+     "slip_command_m": [
+      -0.006865,
+      0.006865
+     ],
+     "slip_measured_m": [
+      0.033007,
+      0.040702
+     ]
+    },
+    {
+     "direction": 1,
+     "index": 3,
+     "yaw_deg": -90.0,
+     "at_m": 0.0916,
+     "axis": 0,
+     "food_along_edge_m": -0.0213,
+     "began_cut": true,
+     "cut": 5,
+     "knife_end_z_m": 0.0458,
+     "end_margin_mm": [
+      5.0,
+      5.0
+     ],
+     "slip_m": 0.014264,
+     "bottom_ticks": 3,
+     "slip_command_m": [
+      -0.007132,
+      0.007132
+     ],
+     "slip_measured_m": [
+      0.00762,
+      0.015234
+     ]
+    }
+   ],
+   "dwell": {
+    "ticks": 2,
+    "s": 0.2
+   }
+  },
+  "dice_basic": true,
+  "dice_strict": true,
+  "sim_time_s": 24.72,
+  "zcap": {
+   "cap_above_board_m": 0.1,
+   "z_max_above_board_m": 0.1,
+   "z_max_phase": "lift",
+   "z_measured_max_above_board_m": 0.099875904,
+   "z_measured_max_phase": "lift",
+   "z_start_above_board_m": 0.098234797,
+   "steps": 3062,
+   "steps_measured_above_cap": 0,
+   "breaches": 0,
+   "first_breach": null,
+   "tol_m": 1e-06,
+   "ok": true
+  },
+  "rule_self_eye": {
+   "ok": true,
+   "why": null,
+   "gate": "stop",
+   "refused_unit": null,
+   "units_under_bar": [],
+   "units": 17,
+   "knife_self": {
+    "mm": 28.842,
+    "pose": 240,
+    "link": "base_link",
+    "knife_part": "knife_handle",
+    "label": "turn",
+    "unit": "turn"
+   },
+   "eye": {
+    "mm": 15.842,
+    "pose": 92,
+    "mesh": "pedestal",
+    "label": "approach",
+    "unit": "approach"
+   },
+   "end_lift": {
+    "knife_self": {
+     "mm": 64.083,
+     "pose": 45,
+     "link": "Joint_06_v1_1",
+     "knife_part": "knife_handle",
+     "label": "lift"
+    },
+    "eye": {
+     "mm": 53.207,
+     "pose": 0,
+     "mesh": "pedestal",
+     "label": "lift"
+    },
+    "poses": 102
+   },
+   "end_lift_under_bar": false,
+   "seconds": 23.654
+  },
+  "knife_strokes": [
+   {
+    "t": 6.3,
+    "bottom_mm": -1.141,
+    "at_mm": 23.38,
+    "axis": 1,
+    "max_force_n": 1.674,
+    "cut": null,
+    "complete": false
+   },
+   {
+    "t": 8.9,
+    "bottom_mm": -1.089,
+    "at_mm": 44.62,
+    "axis": 1,
+    "max_force_n": 1.685,
+    "cut": null,
+    "complete": false
+   },
+   {
+    "t": 11.5,
+    "bottom_mm": -1.129,
+    "at_mm": 68.54,
+    "axis": 1,
+    "max_force_n": 1.629,
+    "cut": null,
+    "complete": false
+   },
+   {
+    "t": 19.908,
+    "bottom_mm": -1.145,
+    "at_mm": 24.19,
+    "axis": 0,
+    "max_force_n": 1.485,
+    "cut": null,
+    "complete": false
+   },
+   {
+    "t": 22.5,
+    "bottom_mm": -1.3,
+    "at_mm": 46.65,
+    "axis": 0,
+    "max_force_n": 1.205,
+    "cut": null,
+    "complete": false
+   },
+   {
+    "t": 25.192,
+    "bottom_mm": -0.997,
+    "at_mm": 71.63,
+    "axis": 0,
+    "max_force_n": 1.359,
+    "cut": null,
+    "complete": false
+   }
+  ],
+  "timing": {
+   "boot_s": 59.24,
+   "plan_s": 43.163,
+   "physics_s": 97.886,
+   "render_s": 28.169,
+   "write_s": 15.024,
+   "other_s": 122.43,
+   "self_eye_s": 23.657,
+   "total_s": 365.913
+  }
+ },
+ "regrasp": {
+  "slip_mm": 0.0,
+  "slip_deg": 0.02,
+  "posture_err_rad": 0.0037
+ },
+ "order_in_process": 0,
+ "start_grasp": "regrasp",
+ "knife_in_eef": [
+  [
+   0.8615400237964884,
+   0.010284650462910622,
+   0.5075854739365483,
+   0.027577367937726395
+  ],
+  [
+   0.011939253603376793,
+   -0.9999287245517525,
+   -4.388250728076955e-06,
+   -0.00019000640451370145
+  ],
+  [
+   0.5075492504366532,
+   0.006063972351147204,
+   -0.8616014081986564,
+   0.07624717850100496
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "board_pos0": [
+  -0.20096519589424133,
+  0.0133766308426857,
+  0.004563650116324425
+ ],
+ "food_params": {
+  "mass_kg": 0.21564562039433374,
+  "mass_source": "density x solid volume",
+  "thickness_m": 0.023,
+  "thickness_source": "--food-height",
+  "density": 1060.0,
+  "density_source": "preset firm_tofu",
+  "footprint_m": [
+   0.09631534906748102,
+   0.09183567831794304
+  ],
+  "stage11_mass_kg": 0.1239652904855112,
+  "shape": "box"
+ },
+ "robot": "elrobot",
+ "knife": "v5_visual",
+ "background": {
+  "id": "kitchen_p1",
+  "label": "lidar kitchen, P1 splat",
+  "place": "kitchen (the same room)",
+  "learn": true,
+  "yaw_deg": 0,
+  "background_z_offset_m": 0.0,
+  "files": [
+   {
+    "role": "splat_usdz",
+    "path": "/path/to/simfoundry_logs/background_video/bgswap/renders/default_root/PD_slab4_bg.usdz",
+    "md5": "f33327ca536c4491ce1a7496f17f5198"
+   },
+   {
+    "role": "splat_pose",
+    "path": "/path/to/simfoundry_logs/background_video/bgswap/renders/default_root/align_v4b.json",
+    "md5": "ec7afc8fe125e5124383697aec99c5d2"
+   }
+  ],
+  "removed": [],
+  "gpu_verified": false,
+  "lighting_distribution": {
+   "temperature_range_k": [
+    2700.0,
+    6500.0
+   ],
+   "drawn_in": "mired (1e6 / T), uniform",
+   "intensity_base": 2500.0,
+   "intensity_multiplier_range": [
+    0.7,
+    1.3
+   ],
+   "colour": "rgb(T) scaled so that its luminance 0.2126 R + 0.7152 G + 0.0722 B is LUMA_TARGET",
+   "luma_target": 0.879
+  },
+  "seed": 952,
+  "lighting": {
+   "intensity": 1975.8928209799722,
+   "intensity_multiplier": 0.7903571283919889,
+   "colour_temperature_k": 6355.55865262125,
+   "mired": 157.34258066953183,
+   "colour_rgb": [
+    0.8889680067311876,
+    0.8780728822620336,
+    0.8588320827582139
+   ]
+  },
+  "mesh_hue_deg": -10.595386812865616,
+  "mesh_tint_rgb": [
+   1.0,
+   0.85,
+   0.8764884670321641
+  ],
+  "plate_texture": {
+   "stripe_period_texels": 20,
+   "stripe_phase_texels": 23,
+   "dot_spacing_texels": 32,
+   "colour_a": [
+    114,
+    147,
+    65
+   ],
+   "colour_b": [
+    147,
+    134,
+    125
+   ]
+  },
+  "applied": {
+   "lighting": true,
+   "mesh_hue": false,
+   "plate": false
+  },
+  "read_back": {
+   "lighting": {
+    "intensity": 1975.892822265625,
+    "colour_rgb": [
+     0.8889679908752441,
+     0.8780728578567505,
+     0.858832061290741
+    ]
+   },
+   "mesh_tint": null,
+   "plate": null
+  }
+ },
+ "top_camera": {
+  "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/topdown_camera_20261128_214129.json",
+  "sha256": "4b2dfdfa886f6143a8c3b0940eeddd964eff9f7356474efc3dcdc75a19b14559",
+  "render_size": [
+   304,
+   224
+  ]
+ },
+ "robot_files": {
+  "robot_usd": {
+   "path": "/path/to/simfoundry_logs/twoarm/elrobot_usd/final/elrobot_b1_007_v3/objects/robot/elrobot/usd/elrobot.usda",
+   "sha256": "5dea0618059d46e0fb18a496c6a680b90139b1e1e2e844ec8c54a33560f6c889"
+  },
+  "knife_usd": {
+   "path": "/path/to/simfoundry_logs/onearm_dice_policy/knife_v5/asset/knife_wrist_v5_visual.usda",
+   "sha256": "7de9b501ab56b0950d5700d46c0f1cc8730de2c7e6f36b788df7c01a73dba4d3"
+  },
+  "knife_mount": {
+   "path": "/path/to/simfoundry_logs/twoarm/elrobot_test1/twoarm/knife_frame_nograv.json",
+   "file_sha256": "74e99aebf634be04cf6790d3a89348c3e3c7e372b61d3ccb37da65de9c694721",
+   "T_sha256": "f6178da466c93f9aff5a85124b3b495aec97091e87d42d49fea0766d8be28001"
+  },
+  "wrist_mount": {
+   "path": "/path/to/simfoundry_logs/twoarm/tofu/layout/wrist_mounts_v3_20261114/wrist_mounts.json",
+   "sha256": "13927cf68fe77dee6c89f65c9fd8ebdfb4f05b6ad9e1a9bebe8362eba7954cab",
+   "side": "right",
+   "focal_mm": 24.0
+  },
+  "robot_base": {
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_robot_base_20261202_142143.json",
+   "sha256": "62ba25e0128de5c59ec827fbb69441cbfd2ad37546591972d39f02bd3cddf44d",
+   "content": {
+    "pos_m": [
+     -0.36596134814244685,
+     -0.18957445768112707,
+     0.15
+    ],
+    "yaw_rad": -0.18364014726046474,
+    "q_home0": [
+     -0.9502216932474775,
+     0.7179649542845633,
+     -0.4,
+     -0.2994765006342193,
+     0.025196045989827727,
+     1.5300522125384322,
+     1.0431123694891276
+    ],
+    "lift_m": 0.065,
+    "z_cap_m": 0.1,
+    "z_cap_frame": "knife origin above S.board_top (RULE_v8 2.2)",
+    "ik": "elrobot_onearm.solve_tool_pose at d2435af; retimed by elrobot_retime (src_803a015, md5 90c415fd101df8db0737ecdb6a41b8fd)",
+    "rule": "v9e pedestal scan (dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md) with the documents in rule_files_md5",
+    "rule_md5": "07214b84c45926f6764a07a51e68dbc4",
+    "rule_files_md5": {
+     "PEDESTAL_CRITERIA_v9e_ko.md": "07214b84c45926f6764a07a51e68dbc4",
+     "PEDESTAL_CRITERIA_v9e_addendum_1_ko.md": "d8f6e2eb788f51f5aeb36e4814a46979",
+     "PEDESTAL_CRITERIA_v9e_addendum_2_ko.md": "c7244b17b8c851aeb38c185e5d7b8ba2",
+     "PEDESTAL_CRITERIA_v9d_ko.md": "6a844bfeccec84d4341abc0c95e3f112",
+     "PEDESTAL_CRITERIA_v9d_addendum_1_ko.md": "54a98b1b54486a7e8d2a7227aaa863d7",
+     "PEDESTAL_CRITERIA_v9d_addendum_2_ko.md": "e55429bbe8db2cc629de5fcdc82a314b",
+     "PEDESTAL_CRITERIA_DRAFT_r2_ko.md": "42482e7a8f7f9612671b59376440c1f1",
+     "PEDESTAL_CRITERIA_r2_addendum_8_ko.md": "6052adb4d19ee4b8de037f99950902bc",
+     "PEDESTAL_CRITERIA_r2_addendum_8b_ko.md": "2343f0fa98444dcd33b6baf893d47b57",
+     "PEDESTAL_CRITERIA_r2_addendum_8c_ko.md": "03edf56ced4f34b98136cfbfd02090df"
+    },
+    "written": "20261202_142143",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "passing_seeds": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "failed_seeds": {
+     "4": "b IK residual 34.54 mm 5.98 deg at retimed pose 635 (slide)",
+     "10": "c limit margin 0.000 rad"
+    },
+    "accept": 18,
+    "min_margin_passing_rad": 0.07234948210464842,
+    "board_top_m": 0.010485558998066781,
+    "height_above_counter_m": 0.15,
+    "mount": {
+     "file_sha256": "74e99aebf634be04cf6790d3a89348c3e3c7e372b61d3ccb37da65de9c694721",
+     "T_sha256": "f6178da466c93f9aff5a85124b3b495aec97091e87d42d49fea0766d8be28001",
+     "raw_det": 0.9994297942255046,
+     "raw_rtr_offdiag_max": 0.023878981856333803,
+     "correction_deg": 1.1849781739898904,
+     "moved_mm_at_blade_tip": 1.910488791056738,
+     "moved_mm_at_edge_mid": 0.5970277472052307
+    },
+    "counter_support": {
+     "frame": "robot_base",
+     "footprint_xy_m": [
+      [
+       -0.05,
+       -0.0107
+      ],
+      [
+       0.05,
+       -0.0107
+      ],
+      [
+       0.05,
+       0.0566
+      ],
+      [
+       -0.05,
+       0.0566
+      ]
+     ],
+     "on_counter_xy_m": [
+      [
+       -0.05000000000000002,
+       0.0566
+      ],
+      [
+       -0.04999999999999999,
+       0.004944162888419963
+      ],
+      [
+       0.05000000000000002,
+       0.0271693860111396
+      ],
+      [
+       0.04999999999999998,
+       0.05659999999999999
+      ]
+     ],
+     "r": 0.5,
+     "on_counter_share": 0.6024253424995576,
+     "edge_line": {
+      "y_eq_kx_plus_b": [
+       0.035071764403491815,
+       -0.16105559470011765
+      ],
+      "max_residual_m": 0.000394541700961093,
+      "from": "the photo's counter front edge back-projected through the top camera (RULE_v6 2)"
+     },
+     "edge_estimated": true,
+     "check_world": {
+      "scene_json_sha256": "b9173cb056106e9a35c0f31db1f185b7c34e12034e6748e311898c60d4b82d9b",
+      "footprint_xy_m": [
+       [
+        -0.41707454619267403,
+        -0.1909640565722642
+       ],
+       [
+        -0.31875599799985144,
+        -0.209225028103254
+       ],
+       [
+        -0.30646636415949535,
+        -0.14305664516948438
+       ],
+       [
+        -0.40478491235231795,
+        -0.12479567363849459
+       ]
+      ],
+      "on_counter_xy_m": [
+       [
+        -0.40478491235231795,
+        -0.12479567363849459
+       ],
+       [
+        -0.414217770061358,
+        -0.17558294274344935
+       ],
+       [
+        -0.3118406802013966,
+        -0.17199239756756568
+       ],
+       [
+        -0.30646636415949535,
+        -0.14305664516948438
+       ]
+      ]
+     },
+     "rule": "PEDESTAL_CRITERIA_v9e_ko.md 07214b84c45926f6764a07a51e68dbc4"
+    },
+    "tofu_spot": {
+     "frame": "board_put_on_board",
+     "xy_m": [
+      0.06,
+      0.0
+     ],
+     "board_centre_world_m": [
+      -0.19905541384906456,
+      0.012815163071203894
+     ],
+     "rule": "PEDESTAL_CRITERIA_v9e_ko.md 07214b84c45926f6764a07a51e68dbc4",
+     "check_world": {
+      "scene_json_sha256": "b9173cb056106e9a35c0f31db1f185b7c34e12034e6748e311898c60d4b82d9b",
+      "xy_m": [
+       -0.13905541384906456,
+       0.012815163071203894
+      ]
+     }
+    },
+    "dice": {
+     "counts": [
+      3,
+      3
+     ],
+     "food_m": [
+      0.09631534906748102,
+      0.09183567831794304,
+      0.023
+     ],
+     "retime_f": 0.85,
+     "lift_turn_m_max": 0.04,
+     "hand_parts": [
+      "Gripper_Base_v1_1",
+      "Gripper_Gear_v1_1",
+      "Gripper_Jaw_01_v1_1",
+      "Gripper_Jaw_02_v1_1",
+      "ST3215_8_v1_1",
+      "knife_bolster",
+      "knife_handle"
+     ],
+     "first_deg": 0,
+     "second_deg": -90,
+     "draw": {
+      "shift_m": 0.01,
+      "yaw_deg": 15.0,
+      "start_jitter_m": 0.02,
+      "tilt_deg": [
+       20.0,
+       40.0
+      ],
+      "descend_m_s": [
+       0.05,
+       0.1
+      ]
+     }
+    },
+    "arm_top_z_above_counter_m": 0.38417,
+    "provenance": {
+     "v9e_record": {
+      "file": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_20261202_024826.json",
+      "md5": "5c8bd41695a01ff72268207aa1bf6b03"
+     },
+     "lift_record": {
+      "file": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/runs/v9c/v9e_lift_20261202_141027.json",
+      "md5": "54b7df7dbc8442c6aa2ade4e77ea9b2b"
+     },
+     "pedestal_dx_dy_h": [
+      -0.09,
+      -0.01,
+      0.15
+     ],
+     "tofu_delta_deg": 10.0,
+     "home_index": 27,
+     "family_member": [
+      27
+     ],
+     "check_home0": {
+      "q_home0": [
+       -0.9502216932474775,
+       0.7179649542845633,
+       -0.4,
+       -0.2994765006342193,
+       0.025196045989827727,
+       1.5300522125384322,
+       1.0431123694891276
+      ],
+      "fk_knife_m": [
+       -0.14296459280475565,
+       -0.024102803552842222,
+       0.11048555899806685
+      ],
+      "home0_m": [
+       -0.14296459280475565,
+       -0.024102803552842098,
+       0.11048555899806678
+      ],
+      "diff_mm": 1.4288057044435644e-13,
+      "diff_deg": 1.0844020306546037e-14,
+      "tol_mm": 0.1,
+      "tol_deg": 0.1,
+      "joint_margin_rad": 0.23404778746156785,
+      "tolerance_source": "research 3's placement-rule IK residual limit (a hand value, marked)"
+     },
+     "c8": {
+      "k": 88,
+      "n": 100,
+      "p": 0.88,
+      "wilson95": [
+       0.8019,
+       0.93
+      ],
+      "fail_reasons": {
+       "(ii) eye 7.0 mm pedestal": 1,
+       "b IK at 567": 1,
+       "c limit margin 0.034 rad": 1,
+       "(ii) eye 8.6 mm pedestal": 1,
+       "(ii) eye 8.8 mm pedestal": 1,
+       "b IK at 546": 1,
+       "b IK at 42": 1,
+       "b IK at 51": 1,
+       "b IK at 537": 1,
+       "(ii) eye 9.5 mm pedestal": 1,
+       "c limit margin 0.001 rad": 1,
+       "c limit margin 0.018 rad": 1
+      },
+      "top_z_max_accepted": 0.38443
+     },
+     "writer": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/v9e_write_base_r1.py",
+     "writer_md5": "701d47d84acef41a8d51ac3eeb7384f1",
+     "controls_at_B": {
+      "pos_m": true,
+      "yaw_rad": true,
+      "counter_support": true,
+      "mount": true,
+      "dice": true,
+      "ik": true,
+      "board_top_m": true,
+      "tofu_spot": true,
+      "z_cap_m": true,
+      "psi0_deg": true,
+      "yaw_rule_md5": true
+     }
+    }
+   }
+  },
+  "robot_base_rule": {
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md",
+   "md5": "07214b84c45926f6764a07a51e68dbc4",
+   "rule": "v9e pedestal scan (dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md) with the documents in rule_files_md5"
+  },
+  "footprint_check": {
+   "checked": true,
+   "result": "pass",
+   "max_diff_mm": 0.0,
+   "tol_mm": 1.0,
+   "box_base_xy_m": [
+    [
+     -0.05,
+     -0.0107
+    ],
+    [
+     0.05,
+     -0.0107
+    ],
+    [
+     0.05,
+     0.0566
+    ],
+    [
+     -0.05,
+     0.0566
+    ]
+   ],
+   "box_source": "scripts/elrobot/twoarm/t2_runtime.py PEDESTAL_X_HALF_M, PEDESTAL_Y_RANGE_M"
+  },
+  "tofu_yaw": {
+   "offset_deg": 10.0,
+   "psi0_deg": 73.95557359022389,
+   "psi_deg": 83.95557359022389,
+   "robot_base_md5": "609b2717bc0d6493f11f58f21b6ae8c1",
+   "rule": "RULE_v9b addendum 3 (placement/RULE_v9b_addendum3_ko.md)",
+   "rule_md5": "8c54c6392072781fa51e6c0fbc6d8ada",
+   "rule_path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/RULE_v9b_addendum3_ko.md",
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_tofu_nominal_yaw_20261202_142143.json",
+   "sha256": "f91198b04c37f6ac92a7da547b880e05983d0bc571d42f724bcd4b8f9eb6054d",
+   "psi0_scene_deg": 73.95557359022389,
+   "psi_built_deg": 83.95557359022389
+  }
+ },
+ "draw_range": {
+  "range": {
+   "shift_m": 0.01,
+   "yaw_deg": 15.0,
+   "start_jitter_m": 0.02,
+   "tilt_deg": [
+    20.0,
+    40.0
+   ],
+   "descend_m_s": [
+    0.05,
+    0.1
+   ]
+  },
+  "source": "base json dice.draw"
+ },
+ "dice_board_gap_mm": -1.0,
+ "others_kinematic": [
+  "counter_patch_1",
+  "counter_patch_2",
+  "counter_patch_3",
+  "counter_patch_4"
+ ],
+ "elrobot_base": {
+  "q_home0": [
+   -0.9502216932474775,
+   0.7179649542845633,
+   -0.4,
+   -0.2994765006342193,
+   0.025196045989827727,
+   1.5300522125384322,
+   1.0431123694891276
+  ],
+  "lift_m": 0.065,
+  "sha256": "62ba25e0128de5c59ec827fbb69441cbfd2ad37546591972d39f02bd3cddf44d",
+  "z_cap": {
+   "z_cap_m": 0.1,
+   "frame": "knife origin above S.board_top (RULE_v8 2.2)"
+  },
+  "rule_file": {
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md",
+   "md5": "07214b84c45926f6764a07a51e68dbc4",
+   "rule": "v9e pedestal scan (dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md) with the documents in rule_files_md5"
+  },
+  "tofu_spot": {
+   "xy_m": [
+    0.06,
+    0.0
+   ],
+   "origin_world_m": [
+    -0.19905541384906456,
+    0.012815163071203894
+   ],
+   "nominal_world_m": [
+    -0.13905541384906456,
+    0.012815163071203894
+   ],
+   "scene_json_sha256": "b9173cb056106e9a35c0f31db1f185b7c34e12034e6748e311898c60d4b82d9b",
+   "rule": "PEDESTAL_CRITERIA_v9e_ko.md 07214b84c45926f6764a07a51e68dbc4"
+  },
+  "home0_check": {
+   "q_home0": [
+    -0.9502216932474775,
+    0.7179649542845633,
+    -0.4,
+    -0.2994765006342193,
+    0.025196045989827727,
+    1.5300522125384322,
+    1.0431123694891276
+   ],
+   "fk_knife_m": [
+    -0.14296459280475565,
+    -0.024102803552842222,
+    0.11048555899806685
+   ],
+   "home0_m": [
+    -0.14296459280475562,
+    -0.024102803552842098,
+    0.11048555899806678
+   ],
+   "diff_mm": 1.4555146645863653e-13,
+   "diff_deg": 8.788318753821857e-15,
+   "tol_mm": 0.1,
+   "tol_deg": 0.1,
+   "joint_margin_rad": 0.23404778746156785,
+   "tolerance_source": "research 3's placement-rule IK residual limit (a hand value, marked)"
+  },
+  "home0_settled": {
+   "diff_mm": 7.7625047481963945,
+   "diff_deg": 1.6483393604353194
+  }
+ },
+ "retime": [
+  {
+   "phase": "home",
+   "candidate": null,
+   "original_steps": 120,
+   "new_steps": 120,
+   "added_s": 0.0,
+   "speed_before_max": 0.052855,
+   "speed_after_max": 0.052855,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "home",
+   "candidate": null,
+   "original_steps": 96,
+   "new_steps": 96,
+   "added_s": 0.0,
+   "speed_before_max": 0.623897,
+   "speed_after_max": 0.623897,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "lift",
+   "candidate": null,
+   "original_steps": 72,
+   "new_steps": 72,
+   "added_s": 0.0,
+   "speed_before_max": 0.0,
+   "speed_after_max": 0.0,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "turn",
+   "candidate": "direct",
+   "lift_turn_m": 0.011945022,
+   "original_steps": 158,
+   "new_steps": 158,
+   "added_s": 0.0,
+   "speed_before_max": 0.96879,
+   "speed_after_max": 0.96879,
+   "holds": [
+    24
+   ],
+   "bottoms": []
+  },
+  {
+   "phase": "approach",
+   "candidate": null,
+   "original_steps": 120,
+   "new_steps": 120,
+   "added_s": 0.0,
+   "speed_before_max": 0.387151,
+   "speed_after_max": 0.387151,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "stroke",
+   "candidate": null,
+   "original_steps": 216,
+   "new_steps": 221,
+   "added_s": 0.0,
+   "speed_before_max": 0.630205,
+   "speed_after_max": 0.630205,
+   "holds": [
+    5
+   ],
+   "bottoms": [
+    [
+     111,
+     36
+    ]
+   ],
+   "passes": 0
+  },
+  {
+   "phase": "approach",
+   "candidate": null,
+   "original_steps": 84,
+   "new_steps": 84,
+   "added_s": 0.0,
+   "speed_before_max": 0.725776,
+   "speed_after_max": 0.725776,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "stroke",
+   "candidate": null,
+   "original_steps": 218,
+   "new_steps": 229,
+   "added_s": 0.0,
+   "speed_before_max": 0.626706,
+   "speed_after_max": 0.626706,
+   "holds": [
+    11
+   ],
+   "bottoms": [
+    [
+     118,
+     36
+    ]
+   ],
+   "passes": 0
+  },
+  {
+   "phase": "approach",
+   "candidate": null,
+   "original_steps": 85,
+   "new_steps": 85,
+   "added_s": 0.0,
+   "speed_before_max": 0.694409,
+   "speed_after_max": 0.694409,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "stroke",
+   "candidate": null,
+   "original_steps": 219,
+   "new_steps": 227,
+   "added_s": 0.0,
+   "speed_before_max": 0.644062,
+   "speed_after_max": 0.644062,
+   "holds": [
+    8
+   ],
+   "bottoms": [
+    [
+     116,
+     36
+    ]
+   ],
+   "passes": 0
+  },
+  {
+   "phase": "lift",
+   "candidate": null,
+   "original_steps": 72,
+   "new_steps": 72,
+   "added_s": 0.0,
+   "speed_before_max": 0.714136,
+   "speed_after_max": 0.714136,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "turn",
+   "candidate": "direct",
+   "lift_turn_m": 0.025012437,
+   "original_steps": 472,
+   "new_steps": 572,
+   "added_s": 0.833333,
+   "speed_before_max": 26.611865,
+   "speed_after_max": 2.821377,
+   "holds": [
+    24
+   ],
+   "bottoms": []
+  },
+  {
+   "phase": "approach",
+   "candidate": null,
+   "original_steps": 121,
+   "new_steps": 121,
+   "added_s": 0.0,
+   "speed_before_max": 0.569398,
+   "speed_after_max": 0.569398,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "stroke",
+   "candidate": null,
+   "original_steps": 220,
+   "new_steps": 220,
+   "added_s": 0.0,
+   "speed_before_max": 0.901338,
+   "speed_after_max": 0.901338,
+   "holds": [],
+   "bottoms": [
+    [
+     108,
+     36
+    ]
+   ],
+   "passes": 0
+  },
+  {
+   "phase": "approach",
+   "candidate": null,
+   "original_steps": 87,
+   "new_steps": 87,
+   "added_s": 0.0,
+   "speed_before_max": 0.451049,
+   "speed_after_max": 0.451049,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "stroke",
+   "candidate": null,
+   "original_steps": 221,
+   "new_steps": 225,
+   "added_s": 0.0,
+   "speed_before_max": 0.931123,
+   "speed_after_max": 0.931123,
+   "holds": [
+    4
+   ],
+   "bottoms": [
+    [
+     113,
+     36
+    ]
+   ],
+   "passes": 0
+  },
+  {
+   "phase": "approach",
+   "candidate": null,
+   "original_steps": 93,
+   "new_steps": 93,
+   "added_s": 0.0,
+   "speed_before_max": 0.405094,
+   "speed_after_max": 0.405094,
+   "holds": [],
+   "bottoms": [],
+   "passes": 0
+  },
+  {
+   "phase": "stroke",
+   "candidate": null,
+   "original_steps": 221,
+   "new_steps": 230,
+   "added_s": 0.0,
+   "speed_before_max": 0.918921,
+   "speed_after_max": 0.918921,
+   "holds": [
+    9
+   ],
+   "bottoms": [
+    [
+     119,
+     36
+    ]
+   ],
+   "passes": 0
+  },
+  {
+   "phase": "lift",
+   "candidate": null,
+   "retimed": false,
+   "original_steps": 102,
+   "new_steps": 102,
+   "added_s": 0.0,
+   "holds": [],
+   "bottoms": []
+  }
+ ],
+ "self_eye": [
+  {
+   "unit": "home",
+   "end_lift": false,
+   "poses": 96,
+   "knife_self": {
+    "mm": 67.748,
+    "pose": 0,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "home"
+   },
+   "eye": {
+    "mm": 105.999,
+    "pose": 0,
+    "mesh": "Joint_06_v1_1",
+    "label": "home"
+   },
+   "seconds": 0.749,
+   "run": true
+  },
+  {
+   "unit": "lift",
+   "end_lift": false,
+   "poses": 72,
+   "knife_self": {
+    "mm": 67.804,
+    "pose": 0,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "lift"
+   },
+   "eye": {
+    "mm": 107.782,
+    "pose": 0,
+    "mesh": "Joint_06_v1_1",
+    "label": "lift"
+   },
+   "seconds": 0.48,
+   "run": true
+  },
+  {
+   "unit": "turn",
+   "end_lift": false,
+   "poses": 182,
+   "knife_self": {
+    "mm": 66.679,
+    "pose": 106,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "turn"
+   },
+   "eye": {
+    "mm": 100.134,
+    "pose": 116,
+    "mesh": "Joint_06_v1_1",
+    "label": "turn"
+   },
+   "seconds": 1.43,
+   "run": true
+  },
+  {
+   "unit": "approach",
+   "end_lift": false,
+   "poses": 120,
+   "knife_self": {
+    "mm": 66.696,
+    "pose": 94,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "approach"
+   },
+   "eye": {
+    "mm": 100.298,
+    "pose": 0,
+    "mesh": "Joint_06_v1_1",
+    "label": "approach"
+   },
+   "seconds": 0.88,
+   "run": true
+  },
+  {
+   "unit": "stroke",
+   "end_lift": false,
+   "poses": 221,
+   "knife_self": {
+    "mm": 66.696,
+    "pose": 8,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "stroke"
+   },
+   "eye": {
+    "mm": 100.792,
+    "pose": 189,
+    "mesh": "Joint_06_v1_1",
+    "label": "stroke"
+   },
+   "seconds": 1.597,
+   "run": true
+  },
+  {
+   "unit": "approach",
+   "end_lift": false,
+   "poses": 84,
+   "knife_self": {
+    "mm": 66.696,
+    "pose": 22,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "approach"
+   },
+   "eye": {
+    "mm": 100.792,
+    "pose": 0,
+    "mesh": "Joint_06_v1_1",
+    "label": "approach"
+   },
+   "seconds": 0.647,
+   "run": true
+  },
+  {
+   "unit": "stroke",
+   "end_lift": false,
+   "poses": 229,
+   "knife_self": {
+    "mm": 66.714,
+    "pose": 197,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "stroke"
+   },
+   "eye": {
+    "mm": 101.685,
+    "pose": 197,
+    "mesh": "Joint_06_v1_1",
+    "label": "stroke"
+   },
+   "seconds": 1.629,
+   "run": true
+  },
+  {
+   "unit": "approach",
+   "end_lift": false,
+   "poses": 85,
+   "knife_self": {
+    "mm": 66.714,
+    "pose": 0,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "approach"
+   },
+   "eye": {
+    "mm": 101.685,
+    "pose": 0,
+    "mesh": "Joint_06_v1_1",
+    "label": "approach"
+   },
+   "seconds": 0.661,
+   "run": true
+  },
+  {
+   "unit": "stroke",
+   "end_lift": false,
+   "poses": 227,
+   "knife_self": {
+    "mm": 66.36,
+    "pose": 116,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "stroke"
+   },
+   "eye": {
+    "mm": 101.516,
+    "pose": 116,
+    "mesh": "Joint_06_v1_1",
+    "label": "stroke"
+   },
+   "seconds": 1.555,
+   "run": true
+  },
+  {
+   "unit": "lift",
+   "end_lift": false,
+   "poses": 72,
+   "knife_self": {
+    "mm": 66.696,
+    "pose": 37,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "lift"
+   },
+   "eye": {
+    "mm": 100.721,
+    "pose": 59,
+    "mesh": "Joint_06_v1_1",
+    "label": "lift"
+   },
+   "seconds": 0.561,
+   "run": true
+  },
+  {
+   "unit": "turn",
+   "end_lift": false,
+   "poses": 596,
+   "knife_self": {
+    "mm": 28.842,
+    "pose": 240,
+    "link": "base_link",
+    "knife_part": "knife_handle",
+    "label": "turn"
+   },
+   "eye": {
+    "mm": 29.519,
+    "pose": 568,
+    "mesh": "base_link",
+    "label": "turn"
+   },
+   "seconds": 6.844,
+   "run": true
+  },
+  {
+   "unit": "approach",
+   "end_lift": false,
+   "poses": 121,
+   "knife_self": {
+    "mm": 64.096,
+    "pose": 44,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "approach"
+   },
+   "eye": {
+    "mm": 15.842,
+    "pose": 92,
+    "mesh": "pedestal",
+    "label": "approach"
+   },
+   "seconds": 0.889,
+   "run": true
+  },
+  {
+   "unit": "stroke",
+   "end_lift": false,
+   "poses": 220,
+   "knife_self": {
+    "mm": 64.124,
+    "pose": 188,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "stroke"
+   },
+   "eye": {
+    "mm": 15.842,
+    "pose": 1,
+    "mesh": "pedestal",
+    "label": "stroke"
+   },
+   "seconds": 1.482,
+   "run": true
+  },
+  {
+   "unit": "approach",
+   "end_lift": false,
+   "poses": 87,
+   "knife_self": {
+    "mm": 64.124,
+    "pose": 0,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "approach"
+   },
+   "eye": {
+    "mm": 22.985,
+    "pose": 36,
+    "mesh": "pedestal",
+    "label": "approach"
+   },
+   "seconds": 0.687,
+   "run": true
+  },
+  {
+   "unit": "stroke",
+   "end_lift": false,
+   "poses": 225,
+   "knife_self": {
+    "mm": 64.096,
+    "pose": 188,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "stroke"
+   },
+   "eye": {
+    "mm": 24.707,
+    "pose": 0,
+    "mesh": "pedestal",
+    "label": "hover"
+   },
+   "seconds": 1.158,
+   "run": true
+  },
+  {
+   "unit": "approach",
+   "end_lift": false,
+   "poses": 93,
+   "knife_self": {
+    "mm": 64.098,
+    "pose": 26,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "approach"
+   },
+   "eye": {
+    "mm": 34.808,
+    "pose": 0,
+    "mesh": "pedestal",
+    "label": "approach"
+   },
+   "seconds": 0.47,
+   "run": true
+  },
+  {
+   "unit": "stroke",
+   "end_lift": false,
+   "poses": 230,
+   "knife_self": {
+    "mm": 64.096,
+    "pose": 27,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "stroke"
+   },
+   "eye": {
+    "mm": 46.972,
+    "pose": 118,
+    "mesh": "pedestal",
+    "label": "stroke"
+   },
+   "seconds": 1.065,
+   "run": true
+  },
+  {
+   "unit": "lift",
+   "end_lift": true,
+   "poses": 102,
+   "knife_self": {
+    "mm": 64.083,
+    "pose": 45,
+    "link": "Joint_06_v1_1",
+    "knife_part": "knife_handle",
+    "label": "lift"
+   },
+   "eye": {
+    "mm": 53.207,
+    "pose": 0,
+    "mesh": "pedestal",
+    "label": "lift"
+   },
+   "seconds": 0.87,
+   "run": true
+  }
+ ]
+}

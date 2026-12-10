@@ -31,14 +31,14 @@ PY="${SIMFOUNDRY_PY:-${HOME}/miniforge3/envs/simfoundry/bin/python}"
 # which correlate.py reads as Table G.1's GR00T N1.7 column.
 GR00T_VERSION="${GR00T_VERSION:-n16}"
 if [[ ${GR00T_VERSION} == n17 ]]; then
-  GR00T_DIR="${GR00T_DIR:-/home/inner/real2sim/tools/Isaac-GR00T-n17}"
+  GR00T_DIR="${GR00T_DIR:-${SIMFOUNDRY_TOOLS:-tools}/Isaac-GR00T-n17}"
   GR00T_PORT="${GR00T_PORT:-5556}"
   GR00T_MODEL="${GR00T_MODEL:-/data/models/gr00t/GR00T-N1.7-DROID}"
   GR00T_NAME=gr00t17 GR00T_CHECKPOINT=gr00t_n17_droid
 else
   GR00T_NAME=gr00t GR00T_CHECKPOINT=gr00t_n16_droid
 fi
-GR00T_DIR="${GR00T_DIR:-/home/inner/real2sim/tools/Isaac-GR00T}"
+GR00T_DIR="${GR00T_DIR:-${SIMFOUNDRY_TOOLS:-tools}/Isaac-GR00T}"
 GR00T_PORT="${GR00T_PORT:-5555}"
 # A local copy: this link stalls on large Hugging Face files, so the shards were fetched with curl -C -.
 GR00T_MODEL="${GR00T_MODEL:-/data/models/gr00t/GR00T-N1.6-DROID}"

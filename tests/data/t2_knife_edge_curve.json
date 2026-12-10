@@ -1,0 +1,402 @@
+{
+ "usd": "/path/to/simfoundry_logs/twoarm/elrobot_usd/final/elrobot_b1_007_v4_knife/objects/robot/elrobot/usd/knife_wrist.usda",
+ "usd_sha256": "a9800a3b276a5cb531f032becb570bd8052212e3090475fd2de1f6d55ffd1071",
+ "method": "blade mesh under visuals; per distinct vertex x, the lowest vertices are the edge (height = their z, centre = midpoint of their y); spine = highest z; reading as text (ASCII .usda), identity transforms checked",
+ "date": "2026-11-15",
+ "vertices_per_x": [
+  18,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  24,
+  18
+ ],
+ "rows": [
+  {
+   "x": 0.0,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.0022
+  },
+  {
+   "x": 0.005,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00215875
+  },
+  {
+   "x": 0.01,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.0021175
+  },
+  {
+   "x": 0.015,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00207625
+  },
+  {
+   "x": 0.02,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.002035
+  },
+  {
+   "x": 0.025,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00199375
+  },
+  {
+   "x": 0.03,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.0019525
+  },
+  {
+   "x": 0.035,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00191125
+  },
+  {
+   "x": 0.04,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00187
+  },
+  {
+   "x": 0.045,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00182875
+  },
+  {
+   "x": 0.05,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.0017875
+  },
+  {
+   "x": 0.055,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00174625
+  },
+  {
+   "x": 0.06,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.001705
+  },
+  {
+   "x": 0.065,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00166375
+  },
+  {
+   "x": 0.07,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.0016225
+  },
+  {
+   "x": 0.075,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00158125
+  },
+  {
+   "x": 0.08,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.045,
+   "spine_thickness": 0.00154
+  },
+  {
+   "x": 0.085,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.044211064,
+   "spine_thickness": 0.00149875
+  },
+  {
+   "x": 0.09,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.043057412,
+   "spine_thickness": 0.0014575
+  },
+  {
+   "x": 0.095,
+   "z_edge": 0.0,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.041709214,
+   "spine_thickness": 0.00141625
+  },
+  {
+   "x": 0.1,
+   "z_edge": 6.25e-05,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.040216785,
+   "spine_thickness": 0.001375
+  },
+  {
+   "x": 0.105,
+   "z_edge": 0.00031640625,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.038607024,
+   "spine_thickness": 0.00133375
+  },
+  {
+   "x": 0.11,
+   "z_edge": 0.000765625,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.036897134,
+   "spine_thickness": 0.0012925
+  },
+  {
+   "x": 0.115,
+   "z_edge": 0.0014101563,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.03509922,
+   "spine_thickness": 0.00125125
+  },
+  {
+   "x": 0.12,
+   "z_edge": 0.00225,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.03322234,
+   "spine_thickness": 0.00121
+  },
+  {
+   "x": 0.125,
+   "z_edge": 0.0032851563,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.03127358,
+   "spine_thickness": 0.00116875
+  },
+  {
+   "x": 0.13,
+   "z_edge": 0.004515625,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.029258648,
+   "spine_thickness": 0.0011275
+  },
+  {
+   "x": 0.135,
+   "z_edge": 0.0059414064,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.027182264,
+   "spine_thickness": 0.00108625
+  },
+  {
+   "x": 0.14,
+   "z_edge": 0.0075625,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.025048405,
+   "spine_thickness": 0.001045
+  },
+  {
+   "x": 0.145,
+   "z_edge": 0.009378906,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.022860471,
+   "spine_thickness": 0.00100375
+  },
+  {
+   "x": 0.15,
+   "z_edge": 0.011390625,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.020621417,
+   "spine_thickness": 0.0009625
+  },
+  {
+   "x": 0.155,
+   "z_edge": 0.013597656,
+   "y_edge": 0.0,
+   "edge_thickness": 0.0004,
+   "z_spine": 0.01833383,
+   "spine_thickness": 0.00092125
+  },
+  {
+   "x": 0.16,
+   "z_edge": 0.016,
+   "y_edge": 0.0,
+   "edge_thickness": 0.00088,
+   "z_spine": 0.016,
+   "spine_thickness": 0.00088
+  }
+ ],
+ "edge_through_origin": {
+  "x_link": 0.08,
+  "z_edge_mm": 0.0,
+  "y_edge_mm": 0.0
+ },
+ "tip": {
+  "x_link": 0.16,
+  "z_edge_mm": 16.0,
+  "toward_plus_x": true
+ },
+ "deviation": {
+  "max_vertex_mm": 2.4999999813368756e-07,
+  "u_vertex_m": 0.075,
+  "max_midpoint_mm": 0.024414137499998746,
+  "u_midpoint_m": 0.052500000000000005
+ },
+ "knife_differences": {
+  "wedge_half_angle_usd_deg": 0.9357478590544986,
+  "height_usd_mm": 45.0,
+  "height_default_mm": 45.0,
+  "edge_thickness_usd_mm": 0.4,
+  "edge_thickness_default_mm": 0.4,
+  "spine_thickness_usd_mm": 1.8699999999999999,
+  "spine_thickness_default_mm": 1.8699999999999999,
+  "spine_taper_request_mm": 60.8,
+  "spine_taper_solver_mm": 101.80699999999999,
+  "spine_line_max_dev_mm": 1.3305603113743167,
+  "spine_line_dev_u_m": 0.0,
+  "bevel_height_usd_mm": 43.43944115699426,
+  "bevel_height_default_mm": 20.0,
+  "spine_drop_start_usd_u_m": 0.0050000000000000044
+ },
+ "spine_fit": {
+  "max_abs_mm": 1.3305603113743167,
+  "u_m": 0.0,
+  "tol_mm": 1.0,
+  "within_tol": false
+ },
+ "tofu_clearance": {
+  "u_range_mm": [
+   -76.913,
+   28.948
+  ],
+  "top_above_edge_mm": 30.0,
+  "usd_min_clearance_mm": 7.256894856,
+  "usd_min_clearance_u_mm": 28.948,
+  "model_min_clearance_mm": 7.792238926172,
+  "model_min_clearance_u_mm": 28.948,
+  "max_model_minus_usd_mm": 0.5353440701720003,
+  "max_model_minus_usd_u_mm": 28.948
+ },
+ "bevel_fit": {
+  "default_20mm": {
+   "bevel_height_mm": 20.0,
+   "z_max_mm": 30.0,
+   "max_model_minus_usd_mm": 0.9843731235657663,
+   "max_u_mm": 20.000000000000004,
+   "max_z_mm": 20.0,
+   "min_model_minus_usd_mm": -0.17314121100000004,
+   "min_u_mm": 75.0,
+   "min_z_mm": 4.736173999999999,
+   "max_abs_mm": 0.9843731235657663,
+   "tol_mm": 0.05,
+   "within_tol": false,
+   "half_angle_deg": 2.1046727407462793
+  },
+  "measured_usd_heel": {
+   "bevel_height_mm": 43.43944115699426,
+   "z_max_mm": 30.0,
+   "max_model_minus_usd_mm": 0.28676611585079176,
+   "max_u_mm": 20.000000000000004,
+   "max_z_mm": 30.0,
+   "min_model_minus_usd_mm": -0.3609768566407649,
+   "min_u_mm": 75.0,
+   "min_z_mm": 4.736173999999999,
+   "max_abs_mm": 0.3609768566407649,
+   "tol_mm": 0.05,
+   "within_tol": false,
+   "half_angle_deg": 0.9693582312351066
+  },
+  "decided_T2_KNIFE": {
+   "bevel_height_mm": 45.0,
+   "z_max_mm": 30.0,
+   "max_model_minus_usd_mm": 0.25155968534864953,
+   "max_u_mm": 20.000000000000004,
+   "max_z_mm": 30.0,
+   "min_model_minus_usd_mm": -0.3665349826666666,
+   "min_u_mm": 75.0,
+   "min_z_mm": 4.736173999999999,
+   "max_abs_mm": 0.3665349826666666,
+   "tol_mm": 0.05,
+   "within_tol": false,
+   "half_angle_deg": 0.9357478590544986
+  }
+ }
+}

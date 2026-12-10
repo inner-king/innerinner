@@ -20,6 +20,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from elrobot_main_allowance import normalise_main
 from simfoundry.utils import camera_probe as cp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,8 +101,10 @@ def _add_argument_named(tree, flag):
     return {k.arg: k.value for k in calls[0].keywords}
 
 
-MAIN = _function(CURRENT, "main")
+MAIN_RAW = _function(CURRENT, "main")
 MAIN_BASE = _function(BASE, "main")
+# main with the ElRobot's nodes taken out, each listed in elrobot_main_allowance.py and counted
+MAIN, ELROBOT_COUNTS = normalise_main(MAIN_RAW, MAIN_BASE)
 CAPTURE = _method(CURRENT, "EpisodeRun", "capture")
 CAPTURE_BASE = _method(BASE, "EpisodeRun", "capture")
 
@@ -161,7 +164,17 @@ def _capture_without_read_and_probe(fn):
         text = _text(s)
         if isinstance(s, ast.If) and _is_test(s.test, CAPTURE_TEST):
             continue
+        # the ElRobot's time split (elrobot_timing): the tick's render and read seconds, only on a run that has a timing
+        if text == "timing = getattr(self, 'timing', None)" or (isinstance(s, ast.If) and _is_test(s.test, "timing is not None")):
+            continue
+        # opt-in 16:9 -> PIL BILINEAR resize (--render-16-9-resize): no-op when resize_targets is None
+        if text == "resize_targets = getattr(self, 'resize_targets', None)" or (isinstance(s, ast.If) and _is_test(s.test, "resize_targets") and not s.orelse):
+            continue
         if "frames" in text or text.startswith("imgs = {n: T.np_(c.get_obs()"):
+            continue
+        if text.startswith("self.rec.append(") and ("'front'" in text or "cam_names" in text):  # ast.unparse quotes with single quotes
+            # the tick's camera entries: the base's front and wrist literals, and the cameras named by --cameras (cam_names).
+            # The rest of the tick is still compared by the base; test_cameras_select.py checks the keys the tick records
             continue
         out.append(s)
     return out
@@ -570,7 +583,7 @@ def test_probe_options_are_optional_with_the_stated_defaults():
 
 
 def test_the_segmentation_channels_are_added_only_under_the_option():
-    parents = _parents(CURRENT)
+    parents = _parents(MAIN)
     blocks = [s for s in MAIN.body if isinstance(s, ast.If) and _is_test(s.test, PROBE_TEST)]
     assert len(blocks) == 1
     assigns = [n for n in ast.walk(blocks[0]) if isinstance(n, ast.Assign)]
@@ -621,6 +634,11 @@ def test_capture_matches_the_base_outside_the_read_and_the_probe_block():
     now = [ast.dump(s) for s in _capture_without_read_and_probe(CAPTURE)]
     base = [ast.dump(s) for s in _capture_without_read_and_probe(CAPTURE_BASE)]
     assert now == base
+
+
+def test_the_elrobot_nodes_of_main_are_exactly_the_listed_ones():
+    from elrobot_main_allowance import EXPECTED as ELROBOT_EXPECTED
+    assert ELROBOT_COUNTS == ELROBOT_EXPECTED, "the ElRobot's nodes in main differ from the list in elrobot_main_allowance.py"
 
 
 def test_main_matches_the_base_outside_the_probe_additions():

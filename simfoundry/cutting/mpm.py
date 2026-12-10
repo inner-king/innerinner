@@ -59,6 +59,14 @@ import warp as wp
 
 from simfoundry.cutting.knife import KnifeGeometry, KnifePose
 from simfoundry.cutting.materials import SoftSolidMaterial
+from simfoundry.cutting.press_plate import (
+    FACE_NONE,
+    FOOTPRINT_RULES,
+    KT_RATIO,
+    press_contact,
+    press_face_scatter,
+    press_penalty_scatter,
+)
 
 NO_CRACK = wp.constant(1.0e3)
 MASS_EPS = wp.constant(1.0e-14)
@@ -1610,6 +1618,24 @@ class MPMCuttingSim:
         self.knife_pose = None
         self._knife = KnifeState()
         self._knife.enabled = 0
+        # The press plate (press_plate.py) is off until set_press_plate, so the solver's arrays and steps stay as they were.
+        self._press = None
+        self.press_force = np.zeros(3)
+        self.press_moment = np.zeros(3)
+        self.press_load = np.zeros(3)
+        self.press_load_centre = np.zeros(2)
+        self.press_work = 0.0
+        self.press_contacts = 0
+        self.press_penetration = 0.0  # m: the largest particle penetration of the penalty contact over the last advance
+        self.press_penetration_wmean = 0.0  # m: sum w_p delta_p / sum w_p over the last advance (the S0 metric P)
+        self.press_capped = 0  # particles at the penetration cap (delta_max) in the last advance; must be 0 in W1
+        self.press_tangential = np.zeros(2)  # N: the sideways force on the plate over the last advance (friction, mu > 0)
+        self.press_clamped = 0  # particle-substeps at the friction limit mu f_n in the last advance
+        self.press_xi_max = 0.0  # m: the largest slip magnitude over the particles, the last advance
+        self.press_slip = 0.0  # m: the sum of |v_rel| dt over the clamped particle-substeps (the slip distance)
+        self.press_area = 0.0  # m^2: the weights of the contacted node-field pairs, times dx^2, per substep on average
+        self.press_area_col = 0.0  # m^2: the same, once per grid column (the topmost contacted node), per substep on average
+        self._press_substeps = 0
         # A tearing crack runs no faster than the Rayleigh wave (Viktorov's approximation), so it
         # takes at least this long to cross a cell.
         nu = material.poisson_ratio
@@ -1655,6 +1681,100 @@ class MPMCuttingSim:
         warnings.warn(message, SolverWarning, stacklevel=3)
 
     # -- knife -------------------------------------------------------------------------
+
+    def set_press_plate(self, plate):
+        """Puts a press plate on the material's top face (press_plate.py), or takes it off with None.
+
+        Args:
+            plate: the plate's state (a PressPlateState), or None to leave the solver as it is.
+
+        Raises:
+            ValueError: if ``config.hold`` is not "none": the top would then be pressed twice.
+        """
+        if plate is None:
+            self._press = None
+            return
+        if self.config.hold != "none":
+            raise ValueError(
+                f"a press plate cannot be on while hold={self.config.hold!r} presses the top: the two would press it twice"
+            )
+        nx, ny, nz = self.grid_shape
+        dev = self.device
+        self._press = plate
+        self._press_top = wp.zeros((nx, ny, nz), dtype=float, device=dev)
+        self._press_impulse = wp.zeros(1, dtype=wp.vec3d, device=dev)
+        self._press_moment = wp.zeros(1, dtype=wp.vec3d, device=dev)
+        self._press_load = wp.zeros(4, dtype=wp.float64, device=dev)
+        self._press_count = wp.zeros(1, dtype=int, device=dev)
+        self._press_area = wp.zeros(1, dtype=wp.float64, device=dev)
+        self._press_area_col = wp.zeros(1, dtype=wp.float64, device=dev)
+        self._press_maxpen = wp.zeros(1, dtype=float, device=dev)
+        self._press_pen_acc = wp.zeros(2, dtype=wp.float64, device=dev)
+        self._press_capped = wp.zeros(1, dtype=int, device=dev)
+        self._press_xi = wp.zeros(self.n_particles, dtype=wp.vec2, device=dev)
+        self._press_ft_acc = wp.zeros(2, dtype=wp.float64, device=dev)
+        self._press_clamped = wp.zeros(1, dtype=int, device=dev)
+        self._press_ximax = wp.zeros(1, dtype=float, device=dev)
+        self._press_slip = wp.zeros(1, dtype=wp.float64, device=dev)
+
+    def _press_penalty_step(self, dt: float):
+        """One substep of the penalty contact, before the grid update: the particle forces go into the grid's momentum."""
+        plate = self._press
+        dev = self.device
+        pen = plate.penalty
+        cx, cy, zb = (float(c) for c in plate.centre)
+        e_u, e_v = plate.axes()
+        spacing = self.dx / self.config.particles_per_axis
+        self._press_substeps += 1
+        wp.launch(
+            press_penalty_scatter,
+            dim=self.n_particles,
+            inputs=[self.x, self.v, self.piece, wp.vec3(cx, cy, zb), wp.vec2(*e_u), wp.vec2(*e_v),
+                    plate.half_u, plate.half_v, wp.vec3(*plate.velocity), spacing,
+                    self.particle_mass, pen.kappa, pen.eta, dt, self.dt, self.dx, self.grid_v,
+                    self._press_impulse, self._press_moment, self._press_load, self._press_count,
+                    self._press_area, self._press_maxpen, self._press_pen_acc, pen.delta_max, self._press_capped,
+                    self._press_xi, pen.mu, KT_RATIO, self._press_ft_acc, self._press_clamped, self._press_ximax,
+                    self._press_slip],
+            device=dev,
+        )
+
+    def _press_step(self, dt: float):
+        """One substep of the press plate's contact, after the grid update: the face of the footprint, then the push."""
+        plate = self._press
+        dev = self.device
+        nx, ny, nz = self.grid_shape
+        if plate.footprint == "area" and abs(plate.yaw) > 1e-12:
+            raise ValueError("the area footprint rule is written for a plate that is not yawed")
+        self._press_substeps += 1
+        cx, cy, zb = (float(c) for c in plate.centre)
+        e_u, e_v = plate.axes()
+        half_spacing = 0.5 * self.dx / self.config.particles_per_axis
+        self._press_top.fill_(FACE_NONE)
+        wp.launch(
+            press_face_scatter,
+            dim=self.n_particles,
+            inputs=[self.x, wp.vec2(cx, cy), wp.vec2(*e_u), wp.vec2(*e_v), plate.half_u, plate.half_v,
+                    half_spacing, self.dx, self._press_top],
+            device=dev,
+        )
+        k = self._knife
+        if k.enabled == 1:
+            band = (k.origin, k.e_u, k.e_v, k.half_length + self.dx, k.spine_thickness + k.dilation + self.dx)
+        else:
+            band = (wp.vec3(0.0, 0.0, 0.0), wp.vec3(1.0, 0.0, 0.0), wp.vec3(0.0, 1.0, 0.0), 0.0, 0.0)
+        wp.launch(
+            press_contact,
+            dim=(nx, ny, nz),
+            inputs=[self.grid_m, self.grid_v, self._press_top, self.n_pieces, self.dx, zb,
+                    wp.vec3(*plate.velocity), wp.vec3(cx, cy, zb), wp.vec2(*e_u), wp.vec2(*e_v),
+                    plate.friction, self.config.board_cells, self.material.board_friction,
+                    1 if k.enabled == 1 else 0, band[0], band[1], band[2], band[3], band[4],
+                    FOOTPRINT_RULES[plate.footprint], plate.half_u, plate.half_v,
+                    self._press_impulse, self._press_moment, self._press_load, self._press_count, self._press_area,
+                    self._press_area_col],
+            device=dev,
+        )
 
     def set_knife(self, pose: KnifePose, lin_vel=(0.0, 0.0, 0.0), ang_vel=(0.0, 0.0, 0.0)):
         """Places the knife. Velocities are world-frame, about the edge midpoint."""
@@ -1933,6 +2053,10 @@ class MPMCuttingSim:
             )
         if self._hold_on:  # the press goes in where gravity does, after the tearing load has been read (_apply_hold)
             self._apply_hold(dt)
+        if self._press is not None and self._press.footprint == "penalty":
+            # the penalty contact acts on the particles before the grid update, where the hold and gravity enter (its
+            # forces go into the grid's momentum with the P2G weights, so the grid gains exactly sum f_p dt)
+            self._press_penalty_step(dt)
         wp.launch(
             _grid_update,
             dim=(nx, ny, nz),
@@ -1949,6 +2073,8 @@ class MPMCuttingSim:
             ],
             device=dev,
         )
+        if self._press is not None and self._press.footprint != "penalty":
+            self._press_step(dt)
         if self.active_cut >= 0 and self._knife.enabled == 1:
             # The crack runs as far as this step's push on the intact material pays for.
             c = self.active_cut
@@ -2035,7 +2161,7 @@ class MPMCuttingSim:
         """Number of substeps that applied the press so far."""
         return int(round(float(self.hold_cum.numpy()[1])))
 
-    def advance(self, t_end: float, trajectory=None):
+    def advance(self, t_end: float, trajectory=None, press_trajectory=None):
         """Steps until ``t_end``, moving the knife along ``trajectory`` if given.
 
         Strokes in the trajectory start their cut (``begin_cut``) when they begin.
@@ -2044,8 +2170,25 @@ class MPMCuttingSim:
             (force, moment): mean force [N] and moment [N m] of the material on the knife
             over the interval, the moment about the knife's edge midpoint.
         """
+        if press_trajectory is not None and self._press is None:
+            raise ValueError("press_trajectory needs a press plate: call set_press_plate first")
         self.knife_impulse.zero_()
         self.knife_moment.zero_()
+        if self._press is not None:
+            self._press_impulse.zero_()
+            self._press_moment.zero_()
+            self._press_load.zero_()
+            self._press_count.zero_()
+            self._press_area.zero_()
+            self._press_area_col.zero_()
+            self._press_maxpen.zero_()
+            self._press_pen_acc.zero_()
+            self._press_capped.zero_()
+            self._press_ft_acc.zero_()
+            self._press_clamped.zero_()
+            self._press_ximax.zero_()
+            self._press_slip.zero_()
+            self._press_substeps = 0
         t_start = self.time
         cut_times = trajectory.cut_times if trajectory is not None else []
         fired = 0
@@ -2062,6 +2205,15 @@ class MPMCuttingSim:
                     fired += 1
                 pose, lin, ang = trajectory.state(self.time + 0.5 * dt)
                 self.set_knife(pose, lin, ang)
+            if self._press is not None:
+                # the plate's pose at the end of the partial substep; a plate that is not moved stays where it is (zero velocity)
+                if press_trajectory is not None:
+                    # the pose at the END of the partial substep: the straight line's velocity then holds on every partial
+                    # substep, the last one included (the middle pose would make the last one's velocity (1 + f)/(2 f) times too large)
+                    centre, yaw = press_trajectory.state(self.time + dt)
+                    self._press.move(centre, yaw, dt)
+                else:
+                    self._press.move(self._press.centre, self._press.yaw, dt)
             self.substep(dt)
             self._track_pre_board()
         self._drop_finished_pairs()
@@ -2073,6 +2225,27 @@ class MPMCuttingSim:
                                          f"{WALL_BAND_CELLS:g} dx of a side or top face of the domain): the walls act on the food")
         imp = self.knife_impulse.numpy()[0].astype(float)
         mom = self.knife_moment.numpy()[0].astype(float)
+        if self._press is not None:
+            load = self._press_load.numpy().astype(float)
+            self.press_force = -self._press_impulse.numpy()[0].astype(float) / span
+            self.press_moment = -self._press_moment.numpy()[0].astype(float) / span
+            self.press_load = load[:3]  # over the interval: sum dp_n u, sum dp_n v, sum dp_n
+            self.press_load_centre = load[:2] / load[2] if abs(load[2]) > 0.0 else np.zeros(2)
+            self.press_work = float(load[3])  # over the interval: sum dp . v_plate, the work the plate did on the material
+            self.press_contacts = int(self._press_count.numpy()[0])
+            self.press_penetration = float(self._press_maxpen.numpy()[0])
+            acc = self._press_pen_acc.numpy().astype(float)
+            self.press_capped = int(self._press_capped.numpy()[0])
+            ft = self._press_ft_acc.numpy().astype(float)
+            self.press_tangential = -ft / span  # the force on the plate, sideways [N]; zero with mu = 0
+            self.press_clamped = int(self._press_clamped.numpy()[0])
+            self.press_xi_max = float(self._press_ximax.numpy()[0])
+            self.press_slip = float(self._press_slip.numpy()[0])
+            self.press_penetration_wmean = float(acc[0] / acc[1]) if acc[1] > 0.0 else 0.0
+            if self._press.footprint == "penalty":
+                self.press_area_col = self.press_area  # the penalty weights are per particle column: one count per particle
+            self.press_area = float(self._press_area.numpy()[0]) * self.dx * self.dx / max(self._press_substeps, 1)
+            self.press_area_col = float(self._press_area_col.numpy()[0]) * self.dx * self.dx / max(self._press_substeps, 1)
         return -imp / span, -mom / span
 
     # -- queries -----------------------------------------------------------------------

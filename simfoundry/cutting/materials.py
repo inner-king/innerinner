@@ -245,6 +245,23 @@ VEGETABLES = {m.name: m for m in (CARROT, CUCUMBER, ZUCCHINI, ONION)}
 
 PRESETS = {m.name: m for m in (FIRM_TOFU, SILKEN_TOFU, EXTRA_FIRM_TOFU, PRESSED_TOFU, CARROT, CUCUMBER, ZUCCHINI, ONION)}
 
+# Three further foods of the food matrix pilot, with the values of the team branch origin/research4/food-cutting (4432e0e),
+# scripts/cutting/food/og_veg_cut.py: potato from the cucumber preset, garlic from the carrot's, luncheon meat from firm tofu's,
+# the listed fields replaced. They only add names to PRESETS: the eight presets above, their order and the tables built from them
+# (VEGETABLES, VEGETABLE_RANGES, TISSUE_KINDS, _NAMES) are as they were.
+# Potato: E 3 MPa and rho 1090 are literature values; G_c 300 is an assumption between cucumber's 125 and carrot's 389.
+POTATO = replace(CUCUMBER, name="potato", youngs_modulus=3.0e6, poisson_ratio=0.35, density=1090.0, fracture_energy=300.0,
+                 tensile_strength=3.0e5)
+# Garlic clove: E is the geometric mean of 2.8-15.5 MPa, rho measured 1109-1146, G_c an assumption (potato 300, carrot 389), friction
+# the carrot's substitute.
+GARLIC = replace(CARROT, name="garlic", youngs_modulus=6.6e6, poisson_ratio=0.35, density=1120.0, fracture_energy=350.0,
+                 knife_friction=0.41, tensile_strength=6.6e5)
+# Luncheon meat: small-strain E 80 kPa (St. Pierre 2024, spam turkey), tensile failure 16 kPa (that is 0.2 E, not E / 10), rho 1055
+# computed, G_c 20 an assumption (G_c / (E dx) = 0.0625 at dx 4 mm, under the solver's 0.157), relaxation E / 2 over 2 s an assumption.
+LUNCHEON = replace(FIRM_TOFU, name="luncheon", youngs_modulus=8.0e4, poisson_ratio=0.40, density=1055.0, fracture_energy=20.0,
+                   knife_friction=0.30, relaxed_modulus=4.0e4, relaxation_time=2.0, tensile_strength=1.6e4)
+PRESETS.update({m.name: m for m in (POTATO, GARLIC, LUNCHEON)})
+
 # Tissue kinds: the stand-in for a vegetable the table does not have (report 4-2 rule 3). A kind's default is the geometric
 # mean of its members' E, G_c and knife friction, and the arithmetic mean of their density and nu.
 TISSUE_KINDS = {

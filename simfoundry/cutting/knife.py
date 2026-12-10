@@ -231,6 +231,9 @@ class KnifeTrajectory:
         saw_frequency: float = 0.0,
         settle: float = 0.25,
         retreat: float = 0.0,
+        slip: float = 0.0,
+        slip_dir=None,
+        tick: float = 0.0,
     ) -> "KnifeTrajectory":
         """Builds a sequence of vertical cuts.
 
@@ -250,18 +253,30 @@ class KnifeTrajectory:
             saw_frequency: Frequency of that motion [Hz].
             settle: Time after the last lift, so the pieces come to rest.
             retreat: After the last cut, lift the knife this much higher (out of a camera's way).
+            slip: Length [m] the edge slides along its own edge at the bottom of each stroke, centred on the cut: it descends at
+                -slip/2, rests one ``tick``, slides to +slip/2 in one ``tick``, rests one ``tick``, and rises at +slip/2. 0: the
+                press cut as before (a rest of ``dwell``).
+            slip_dir: The edge's direction in the world's xy plane, for the slip (a 2-vector).
+            tick: The policy's tick [s]; the slip's rests and slide last one tick each.
         """
+        if slip > 0.0 and (slip_dir is None or tick <= 0.0):
+            raise ValueError("a slip needs its edge direction and the tick length")
         segs = []
         t = start_time
         cuts = list(cuts)
         hover_z = top_z + clearance
         bottom_z = board_z + board_gap
         x0, y0, yaw0 = cuts[0]
-        pos = np.array([x0, y0, hover_z])
+        # the slip is centred on each cut: each stroke starts and ends half a slip either side of the edge's midpoint
+        off = 0.5 * slip * np.array([slip_dir[0], slip_dir[1], 0.0]) if slip > 0.0 else np.zeros(3)
+        pos = np.array([x0, y0, hover_z]) - off
         yaw = yaw0
         segs.append(_Segment(0.0, t, pos, pos, yaw, yaw))
         for x, y, cut_yaw in cuts:
-            target = np.array([x, y, hover_z])
+            # the stroke goes down at -slip/2 and up at +slip/2 (no slip: both are the cut)
+            lo = np.array([x, y, hover_z]) - off
+            hi = np.array([x, y, hover_z]) + off
+            target = lo
             dist = float(np.linalg.norm(target - pos))
             turn = abs(cut_yaw - yaw)
             move_time = max(dist / travel_speed, turn / 1.5)
@@ -269,23 +284,132 @@ class KnifeTrajectory:
                 segs.append(_Segment(t, t + move_time, pos, target, yaw, cut_yaw))
                 t += move_time
             pos, yaw = target, cut_yaw
-            bottom = np.array([x, y, bottom_z])
+            bottom = np.array([lo[0], lo[1], bottom_z])
             down_time = (hover_z - bottom_z) / descend_speed
             segs.append(
                 _Segment(t, t + down_time, pos, bottom, yaw, yaw, saw_amplitude, saw_frequency, begins_cut=True)
             )
             t += down_time
-            segs.append(_Segment(t, t + dwell, bottom, bottom, yaw, yaw))
-            t += dwell
+            if slip > 0.0:
+                segs.append(_Segment(t, t + tick, bottom, bottom, yaw, yaw))  # rests at -slip/2
+                t += tick
+                far = np.array([hi[0], hi[1], bottom_z])
+                segs.append(_Segment(t, t + tick, bottom, far, yaw, yaw))  # slides to +slip/2 in one tick
+                t += tick
+                bottom = far
+                segs.append(_Segment(t, t + tick, bottom, bottom, yaw, yaw))  # rests at +slip/2
+                t += tick
+            else:
+                segs.append(_Segment(t, t + dwell, bottom, bottom, yaw, yaw))
+                t += dwell
             up_time = (hover_z - bottom_z) / ascend_speed
-            segs.append(_Segment(t, t + up_time, bottom, pos, yaw, yaw))
+            top_pos = np.array([hi[0], hi[1], hover_z]) if slip > 0.0 else pos
+            segs.append(_Segment(t, t + up_time, bottom, top_pos, yaw, yaw))
             t += up_time
+            pos = top_pos
         if retreat > 0.0:
             away = pos + np.array([0.0, 0.0, retreat])
             segs.append(_Segment(t, t + retreat / travel_speed, pos, away, yaw, yaw))
             t += retreat / travel_speed
             pos = away
         segs.append(_Segment(t, t + settle, pos, pos, yaw, yaw))
+        return cls(segments=segs)
+
+    @classmethod
+    def saw_stroke(
+        cls,
+        x: float,
+        y: float,
+        yaw: float,
+        *,
+        top_z: float,
+        board_z: float,
+        start_time: float = 0.0,
+        clearance: float = 0.012,
+        board_gap: float = 0.3e-3,
+        cycles: int = 2,
+        push_m: float = 0.050,
+        pull_m: float = 0.039,
+        pitch_deg: float = 6.5,
+        speed_m_s: float = 0.045,
+        dwell: float = 0.08,
+        ascend_speed: float = 0.10,
+        settle: float = 0.05,
+    ) -> "KnifeTrajectory":
+        """One real-aligned sawing stroke replacing the vertical press cut (REAL_ALIGN_PLAN_r3 §2.1).
+
+        Sequence:
+          1. Hover at -push_m/2 along e_u with tip pitched down (+pitch_deg), descend into tofu top (begins_cut=True).
+          2. Perform ``cycles`` push-pull cycles while leveling from +pitch_deg to 0 (horizontal) at board_z + board_gap,
+             keeping z <= z_entry < top_z throughout so neither cosim.py (rearm_height=10 mm) nor elrobot_strokes.py
+             (ARM_M=8 mm) rearms mid-cut, and ending with a horizontal bottom wipe for full cut completion.
+          3. Dwell at bottom, lift heel-first (pitch 0 -> +pitch_deg while rising to hover_z), level at hover, settle.
+        """
+        if cycles < 2 or push_m <= 0.0 or pull_m <= 0.0 or speed_m_s <= 0.0:
+            raise ValueError(f"invalid saw_stroke params (need cycles>=2 for leveling+bottom wipe): cycles={cycles} push_m={push_m} pull_m={pull_m} speed={speed_m_s}")
+        e_u = np.array([math.cos(yaw), math.sin(yaw), 0.0], dtype=float)
+        base_xy = np.array([float(x), float(y), 0.0], dtype=float)
+        hover_z = float(top_z) + float(clearance)
+        bottom_z = float(board_z) + float(board_gap)
+        z_entry = float(top_z) - min(0.006, 0.25 * max(float(top_z) - bottom_z, 1e-4))
+        pitch_rad = math.radians(float(pitch_deg))
+
+        def _pt(u_off: float, z: float) -> np.ndarray:
+            p = base_xy + u_off * e_u
+            p[2] = z
+            return p
+
+        segs = []
+        t = float(start_time)
+        u_lo = -0.5 * push_m
+        u_hi = +0.5 * push_m
+        u_pull = max(u_lo, u_hi - pull_m)
+
+        p_cur = _pt(u_lo, hover_z)
+        if t > 0.0:
+            segs.append(_Segment(0.0, t, p_cur, p_cur, yaw, yaw, pitch0=pitch_rad, pitch1=pitch_rad))
+
+        # 1) Tip-pitched entry into tofu top (begins_cut=True)
+        p_ent = _pt(u_lo, z_entry)
+        dt_ent = max(float(np.linalg.norm(p_ent - p_cur)) / speed_m_s, 0.05)
+        segs.append(_Segment(t, t + dt_ent, p_cur, p_ent, yaw, yaw, begins_cut=True, pitch0=pitch_rad, pitch1=pitch_rad))
+        t += dt_ent
+        p_cur = p_ent
+        pitch_cur = pitch_rad
+
+        # 2) Sawing legs: 2*cycles legs (push, pull, push, pull, ...) leveling smoothly to horizontal at bottom_z
+        n_legs = 2 * cycles
+        for leg in range(n_legs):
+            is_push = (leg % 2 == 0)
+            u_next = u_hi if is_push else u_pull
+            # Reach bottom_z by leg n_legs - 2 (second-to-last leg) so final leg wipes horizontally at bottom_z
+            if n_legs <= 2:
+                frac = 1.0
+            else:
+                frac = min(1.0, (leg + 1) / float(n_legs - 1))
+            z_next = z_entry + frac * (bottom_z - z_entry)
+            # Level out to pitch=0 by halfway through the sawing legs
+            pitch_next = 0.0 if (leg + 1) >= max(2, cycles) else pitch_rad * (1.0 - (leg + 1) / float(max(2, cycles)))
+            p_next = _pt(u_next, z_next)
+            dt_leg = max(float(np.linalg.norm(p_next - p_cur)) / speed_m_s, 0.05)
+            segs.append(_Segment(t, t + dt_leg, p_cur, p_next, yaw, yaw, pitch0=pitch_cur, pitch1=pitch_next))
+            t += dt_leg
+            p_cur = p_next
+            pitch_cur = pitch_next
+
+        # 3) Bottom dwell (horizontal), then heel-first lift (pitch 0 -> +pitch_rad while rising)
+        if dwell > 0.0:
+            segs.append(_Segment(t, t + dwell, p_cur, p_cur, yaw, yaw, pitch0=0.0, pitch1=0.0))
+            t += dwell
+        p_up = _pt(float((p_cur[:2] - base_xy[:2]) @ e_u[:2]), hover_z)
+        dt_up = max((hover_z - bottom_z) / ascend_speed, 0.05)
+        segs.append(_Segment(t, t + dt_up, p_cur, p_up, yaw, yaw, pitch0=0.0, pitch1=pitch_rad))
+        t += dt_up
+        # Level out at hover and settle
+        segs.append(_Segment(t, t + 0.05, p_up, p_up, yaw, yaw, pitch0=pitch_rad, pitch1=0.0))
+        t += 0.05
+        if settle > 0.0:
+            segs.append(_Segment(t, t + settle, p_up, p_up, yaw, yaw, pitch0=0.0, pitch1=0.0))
         return cls(segments=segs)
 
     @classmethod

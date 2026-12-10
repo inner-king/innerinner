@@ -28,7 +28,7 @@ cooking cache serves it. Collision is ``--variant`` (cut_common.colliders), ``cl
 Runs in the simfoundry env with this checkout first on PYTHONPATH, and boots Isaac Sim (about 90 s)::
 
     PYTHONPATH=$PWD ~/miniforge3/envs/simfoundry/bin/python repro/fruit_slicing/bench_swap.py \\
-        --scene /home/inner/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json \\
+        --scene /path/to/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json \\
         --pieces results/diagnostics/fruit_slicing/pieces --out-dir results/diagnostics/fruit_slicing/swap
 """
 import argparse

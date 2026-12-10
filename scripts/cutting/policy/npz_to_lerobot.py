@@ -3,7 +3,12 @@
 
   <root>/tofu_state  observation.state (9: fingers, hand position and quaternion, base frame) +
                      observation.environment_state (7: the block's centre, yaw, size; privileged), action (9)
-  <root>/tofu_image  observation.state (9) + observation.images.front / .wrist (224x224 RGB), action (9)
+  <root>/tofu_image  observation.state (9) + one observation.images.<camera> per camera the episodes hold (the names
+                     are the images_<camera> arrays of the episodes; each keeps its own height and width), action (9)
+
+The cameras and the tick rate come from the episodes, not from the options: all episodes of one dataset must hold the
+same cameras at the same sizes, and the fps is the policy_hz of their setup.json (or the spacing of their tick times when
+there is no setup.json). --cameras picks a subset of the cameras; --fps is accepted only when it equals that rate.
 
 Action at tick i = the end-effector pose commanded at tick i+1 (base frame: position and the first two
 rotation columns); the last tick repeats its own command. Only episodes the solver judged a success go in.
@@ -23,6 +28,8 @@ import sys
 from pathlib import Path
 
 import numpy as np
+
+IMAGE_PREFIX = "images_"  # an episode's camera arrays are images_<camera>
 
 TASK = "cut the tofu on the board into two pieces"
 # The policy sees the hand, not the arm's joints: a task-space state carries over to another arm, and the
@@ -56,7 +63,142 @@ def _simfoundry():
     return demonstrations, support_height
 
 
+def camera_names(files):
+    """The camera names an episode holds: its images_<camera> arrays, sorted."""
+    return sorted(f[len(IMAGE_PREFIX):] for f in files if f.startswith(IMAGE_PREFIX))
+
+
+def npz_shape(archive, key):
+    """The shape of one array of an opened .npz, read from its header (the array is not decompressed)."""
+    with archive.zip.open(key + ".npy") as f:
+        version = np.lib.format.read_magic(f)
+        reader = np.lib.format.read_array_header_1_0 if version == (1, 0) else np.lib.format.read_array_header_2_0
+        shape, _fortran, _dtype = reader(f)
+    return tuple(int(n) for n in shape)
+
+
+def episode_images(paths, requested=None):
+    """The cameras of a dataset and their sizes, from the episodes.
+
+    Args:
+        paths: the episode npz paths of the dataset.
+        requested: the camera names --cameras asks for, or None for every camera the episodes hold.
+
+    Returns:
+        (names, sizes): the camera names, sorted, and name -> (height, width) of each.
+
+    Raises:
+        SystemExit: when the episodes hold different cameras or sizes, or a requested camera is not in them.
+    """
+    table = []
+    for path in paths:
+        with np.load(path) as archive:
+            names = camera_names(archive.files)
+            shapes = {c: npz_shape(archive, IMAGE_PREFIX + c) for c in names}
+        table.append((path, names, shapes))
+    first_path, names, _ = table[0]
+    for path, other, _ in table:
+        if other != names:
+            raise SystemExit(f"{path.name} holds the cameras {other}, {first_path.name} holds {names}: one dataset takes one "
+                             "camera set (no substitution); convert the two sets separately")
+    if requested is not None:
+        if not requested:
+            raise SystemExit("--cameras names no camera: give at least one name, or leave the option out")
+        missing = [c for c in requested if c not in names]
+        if missing:
+            raise SystemExit(f"--cameras asks for {missing}, which the episodes do not hold (they hold {names})")
+        names = sorted(set(requested))
+    sizes = {}
+    for path, _, shapes in table:
+        for c in names:
+            shape = shapes[c]
+            if len(shape) != 4 or shape[3] != 3:
+                raise SystemExit(f"{path.name}: images_{c} has shape {shape}, expected (T, H, W, 3)")
+            hw = shape[1:3]
+            if sizes.setdefault(c, hw) != hw:
+                raise SystemExit(f"{path.name}: camera {c} is {hw[0]}x{hw[1]}, the dataset's first episode has "
+                                 f"{sizes[c][0]}x{sizes[c][1]}: one dataset takes one size per camera")
+    return names, sizes
+
+
+def episode_policy_hz(path):
+    """The tick rate an episode was recorded at, and where it came from: setup.json's policy_hz beside the episode, else
+    the spacing of its tick times ``t``."""
+    setup = Path(path).parent / "setup.json"
+    if setup.exists():
+        args = json.loads(setup.read_text()).get("args", {})
+        if "policy_hz" in args:
+            return float(args["policy_hz"]), "setup.json"
+    with np.load(path) as archive:
+        t = np.asarray(archive["t"], dtype=float)
+    if t.size < 2 or not np.all(np.diff(t) > 0):
+        raise SystemExit(f"{Path(path).name}: no policy_hz in setup.json and no increasing tick times to read the rate from")
+    return 1.0 / float(np.median(np.diff(t))), "t"
+
+
+def dataset_robot(paths):
+    """The robot the episodes were recorded with: setup.json's ``args.robot`` (the generator writes its options there),
+    "franka" when a folder has no such entry (the runs before the ElRobot option). One dataset takes one robot.
+
+    Raises:
+        SystemExit: when the episodes were recorded with different robots.
+    """
+    robots = {}
+    for path in paths:
+        folder = Path(path).parent
+        if folder not in robots:
+            setup = folder / "setup.json"
+            args = json.loads(setup.read_text()).get("args", {}) if setup.exists() else {}
+            robots[folder] = str(args.get("robot", "franka"))
+    values = sorted(set(robots.values()))
+    if len(values) != 1:
+        raise SystemExit(f"the episodes were recorded with different robots {values}: one dataset takes one robot")
+    return values[0]
+
+
+def state_std_report(rows):
+    """The per-column standard deviation of the state the dataset holds, for the reader to see columns that do not move.
+    Printed only: no value is changed. A column at zero (an ElRobot finger held at its stop) makes the normaliser's divisor
+    the epsilon; the training recipe decides what to do about it."""
+    if not rows:
+        return None
+    arr = np.concatenate(rows, axis=0).astype(np.float64)
+    return np.std(arr, axis=0).tolist()
+
+
+def dataset_fps(paths, requested=None):
+    """The LeRobot fps of a dataset: the one tick rate all its episodes were recorded at (an integer).
+
+    Raises:
+        SystemExit: when the episodes disagree, the rate is not a whole number, or --fps differs from it.
+    """
+    rates = {}
+    for path in paths:
+        folder = Path(path).parent
+        if folder not in rates:
+            rates[folder] = episode_policy_hz(path)
+    values = {round(rate, 6) for rate, _ in rates.values()}
+    if len(values) != 1:
+        raise SystemExit(f"the episodes were recorded at different tick rates {sorted(values)}: one dataset takes one rate")
+    rate, source = next(iter(rates.values()))
+    if abs(rate - round(rate)) > 1e-3:
+        raise SystemExit(f"the tick rate {rate:g} Hz is not a whole number: LeRobot's fps is an integer")
+    fps = int(round(rate))
+    if requested is not None and requested != fps:
+        raise SystemExit(f"--fps {requested} differs from the episodes' tick rate {fps} ({source}); the rate is read from the "
+                         "episodes, not chosen")
+    return fps, source
+
+
 def features(kind, img, drop=False, support=False, state_support="none"):
+    """The LeRobot features of a dataset. ``img`` is the square size of front and wrist (an int, the old layout) or a dict
+    of camera name -> (height, width) for the image kind."""
+    if isinstance(img, dict):
+        cams = img
+    elif img is None:
+        cams = {}
+    else:
+        cams = {"front": (img, img), "wrist": (img, img)}
     st = STATE[2:] if drop else STATE
     ac = ACTION_LOG if support else ACTION
     if drop:
@@ -68,8 +210,8 @@ def features(kind, img, drop=False, support=False, state_support="none"):
     if kind == "state":
         f["observation.environment_state"] = {"dtype": "float32", "shape": (7,), "names": BLOCK}
     else:
-        for cam in ("front", "wrist"):
-            f[f"observation.images.{cam}"] = {"dtype": "video", "shape": (img, img, 3),
+        for cam, (h, w) in cams.items():
+            f[f"observation.images.{cam}"] = {"dtype": "video", "shape": (h, w, 3),
                                               "names": ["height", "width", "channels"]}
     return f
 
@@ -158,7 +300,10 @@ def parse_args(argv=None):
     ap.add_argument("--src", type=Path, nargs="*", default=[])
     ap.add_argument("--list", type=Path, default=None, help="accepted.txt from select_demos.py: npz paths, one per line")
     ap.add_argument("--root", type=Path, required=True)
-    ap.add_argument("--fps", type=int, default=10)
+    ap.add_argument("--fps", type=int, default=None,
+                    help="optional: must equal the episodes' tick rate (setup.json policy_hz); the rate is never chosen here")
+    ap.add_argument("--cameras", type=lambda text: [c for c in text.split(",") if c], default=None,
+                    help="image kind: the cameras to keep, comma separated (default: every camera the episodes hold)")
     ap.add_argument("--kinds", nargs="+", default=["state", "image"])
     ap.add_argument("--all", action="store_true", help="keep failed episodes too")
     ap.add_argument("--vcodec", default=None, help="e.g. h264 (fast to encode); default: LeRobot's AV1")
@@ -226,9 +371,16 @@ def main(argv=None):
     for d in args.src:
         for j in sorted(d.glob("ep_*.json")):
             info = json.loads(j.read_text())
+            if info["outcome"].get("rule_self_eye", {}).get("ok") is False and not j.with_suffix(".npz").is_file():
+                continue  # an ElRobot episode refused before its first recorded step (elrobot_self_eye): nothing to convert
             if args.all or info["outcome"]["success"]:
                 eps.append((j.with_suffix(".npz"), info))
-    print(f"{len(eps)} episodes")
+    if not eps:
+        raise SystemExit("no episodes: give --src folders with successful episodes, or --list, or --all")
+    fps, fps_source = dataset_fps([p for p, _ in eps], args.fps)
+    robot = dataset_robot([p for p, _ in eps])
+    cams, sizes = episode_images([p for p, _ in eps], args.cameras) if "image" in args.kinds else (None, None)
+    print(f"{len(eps)} episodes at {fps} fps (from {fps_source})" + (f", cameras {cams}" if cams else ""))
     cache = {}
     results = []
     if support:
@@ -240,23 +392,23 @@ def main(argv=None):
         root = args.root / f"tofu_{kind}"
         if root.exists():
             shutil.rmtree(root)
-        e0 = np.load(eps[0][0])
-        img = int(e0["images_front"].shape[1])
         enc = {}
         if args.vcodec:
             from lerobot.configs.video import RGBEncoderConfig
 
             enc["rgb_encoder"] = RGBEncoderConfig(vcodec=args.vcodec, pix_fmt="yuv420p", preset="veryfast", crf=20)
         # Small video files: v3 appends each episode to the current chunk file, which costs more as it grows.
-        feats = features(kind, img, args.drop_near_constant, support, state_support)
+        feats = features(kind, sizes, args.drop_near_constant, support, state_support)
         state_dim = feats["observation.state"]["shape"][0]
-        ds = LeRobotDataset.create(repo_id=f"local/tofu_{kind}", fps=args.fps, root=root, robot_type="franka",
+        state_rows = []
+        ds = LeRobotDataset.create(repo_id=f"local/tofu_{kind}", fps=fps, root=root, robot_type=robot,
                                    features=feats, use_videos=kind == "image",
                                    image_writer_threads=8,
                                    video_files_size_in_mb=args.video_mb, **enc)
         for k, (path, info) in enumerate(eps):
             z = np.load(path)
-            e = {k2: z[k2] for k2 in ("cmd", "state", "block") + (("images_front", "images_wrist") if kind == "image" else ())}
+            image_keys = tuple(IMAGE_PREFIX + c for c in cams) if kind == "image" else ()
+            e = {k2: z[k2] for k2 in ("cmd", "state", "block") + image_keys}
             cmd = e["cmd"]  # (an NpzFile decompresses an array on every access: read each once)
             act = np.concatenate([cmd[1:], cmd[-1:]], axis=0).astype(np.float32)
             if args.action == "delta":
@@ -276,11 +428,12 @@ def main(argv=None):
                 if support and state_support == "append":
                     st_i = support_height.state_with_support(st_i, results[k]["s"])
                 fr = {"observation.state": st_i, "action": a_i, "task": TASK}
+                state_rows.append(st_i[None, :])
                 if kind == "state":
                     fr["observation.environment_state"] = e["block"].astype(np.float32)
                 else:
-                    fr["observation.images.front"] = e["images_front"][i]
-                    fr["observation.images.wrist"] = e["images_wrist"][i]
+                    for cam in cams:
+                        fr[f"observation.images.{cam}"] = e[IMAGE_PREFIX + cam][i]
                 ds.add_frame(fr)
             ds.save_episode()
         if hasattr(ds, "finalize"):
@@ -289,7 +442,10 @@ def main(argv=None):
             (root / "meta").mkdir(parents=True, exist_ok=True)
             meta = support_meta(results, cache, eps_m, state_support, state_dim, args.drop_near_constant)
             (root / "meta" / "support_height.json").write_text(json.dumps(meta, indent=2) + "\n")
-        print(kind, root, ds.meta.total_episodes, ds.meta.total_frames)
+        std = state_std_report(state_rows)
+        if std is not None:
+            print("state std per column:", [round(v, 6) for v in std], flush=True)
+        print(kind, root, ds.meta.total_episodes, ds.meta.total_frames, "robot", robot)
 
 
 if __name__ == "__main__":

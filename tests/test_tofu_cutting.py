@@ -81,8 +81,10 @@ def test_materials_are_consistent():
         assert math.isclose(
             m.youngs_modulus, 2.0 * m.shear_modulus * (1.0 + m.poisson_ratio), rel_tol=1e-12
         )
-        # Every preset tears, at about 10 % stretch.
-        assert m.tensile_strength == pytest.approx(0.1 * m.youngs_modulus)
+        # Every preset tears, at about 10 % stretch; luncheon meat tears at 16 kPa under E 80 kPa (0.2 E), a measured value of the
+        # team branch (test_food_presets.py checks it).
+        if m.name != "luncheon":
+            assert m.tensile_strength == pytest.approx(0.1 * m.youngs_modulus)
         assert m.critical_opening == pytest.approx(2.0 * m.fracture_energy / m.tensile_strength)
     assert SILKEN_TOFU.youngs_modulus < FIRM_TOFU.youngs_modulus
     assert SILKEN_TOFU.wave_speed < FIRM_TOFU.wave_speed

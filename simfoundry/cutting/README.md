@@ -142,8 +142,8 @@ PYTHONPATH=$PWD ~/miniforge3/envs/simfoundry/bin/python scripts/cutting/tofu_rea
 
 | 격자 | 입자 | 결과 | Fz 최대 | 시뮬레이션 → 계산 시간 |
 |---|---|---|---|---|
-| 2.5 mm (super3) | 219,300 | 끝까지 잘림, 두 조각. 균열은 0.7 mm 깊이에서 처음 | 0.15 N | 3.2 s → 52 s |
-| 1.5 mm (super2) | 1,022,400 | 끝까지 잘림, 두 조각. 균열은 1.8 mm 깊이에서 처음 | 0.14 N | 3.2 s → 295 s |
+| 2.5 mm (server3) | 219,300 | 끝까지 잘림, 두 조각. 균열은 0.7 mm 깊이에서 처음 | 0.15 N | 3.2 s → 52 s |
+| 1.5 mm (server2) | 1,022,400 | 끝까지 잘림, 두 조각. 균열은 1.8 mm 깊이에서 처음 | 0.14 N | 3.2 s → 295 s |
 
 두 줄 모두 에너지 균형, 찢어짐, 구간 맞춤을 합친 코드(504bab1)로, 단계 14 자세에서 돌렸습니다. 격자 2.5 mm 실행은 CPU 테스트와 같이 돌아 계산 시간이 조금 깁니다. 격자 2.5 mm와 1.5 mm의 힘이 같습니다. 힘은 칼날이 두부에 들어가며 0.03–0.14 N 사이를 오르내리고, 칼날이 도마에 평평해지면 사라집니다. 칼질이 날 방향으로 미끄러지는 몫이 커서(ξ를 2에서 자름), 같은 두부를 수평 칼날로 내려 찍는 것보다 힘이 훨씬 적습니다(아래 `chop`과 `cook`). 결과 영상은 이제 격자 1.5 mm로 만들 수 있습니다.
 
@@ -185,7 +185,7 @@ force, moment = sim.advance(t + h, step)   # 칼이 받는 힘 [N], 모멘트 [N
 Pipeline A 단계 14가 Chef'd 프레임으로 만든 OmniGibson 장면(`Data/tofu_chefd/s14_og`: Franka, 도마, 접시 둘, 키친타월, 칼, 두부, 모두 강체)에서 강체 두부를 빼고, 그 자리에 MPM 두부를 놓습니다. 배치는 `tofu_real2sim.py`와 같습니다. 복원 메시의 수평 상자를 프레임 속 윤곽에 맞추고, 바닥은 깊이 지도가 잰 도마 높이(13.2 mm)에 둡니다. Franka가 솔버의 칼날과 같은 모양의 셰프 나이프를 쥐고 자릅니다. 솔버는 OmniGibson과 같은 Isaac Sim 프로세스에서 PhysX 단계마다 돕니다.
 
 ```bash
-export PYTHONPATH=$PWD OMNIGIBSON_DATA_PATH=/home/inner/real2sim/SimFoundry/deps/BEHAVIOR-1K/datasets
+export PYTHONPATH=$PWD OMNIGIBSON_DATA_PATH=/path/to/real2sim/SimFoundry/deps/BEHAVIOR-1K/datasets
 # 요리사의 칼질(IK 위치 제어). --reference를 주면 같은 카메라의 원본 영상과 나란히
 ~/miniforge3/envs/simfoundry/bin/python scripts/cutting/tofu_og_cut.py --stroke cook \
     --reference Data/tofu_reference/chefd_side.mp4 --out results/tofu_og/cook
@@ -219,7 +219,7 @@ Isaac Sim을 띄우므로 GPU가 필요하고, 다른 일이 GPU를 쓰면 실�
 - **팔 제어기:** 요리사의 칼질은 IK(`absolute_pose`, 평활 필터 없음)로, 누르기는 operational-space 제어기로 바꿉니다. 관절 구동기가 자세를 한 물리 단계 늦게 따라가므로, IK에는 칼질을 한 단계 앞서 줍니다(`--lead`).
 - **칼:** 테이블 위에서 기다리다가 중력을 끈 채 벌린 손가락 사이에 놓이고, 손가락을 닫으면 assisted grasping이 잡습니다(`repro/fruit_slicing/check_runtime_cut.py`와 같은 방법). 잡은 뒤에도 칼의 중력은 끈 채 둡니다. OmniGibson은 로봇의 움직이는 링크에서 중력을 끄므로, 팔이 칼 무게도 자기 링크처럼 지는 셈입니다.
 
-### 결과 (2026-10-23, super3, 격자 2.5 mm, 219,300 입자)
+### 결과 (2026-10-23, server3, 격자 2.5 mm, 219,300 입자)
 
 **요리사의 칼질** (`results/tofu_og/cook`). Franka가 칼을 잡는 데 23 물리 단계가 걸렸고, 칼은 손가락이 닫히는 동안 1.3 mm 움직였습니다. 칼질 내내 칼의 추적 오차는 최대 1.9 mm(평균 0.9 mm), 0.47°입니다.
 
@@ -313,11 +313,11 @@ IK와 위치 구동기는 단단해서, 두부의 0.1–0.3 N은 칼의 움직�
 - **재료와 크기:** firm 두부 블록 8 × 5 × 3 cm(127 g). `rock`과 `slab`은 10 × 7 × 5 cm
 - **해상도:** 격자 2.5 mm, 입자 61,440개
 - **칼:** 길이 20 cm, 높이 4.5 cm, 날 끝 0.3 mm, 등 2 mm(`rock`은 높이 5.5 cm, `slab`은 높이 9 cm의 중식도)
-- **장비:** RTX 3060에서 `cuda:0`. super2에서 돌렸고, 격자 1.5 mm 두 줄도 super2입니다.
+- **장비:** RTX 3060에서 `cuda:0`. server2에서 돌렸고, 격자 1.5 mm 두 줄도 server2입니다.
 
 계산 시간은 렌더링을 뺀 시뮬레이션만의 시간입니다. 모든 실행에서 도마를 뚫은 입자는 0개였고 NaN도 없었습니다.
 
-찢어짐과 구간 맞춤(위 모델)을 넣은 뒤 격자 2.5 mm의 줄을 모두 다시 돌렸습니다. `rock`, `chop`, `cook`, `push` 0.3 N은 찢어짐을 끄고도 돌렸는데 결과가 같았습니다. 바뀐 것은 구간 맞춤과 `cut_complete` 때문입니다. `dice`의 최대 힘(0.45 → 0.44 N)과 `rock`의 균열 시작 깊이(아래)가 조금 바뀌었고, `chop`과 `cook`은 아래 '칼질 방법'에 적었습니다. 나머지 줄은 소수 둘째 자리까지 같았습니다. 찢어짐은 끝나지 않은 칼질이 있는 동안 단계마다 커널 셋을 더 돌려, `score`의 계산 시간이 6.5 s에서 6.9 s로 늘었습니다. 격자 1.5 mm의 두 줄도 합친 코드(504bab1)로 super2에서 다시 돌렸습니다. `rock`은 같았고, `slab`은 최대 힘만 4.21에서 4.33 N이 됐습니다.
+찢어짐과 구간 맞춤(위 모델)을 넣은 뒤 격자 2.5 mm의 줄을 모두 다시 돌렸습니다. `rock`, `chop`, `cook`, `push` 0.3 N은 찢어짐을 끄고도 돌렸는데 결과가 같았습니다. 바뀐 것은 구간 맞춤과 `cut_complete` 때문입니다. `dice`의 최대 힘(0.45 → 0.44 N)과 `rock`의 균열 시작 깊이(아래)가 조금 바뀌었고, `chop`과 `cook`은 아래 '칼질 방법'에 적었습니다. 나머지 줄은 소수 둘째 자리까지 같았습니다. 찢어짐은 끝나지 않은 칼질이 있는 동안 단계마다 커널 셋을 더 돌려, `score`의 계산 시간이 6.5 s에서 6.9 s로 늘었습니다. 격자 1.5 mm의 두 줄도 합친 코드(504bab1)로 server2에서 다시 돌렸습니다. `rock`은 같았고, `slab`은 최대 힘만 4.21에서 4.33 N이 됐습니다.
 
 | 시나리오 | 결과 | 칼이 받는 힘 Fz (최대 / 자르는 동안 평균) | 시뮬레이션 → 계산 시간 |
 |---|---|---|---|

@@ -4,7 +4,7 @@
 """Stage 14 attaches stage 5c's background mesh as `mesh_background_0`, the way the light editor would.
 
 The USD tests need `pxr`, which the simfoundry env does not have; they run in simfoundry-editor, where
-usd-core is installed (`PYTHONPATH=$PWD /home/inner/miniforge3/envs/simfoundry-editor/bin/python -B -m
+usd-core is installed (`PYTHONPATH=$PWD /path/to/miniforge3/envs/simfoundry-editor/bin/python -B -m
 pytest -p no:cacheprovider tests/test_background_usd.py -q -rs`). The rest runs in either env. Stage 14 itself needs
 Isaac Sim, so its wiring is read from the source with ast.
 """

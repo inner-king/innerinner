@@ -15,7 +15,7 @@ tofu_policy_episodes.py --mode expert|dice      scripted demonstrations: ep_<see
         │
 select_demos.py / dice_select.py                 one acceptance rule per task -> accepted.txt (npz paths)
         │
-npz_to_lerobot.py / dice_to_lerobot.py           LeRobot v3 dataset (state, front + wrist images, 9-number action)
+npz_to_lerobot.py / dice_to_lerobot.py           LeRobot v3 dataset (state, one image per camera, 9-number action)
         │
 lerobot_env.sh, train_act.sh / train_dice.sh     LeRobot 0.6.1 training on a GPU VM (pi05_lora_train.sh: π0.5 LoRA)
         │
@@ -46,7 +46,13 @@ python select_demos.py --runs <run dir> [...] --out <sel dir>        # single cu
 python dice_select.py <sel dir> <run dir> [...]                       # dicing (strict only)
 python npz_to_lerobot.py --list <sel dir>/accepted.txt --root <ds root> --kinds image --skip-ticks 5 --vcodec h264
 python dice_to_lerobot.py --list <sel dir>/accepted.txt --root <ds root> --variant A   # base | A | B
+# the ElRobot's episodes also need --selection <selection_*.json> (the pick's train set), one of --pad-end-s E | --no-pad-end, and --knife KEY
+# (the knife every episode was run with; the tools that read episodes, select_demos / dice_select / the summaries, need it too):
+python dice_to_lerobot.py --list <train list> --selection <selection_*.json> --root <ds root> --pad-end-s 30 --knife v4_handmade
 ```
+
+An ElRobot dataset also gets `meta/elrobot_joint_state.json` (the state's columns), `meta/end_pad.json` (E, the ticks appended to each
+episode, their share of the frames) and `meta/episode_sources.json` (each episode's npz, sha256, seed, background and role).
 
 The dicing variants differ only in their inputs, so one set of demonstrations serves all three:
 - **A** adds the finished-cut count to the state.
@@ -126,7 +132,13 @@ To reproduce the numbers of checkpoints trained on the old background, use the s
 **Protocol.** `multiprocessing.connection` on 127.0.0.1, authkey `b"tofu"`.
 - `{"cmd": "reset"}` starts an episode.
 - `{"cmd": "act", "state", "env_state", "front", "wrist"[, "cuts_done"]}` returns a packed float32 array of 9 numbers.
-  Arrays travel as `(dtype.str, shape, bytes)`.
+  A camera is named by its key: `"top"` is the top camera's image. The message names its cameras in a `"cameras"` list
+  only when they are not front and wrist. The server takes the checkpoint's camera set and refuses any other with
+  `("error", text)`; it never substitutes one camera for another. Clients check for the error reply before they unpack
+  an action (`policy_wire.error_text`).
+  Arrays travel as `(dtype.str, shape, bytes)`. The wire helpers live in `policy_wire.py` (numpy only).
+- The converters read the cameras and their sizes from the episodes (`images_<camera>`), and the LeRobot fps is the
+  episodes' `policy_hz` from `setup.json`. `--cameras` picks a subset; `--fps` is accepted only when it equals that rate.
 
 **Smoke tests** need no simulator:
 - `server_check.py <port>` checks a running server.

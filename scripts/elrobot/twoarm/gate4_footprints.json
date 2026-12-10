@@ -1,0 +1,85 @@
+{
+  "what": "the two left jaws' footprints on the tofu's top face, for gate 4 (design 5.15, research 3's rule, 2026-11-14)",
+  "coordinates": "(u, v) in mm in the tofu frame, the frame of press_poses.press_point (u along the blade, v along the slices), relative to the layout's nominal press point pp0. The gate places them at the planned press point pp, turned by the tofu's yaw (press_gates.outside_footprint_mm); each jaw's footprint is the convex hull of its points",
+  "jaws": {
+    "Gripper_Jaw_01_v1_1": [
+      [
+        0.1403,
+        -9.4138
+      ],
+      [
+        0.3112,
+        -9.4059
+      ],
+      [
+        0.3112,
+        -8.6354
+      ],
+      [
+        0.3111,
+        -8.2643
+      ],
+      [
+        0.1395,
+        -8.2636
+      ],
+      [
+        0.12,
+        -8.3022
+      ],
+      [
+        0.1394,
+        -9.4088
+      ]
+    ],
+    "Gripper_Jaw_02_v1_1": [
+      [
+        0.1069,
+        -9.7061
+      ],
+      [
+        -0.0107,
+        -9.9385
+      ],
+      [
+        -0.0107,
+        -10.2017
+      ],
+      [
+        -0.0108,
+        -10.4845
+      ],
+      [
+        -0.0108,
+        -10.7478
+      ],
+      [
+        0.1233,
+        -10.8171
+      ],
+      [
+        0.1253,
+        -10.8174
+      ],
+      [
+        0.1262,
+        -10.8174
+      ],
+      [
+        0.1264,
+        -10.8128
+      ],
+      [
+        0.1257,
+        -10.7718
+      ]
+    ]
+  },
+  "source": {
+    "path": "/path/to/simfoundry_logs/twoarm/tofu/layout/gate45_usd_20261114/gate45_check.json",
+    "key": "nominal.q2_footprints_from_pp0_mm",
+    "sha256": "ed573395def7a0d14b234f49684d31b5e811eddc5b6d929c3a97766623605a4e",
+    "layout_sha256": "7eea44c9b732184bf48760206e7469b18f1cdef1912f40f9a123953858e7fb1d",
+    "robot_colliders_sha256": "490ec093db08d82814d67f05003a9b614cb32b0a18f76e1125fb0ca46f92b0fd"
+  }
+}

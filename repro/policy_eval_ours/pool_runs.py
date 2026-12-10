@@ -2,7 +2,7 @@
 """Pool repeat runs of the same cell into one success count, in the list correlate.py --summary reads.
 
 Each cell of README 30.10–30.14 is two or more 25-episode runs under different tags (assisted, assisted_rep2, ...),
-run on this machine and on super2 and copied into one results tree. This adds them up per task and policy:
+run on this machine and on server2 and copied into one results tree. This adds them up per task and policy:
 
     python repro/policy_eval_ours/pool_runs.py OUT.json TASK[,TASK...] [TAG[,TAG...]]
     python repro/policy_eval_ours/correlate.py --summary OUT.json --draws 20000

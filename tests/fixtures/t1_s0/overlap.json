@@ -1,0 +1,148 @@
+{
+ "source": "/path/to/simfoundry_logs/twoarm/tofu_episodes/T1_v2_batch20/s0/",
+ "episode_json_sha256": "a9a9e87dc53a03cd4f7eb7bf660f529594da30af3448efa33e3de5a50e1e3443",
+ "episode_npz_sha256": "548a7f2fdf9877ea25826bc3b29965253137a8d70d350a7ccddbd076c2a81ad2",
+ "extracted_on": "2026-11-15",
+ "keys": [
+  "seed",
+  "layout_sha256",
+  "stopped",
+  "stop_source",
+  "phases_run",
+  "arm_collision",
+  "ticks",
+  "record_errors",
+  "camera_frames",
+  "joint_limit",
+  "knife_mount_drift",
+  "bolster"
+ ],
+ "values": {
+  "seed": 0,
+  "layout_sha256": "7eea44c9b732184bf48760206e7469b18f1cdef1912f40f9a123953858e7fb1d",
+  "stopped": null,
+  "stop_source": null,
+  "phases_run": [
+   "S0",
+   "P1",
+   "P2a",
+   "PRESS",
+   "R1",
+   "R2",
+   "R3",
+   "R3b",
+   "R4",
+   "L5"
+  ],
+  "arm_collision": false,
+  "ticks": 147,
+  "record_errors": {},
+  "camera_frames": {
+   "front": {
+    "frames": 147,
+    "black": 0,
+    "flat": 0,
+    "occluded": 0,
+    "bad_frames": 0,
+    "first_bad_tick": null,
+    "last_bad_tick": null,
+    "max_dark_fraction": 0.0012
+   },
+   "wrist_left": {
+    "frames": 147,
+    "black": 0,
+    "flat": 0,
+    "occluded": 0,
+    "bad_frames": 0,
+    "first_bad_tick": null,
+    "last_bad_tick": null,
+    "max_dark_fraction": 0.006
+   },
+   "wrist_right": {
+    "frames": 147,
+    "black": 0,
+    "flat": 0,
+    "occluded": 0,
+    "bad_frames": 0,
+    "first_bad_tick": null,
+    "last_bad_tick": null,
+    "max_dark_fraction": 0.0156
+   }
+  },
+  "joint_limit": {
+   "left": {
+    "longest_run_steps": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "total_steps": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "run_limit_steps": 12,
+    "failed": false
+   },
+   "right": {
+    "longest_run_steps": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "total_steps": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "run_limit_steps": 12,
+    "failed": false
+   }
+  },
+  "knife_mount_drift": {
+   "max_mm": 0.1858,
+   "max_deg": 0.0562,
+   "step": 1258,
+   "tick": 104,
+   "phase": "R3b",
+   "steps": 1764,
+   "deg_step": 1092,
+   "deg_tick": 91,
+   "deg_phase": "R2"
+  },
+  "bolster": {
+   "first_touch_step": 1250,
+   "first_touch_tick": 104,
+   "clearance_mm": 16.4377,
+   "axis_offset_mm": 6.3574,
+   "other_shape_touch": false,
+   "touch_names": [
+    "/World/scene_0/knife/knife_wrist_link/collisions/blade"
+   ],
+   "blade_bodies": [
+    "/World/scene_0/knife/knife_wrist_link/collisions/blade"
+   ],
+   "knife_bodies": [
+    "/World/scene_0/knife/knife_wrist_link/collisions/blade",
+    "/World/scene_0/knife/knife_wrist_link/collisions/bolster",
+    "/World/scene_0/knife/knife_wrist_link/collisions/handle"
+   ]
+  }
+ }
+}

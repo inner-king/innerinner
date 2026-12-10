@@ -8,7 +8,7 @@ world up to the up direction the camera reports, and a little way in front of th
 samples on the camera-facing faces; the ring is floor points around the object.
 """
 
-import ast
+import ast, os
 import io
 import json
 import pathlib
@@ -512,8 +512,8 @@ def test_the_ring_is_computed_from_the_union_with_the_configured_gap():
 # same kind of rotation with a uniform scale (0.16), so both are tested.
 Y_TO_Z_NODE = np.array([[1.0, 0.0, 0.0, 0.1], [0.0, 0.0, -1.0, 0.2], [0.0, 1.0, 0.0, 0.3], [0.0, 0.0, 0.0, 1.0]])
 SCALED_Y_TO_Z_NODE = np.array([[0.16, 0.0, 0.0, 0.05], [0.0, 0.0, -0.16, -0.1], [0.0, 0.16, 0.0, 0.2], [0.0, 0.0, 0.0, 1.0]])
-HUNYUAN_GLB_DIR = pathlib.Path("/home/inner/simfoundry_logs/lidar_rerun_2026-10-26/Data/lidar_kitchen_full_lidar"
-                               "/s7_mesh/textured_mesh/hunyuan")
+HUNYUAN_GLB_DIR = pathlib.Path((os.environ.get("SIMFOUNDRY_LOGS", "simfoundry_logs") + '/lidar_rerun_2026-10-26/Data/lidar_kitchen_full_lidar/s7_mesh/textured_mesh/hunyuan'
+))
 
 
 def _single_geometry(scene):

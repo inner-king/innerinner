@@ -7,7 +7,7 @@ Two subcommands, in two environments, because no single env here has both a stan
 mass out of the scene's USD assets and writes one ``<object>.npz`` per fruit::
 
     ~/miniforge3/envs/3dgrut/bin/python -I repro/fruit_slicing/prepare_cut_pieces.py export \\
-        --scene /home/inner/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json \\
+        --scene /path/to/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json \\
         --out results/diagnostics/fruit_slicing/pieces
 
 ``cut`` (simfoundry env: trimesh, scikit-image, pymeshlab, coacd; no pxr) cuts every fruit by ``--n-planes`` planes and

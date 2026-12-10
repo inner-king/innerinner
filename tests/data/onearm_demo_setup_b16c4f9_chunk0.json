@@ -1,0 +1,1498 @@
+{
+ "scene_changes": {
+  "removed": [
+   "iter_4",
+   "iter_0"
+  ],
+  "board": "iter_1",
+  "board_yaw_deg": 179.3962745903144,
+  "board_scale_z": 0.0624431392639803,
+  "board_collider_top_before_m": 0.08234680883703255,
+  "board_collider_top_spread_mm": 152.08187503931026,
+  "board_top_m": 0.010485558998066781,
+  "robot_pos": [
+   -0.36596134814244685,
+   -0.18957445768112707,
+   0.15
+  ],
+  "robot_yaw_deg": -10.521805387185557,
+  "robot": {
+   "replaced_by": "elrobot",
+   "base_pos_m": [
+    -0.36596134814244685,
+    -0.18957445768112707,
+    0.15
+   ],
+   "base_yaw_rad": -0.18364014726046474
+  },
+  "board_levelled_by_shape": {
+   "pos": [
+    -0.2009997933772593,
+    0.013274714366833355,
+    0.005550514738486435
+   ],
+   "scale": [
+    1.1605045595179555,
+    0.948769101975462,
+    0.948769101975462
+   ]
+  },
+  "visual_background": {
+   "name": "none"
+  }
+ },
+ "grasp": {
+  "attached_by": "fixed joint",
+  "joint": "/World/knife_wrist_fixed_joint",
+  "held": true,
+  "mount_drift_mm": 0.0036750453855347713,
+  "mount_drift_deg": 0.022191088579664404,
+  "knife_in_eef": [
+   [
+    0.8615400237964884,
+    0.010284650462910622,
+    0.5075854739365483,
+    0.027577367937726395
+   ],
+   [
+    0.011939253603376793,
+    -0.9999287245517525,
+    -4.388250728076955e-06,
+    -0.00019000640451370145
+   ],
+   [
+    0.5075492504366532,
+    0.006063972351147204,
+    -0.8616014081986564,
+    0.07624717850100496
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "args": {
+  "scene": "/path/to/simfoundry_logs/onearm_dice_policy/scenes/lidar_kitchen_full_lidar_boardfit",
+  "visual_background": "/path/to/real2sim/innerinner/.claude/worktrees/rv_demo_b16c4f9/simfoundry/configs/visual_background/p1.json",
+  "photo": "/path/to/simfoundry_logs/research3_tofu_policy/scenes/kitchen_full_f20293.png",
+  "mode": "dice",
+  "dice": [
+   3,
+   3
+  ],
+  "dice_descend": 0.04,
+  "dice_plan_only": false,
+  "dice_skip_unclear": false,
+  "dice_eval": false,
+  "floor_ref": "collider",
+  "policy_port": 6000,
+  "episode_s": 12.0,
+  "action_mode": "absolute",
+  "support_meta": null,
+  "edge_floor_mm": null,
+  "max_step_m": 0.03,
+  "max_step_deg": 20.0,
+  "wrench_cap": [
+   50.0,
+   5.0
+  ],
+  "seeds": [
+   0,
+   10
+  ],
+  "blind_from": null,
+  "nominal": false,
+  "material": "firm_tofu",
+  "dx": 0.004,
+  "physics_hz": 120.0,
+  "policy_hz": 10.0,
+  "img": 224,
+  "track_objects": [],
+  "diag_objects": [],
+  "diag_mass_scale": 1.0,
+  "diag_friction": null,
+  "overview_fps": 0.0,
+  "overview": null,
+  "top_camera": "/path/to/simfoundry_logs/one_arm_elrobot/placement/topdown_camera_20261128_214129.json",
+  "cameras": "top,wrist",
+  "background": "kitchen_mesh",
+  "top_size": [
+   304,
+   224
+  ],
+  "warmup_renders": 15,
+  "physx_enhanced_determinism": false,
+  "shift": 0.01,
+  "yaw_deg": 15.0,
+  "start_jitter": 0.02,
+  "tilt_deg": [
+   20.0,
+   40.0
+  ],
+  "descend": [
+   0.05,
+   0.1
+  ],
+  "robot_standoff": 0.6,
+  "robot_side": "stage14",
+  "fit_support": "tray",
+  "food_on_board": true,
+  "food_shape": "box",
+  "no_photo_fit": false,
+  "mass_from_scene": false,
+  "food_height": 0.023,
+  "food_mass_g": null,
+  "food_density": null,
+  "food_mass_source": null,
+  "food_thickness_mm": null,
+  "food_thickness_source": null,
+  "food_density_source": null,
+  "level_board": true,
+  "approach_ang_speed": 0.4,
+  "wrist": [
+   0.06,
+   0.0,
+   -0.1
+  ],
+  "min_piece": 0.2,
+  "max_dig_mm": 1.0,
+  "max_board_move_mm": 2.0,
+  "max_hand_drift_deg": 5.0,
+  "clear": [],
+  "out": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_b16c4f9_kitchen_mesh/chunk_00000",
+  "robot": "elrobot",
+  "robot_base_json": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_robot_base_20261202_142143.json",
+  "tofu_yaw_file": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_tofu_nominal_yaw_20261202_142143.json",
+  "tofu_yaw_rule": "/path/to/simfoundry_logs/one_arm_elrobot/placement/RULE_v9b_addendum3_ko.md",
+  "dice_board_gap_mm": -1.0,
+  "robot_base_rule": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md"
+ },
+ "robot_pos": [
+  -0.36596134814244685,
+  -0.18957445768112707,
+  0.15
+ ],
+ "dx": 0.004,
+ "block_size": [
+  0.09631534906748102,
+  0.09183567831794304,
+  0.023
+ ],
+ "food_volume_cm3": 203.43926452295636,
+ "food_params": {
+  "mass_kg": 0.21564562039433374,
+  "mass_source": "density x solid volume",
+  "thickness_m": 0.023,
+  "thickness_source": "--food-height",
+  "density": 1060.0,
+  "density_source": "preset firm_tofu",
+  "footprint_m": [
+   0.09631534906748102,
+   0.09183567831794304
+  ],
+  "stage11_mass_kg": 0.1239652904855112,
+  "shape": "box"
+ },
+ "particle_mass_sum_g": 215.64562039433372,
+ "robot": "elrobot",
+ "runner": {
+  "commit": "b16c4f940eaff133761f95e141efff1011b77247",
+  "generator_sha256": "4724de83983f2f53ba99e1166369db6de8d610ac9d651a91230c0704f3aff11c",
+  "dirty": false
+ },
+ "background": {
+  "id": "kitchen_mesh",
+  "label": "lidar kitchen, 5c mesh",
+  "place": "kitchen (the user's)",
+  "learn": true,
+  "yaw_deg": 0,
+  "background_z_offset_m": 0.0,
+  "files": [],
+  "removed": [],
+  "gpu_verified": false,
+  "lighting_distribution": {
+   "temperature_range_k": [
+    2700.0,
+    6500.0
+   ],
+   "drawn_in": "mired (1e6 / T), uniform",
+   "intensity_base": 2500.0,
+   "intensity_multiplier_range": [
+    0.7,
+    1.3
+   ],
+   "colour": "rgb(T) scaled so that its luminance 0.2126 R + 0.7152 G + 0.0722 B is LUMA_TARGET",
+   "luma_target": 0.879
+  }
+ },
+ "top_camera": {
+  "file": "/path/to/simfoundry_logs/one_arm_elrobot/placement/topdown_camera_20261128_214129.json",
+  "content": {
+   "name": "topdown",
+   "frame": "OmniGibson world of the scene JSON below; z up, metres. The board as level_board leaves it (the world is unchanged).",
+   "image_width": 1179,
+   "image_height": 867,
+   "position": [
+    -0.03946954968532632,
+    -0.024776207874098337,
+    0.6952828538249487
+   ],
+   "orientation": [
+    0.12693032989154282,
+    -0.003271193753079117,
+    0.015309755175631804,
+    0.991788083232258
+   ],
+   "orientation_convention": "xyzw; USD camera (looks along -z, +y up), camera -> world; same as tofu_og_cut.look_at; roll kept",
+   "hfov_deg": 70.15921864586232,
+   "vfov_deg": 54.62683444140838,
+   "focal_length_px": 839.4085048182832,
+   "principal_point_px": [
+    589.5,
+    433.5
+   ],
+   "distortion": "none",
+   "pixel_convention": "continuous: origin at the image's top-left corner, u right, v down; pixel (i, j) covers [i, i+1) x [j, j+1); image centre = (W/2, H/2)",
+   "projection": "p = R^T (X - position) with R from orientation; u = W/2 + f p_x / (-p_z), v = H/2 - f p_y / (-p_z)",
+   "target": [
+    -0.037628256011387425,
+    0.15345477422579473,
+    0.010485558998066802
+   ],
+   "roll_deg": 2.3606524823031045,
+   "isaac_hint": "focal_length = horizontal_aperture / (2 tan(hfov/2)) (tofu_og_cut.py:769); keep the aspect 1179:867 to keep vfov",
+   "source": {
+    "photo": "/path/to/simfoundry_logs/one_arm_elrobot/placement/user_topdown_arm_sketch_20261128.jpg",
+    "photo_md5": "bce00a89ca73698791b3a79201bab704",
+    "capture_frame": "/path/to/lidar_recorder_s3/20261025_175154_1/rgb/020293.jpg",
+    "capture_frame_md5": "c9465a12391ac4fa6deb2c83497e1e31",
+    "capture_frame_id": 20293,
+    "capture_K_1920x1440": [
+     [
+      1366.7516,
+      0.0,
+      954.9288
+     ],
+     [
+      0.0,
+      1366.7516,
+      723.3796
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "cam2world": "/path/to/simfoundry_logs/research3_tofu_policy/scenes/lidar_kitchen_full_lidar/s4_frame/image_0_cam2world.npy",
+    "cam2world_sha256": "720a7dab1fbadbf7bfebe1788ff89bafa9c4450a7a6f1f59a7b38e89128cdf49",
+    "scene_json": "/path/to/simfoundry_logs/onearm_dice_policy/scenes/lidar_kitchen_full_lidar_boardfit/s14_og/reconstructed_og_scene.json",
+    "scene_json_sha256": "b9173cb056106e9a35c0f31db1f185b7c34e12034e6748e311898c60d4b82d9b",
+    "object_scales_applied": {
+     "iter_1": [
+      1.1605045595179555,
+      0.948769101975462,
+      0.948769101975462
+     ]
+    },
+    "scale_rule": "coder1/board-refit 2335ab6 real2sim.object_scales (tools/scene_scale.py)"
+   },
+   "fit": {
+    "method": "capture camera: ARKit K of frame 20293 / photo scale, pipeline cam2world (scene world); principal point moved to the centre by a rotation fit (eye and f kept). Not a fit to the points below; they check it.",
+    "registration_photo_to_frame": {
+     "matches": 939,
+     "inliers": 864,
+     "scale": 1.628231775297389,
+     "rot_deg": -0.00018276067084019645,
+     "rms_frame_px": 0.6534776414222804,
+     "rms_photo_px": 0.40134190435076467,
+     "max_photo_px": 1.3229403555395558,
+     "similarity": [
+      [
+       1.6282317752891056,
+       5.193693742629413e-06,
+       0.29595618377113064
+      ],
+      [
+       -5.193693742629413e-06,
+       1.6282317752891056,
+       13.488331591165966
+      ]
+     ]
+    },
+    "capture_principal_point_px": [
+     586.8003402214464,
+     436.4890767266077
+    ],
+    "capture_fy_over_fx": 1.0,
+    "centring": {
+     "points": 1221,
+     "mean_px": 0.49823332041890744,
+     "max_px": 1.9217024281677637,
+     "turn_deg": 0.2423899068395537
+    },
+    "points": [
+     {
+      "name": "knife_tip",
+      "world_m": [
+       -0.20734140826905362,
+       0.09793139471975737,
+       0.015027163157747995
+      ],
+      "uv_photo": [
+       377.8,
+       484.9
+      ],
+      "uv_fit": [
+       380.8361727805536,
+       491.10696595790813
+      ],
+      "resid_px": 6.909759153256019,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "knife_handle_end",
+      "world_m": [
+       0.002758483202942641,
+       -0.1355290994235496,
+       0.017082710266919335
+      ],
+      "uv_photo": [
+       634.0,
+       810.0
+      ],
+      "uv_fit": [
+       632.1010136738767,
+       806.2798736844643
+      ],
+      "resid_px": 4.176779724901079,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "tofu_top_TL",
+      "world_m": [
+       -0.18947599788936512,
+       0.34338293023709787,
+       0.03023015136530584
+      ],
+      "uv_photo": [
+       428.0,
+       209.3
+      ],
+      "uv_fit": [
+       423.0227563349466,
+       212.8824283598417
+      ],
+      "resid_px": 6.1324340562872734,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "tofu_top_TR",
+      "world_m": [
+       -0.08968047952539746,
+       0.34072374523882154,
+       0.03023015136530584
+      ],
+      "uv_photo": [
+       534.3,
+       219.3
+      ],
+      "uv_fit": [
+       536.6726960758486,
+       219.2480574735921
+      ],
+      "resid_px": 2.373264564770946,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "tofu_top_BR",
+      "world_m": [
+       -0.09246937743561143,
+       0.23606028151050085,
+       0.03023015136530584
+      ],
+      "uv_photo": [
+       524.3,
+       321.8
+      ],
+      "uv_fit": [
+       527.7496547624129,
+       331.01337944240987
+      ],
+      "resid_px": 9.838011929737574,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "tofu_top_BL",
+      "world_m": [
+       -0.1922648957995791,
+       0.23871946650877718,
+       0.03023015136530584
+      ],
+      "uv_photo": [
+       416.0,
+       320.5
+      ],
+      "uv_fit": [
+       409.88139769223574,
+       324.3465945320966
+      ],
+      "resid_px": 7.227280518627581,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "stopper_top_centre",
+      "world_m": [
+       -0.4187855398221223,
+       0.11679345654204808,
+       0.005077045089700779
+      ],
+      "uv_photo": [
+       133.9,
+       466.5
+      ],
+      "uv_fit": [
+       133.00131793946855,
+       463.2863307593211
+      ],
+      "resid_px": 3.336959609346006,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "zucchini_right_tip",
+      "world_m": [
+       -0.06142776507068151,
+       0.22752799122453565,
+       0.039426043107420476
+      ],
+      "uv_photo": [
+       554.7,
+       358.0
+      ],
+      "uv_fit": [
+       563.8926518742284,
+       337.7078796800905
+      ],
+      "resid_px": 22.277230428364224,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "pot_rim_centre",
+      "world_m": [
+       0.1107950644385056,
+       0.18248664500371373,
+       0.07732508667207202
+      ],
+      "uv_photo": [
+       773.371337890625,
+       381.23406982421875
+      ],
+      "uv_fit": [
+       782.8957270460952,
+       381.54032947802386
+      ],
+      "resid_px": 9.529311819873838,
+      "role": "check (camera not fitted to it)",
+      "source": "pot rim: ellipse fit to the photo's rim edge"
+     },
+     {
+      "name": "pot_handle_end",
+      "world_m": [
+       0.22017316588648053,
+       -0.0654530149619254,
+       0.07910785078794105
+      ],
+      "uv_photo": [
+       908.0,
+       673.5
+      ],
+      "uv_fit": [
+       949.9077811293027,
+       723.2383065686261
+      ],
+      "resid_px": 65.03968987853627,
+      "role": "check (camera not fitted to it)",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "board_TL",
+      "world_m": [
+       -0.36674996465337006,
+       0.11834901958056158,
+       0.010485558998066802
+      ],
+      "uv_photo": [
+       189.5,
+       464.9
+      ],
+      "uv_fit": [
+       192.59979952945667,
+       461.9928515024705
+      ],
+      "resid_px": 4.249737581252249,
+      "role": "check: the scene's board is not the photo's board",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "board_TR",
+      "world_m": [
+       -0.037612151966362174,
+       0.12883140693788464,
+       0.010485558998066802
+      ],
+      "uv_photo": [
+       593.8,
+       464.9
+      ],
+      "uv_fit": [
+       588.648853426966,
+       462.0050675138054
+      ],
+      "resid_px": 5.9088869608839785,
+      "role": "check: the scene's board is not the photo's board",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "board_BR",
+      "world_m": [
+       -0.030381714522112042,
+       -0.09819801718544564,
+       0.010485558998066802
+      ],
+      "uv_photo": [
+       596.3,
+       734.5
+      ],
+      "uv_fit": [
+       589.2521311265933,
+       750.9613384743241
+      ],
+      "resid_px": 17.90665016196485,
+      "role": "check: the scene's board is not the photo's board",
+      "source": "read on a zoomed crop"
+     },
+     {
+      "name": "board_BL",
+      "world_m": [
+       -0.35951952720911995,
+       -0.1086804045427687,
+       0.010485558998066802
+      ],
+      "uv_photo": [
+       183.5,
+       737.5
+      ],
+      "uv_fit": [
+       157.8728944870998,
+       752.5249317119351
+      ],
+      "resid_px": 29.706852911704264,
+      "role": "check: the scene's board is not the photo's board",
+      "source": "read on a zoomed crop"
+     }
+    ],
+    "reproj_px": {
+     "mean": 13.68407216837008,
+     "max": 65.03968987853627,
+     "median": 7.0685198359418,
+     "n": 10,
+     "note": "mesh points vs the photo: these measure the reconstruction's placement as much as the camera"
+    },
+    "reproj_px_capture_camera_uncentred": {
+     "mean": 13.701844097727541,
+     "max": 64.99312750638313
+    },
+    "loo_px": "not applicable to the capture camera (no fit to the points); see pnp_from_mesh_points",
+    "pnp_from_mesh_points": {
+     "principal_point_centre": {
+      "eye_m": [
+       0.10178510203994523,
+       -0.4533995394727288,
+       1.72554473652827
+      ],
+      "focal_length_px": 2223.1195939314507,
+      "principal_point_px": [
+       589.5,
+       433.5
+      ],
+      "hfov_deg": 29.702433031283203,
+      "reproj_px": {
+       "mean": 11.223623932253512,
+       "max": 25.11404542415658,
+       "per_point": {
+        "knife_tip": 9.039822461993056,
+        "knife_handle_end": 25.11404542415658,
+        "tofu_top_TL": 7.755744150635813,
+        "tofu_top_TR": 4.344852860076643,
+        "tofu_top_BR": 11.434663652099097,
+        "tofu_top_BL": 10.05348546050647,
+        "stopper_top_centre": 3.5504502794782367,
+        "zucchini_right_tip": 21.337204575836985,
+        "pot_rim_centre": 3.4594501538807525,
+        "pot_handle_end": 16.14652030387149
+       }
+      },
+      "loo_px": {
+       "mean": 29.13058583357602,
+       "max": 95.55294947651646,
+       "per_point": {
+        "knife_tip": 12.304259782617677,
+        "knife_handle_end": 39.17127822905033,
+        "tofu_top_TL": 9.989881775212304,
+        "tofu_top_TR": 6.787249994328491,
+        "tofu_top_BR": 13.381722882811252,
+        "tofu_top_BL": 11.58078397132401,
+        "stopper_top_centre": 95.55294947651646,
+        "zucchini_right_tip": 24.82097922762248,
+        "pot_rim_centre": 6.850058130956608,
+        "pot_handle_end": 70.86669486532062
+       }
+      },
+      "vs_capture": {
+       "eye_mm": 1124.7712585126494,
+       "rotation_deg": 6.7942938965847866,
+       "focal_ratio": 2.6484358702235404
+      }
+     },
+     "principal_point_free": {
+      "eye_m": [
+       -0.8837319077443981,
+       -1.7444654190453952,
+       2.9243747862351994
+      ],
+      "focal_length_px": 3443.805272527612,
+      "principal_point_px": [
+       1210.3336431885111,
+       -1728.5703367824237
+      ],
+      "hfov_deg": 19.42714272283648,
+      "reproj_px": {
+       "mean": 7.937358288010046,
+       "max": 21.120843687079013,
+       "per_point": {
+        "knife_tip": 11.828631768247341,
+        "knife_handle_end": 4.747409841465983,
+        "tofu_top_TL": 4.301804295679981,
+        "tofu_top_TR": 3.880406464714099,
+        "tofu_top_BR": 12.294082753968338,
+        "tofu_top_BL": 1.4725739544349477,
+        "stopper_top_centre": 6.232310954249023,
+        "zucchini_right_tip": 21.120843687079013,
+        "pot_rim_centre": 7.8242497214093305,
+        "pot_handle_end": 5.6712694388523905
+       }
+      },
+      "loo_px": {
+       "mean": 22.901791962115947,
+       "max": 65.84543348835459,
+       "per_point": {
+        "knife_tip": 17.622986786040247,
+        "knife_handle_end": 33.03441983897968,
+        "tofu_top_TL": 6.601047297735164,
+        "tofu_top_TR": 6.492842891357639,
+        "tofu_top_BR": 15.644618819343297,
+        "tofu_top_BL": 1.9300561560587481,
+        "stopper_top_centre": 38.076468490493056,
+        "zucchini_right_tip": 25.169062885783916,
+        "pot_rim_centre": 18.600982967013145,
+        "pot_handle_end": 65.84543348835459
+       }
+      },
+      "vs_capture": {
+       "eye_mm": 2939.2109069256817,
+       "rotation_deg": 55.156536310160504,
+       "focal_ratio": 4.102657112430775
+      }
+     }
+    },
+    "pot_rim_ellipse_int_grid": [
+     [
+      772.871337890625,
+      380.73406982421875
+     ],
+     [
+      213.1527862548828,
+      238.61106872558594
+     ],
+     [
+      114.91204071044922
+     ]
+    ]
+   },
+   "written": "20261128_214129",
+   "by": "research 3 (tools/topdown_camera.py)"
+  },
+  "sha256": "4b2dfdfa886f6143a8c3b0940eeddd964eff9f7356474efc3dcdc75a19b14559",
+  "md5": "cec166d5ec20eba142e1647f1316b2ed",
+  "sensor_kwargs": {
+   "image_height": 224,
+   "image_width": 304,
+   "clipping_range": [
+    0.01,
+    20.0
+   ],
+   "focal_length": 14.947736690975281,
+   "horizontal_aperture": 20.995
+  },
+  "readback": {
+   "fx": 7.414985304876609e-06,
+   "fy": 7.414985304876609e-06,
+   "cx": 0.0,
+   "cy": 0.0,
+   "position_mm": 2.2731367959658534e-05,
+   "rotation_deg": 5.415766793879929e-06
+  }
+ },
+ "robot_files": {
+  "robot_usd": {
+   "path": "/path/to/simfoundry_logs/twoarm/elrobot_usd/final/elrobot_b1_007_v3/objects/robot/elrobot/usd/elrobot.usda",
+   "sha256": "5dea0618059d46e0fb18a496c6a680b90139b1e1e2e844ec8c54a33560f6c889"
+  },
+  "knife_usd": {
+   "path": "/path/to/simfoundry_logs/twoarm/elrobot_usd/final/elrobot_b1_007_v4_knife/objects/robot/elrobot/usd/knife_wrist.usda",
+   "sha256": "a9800a3b276a5cb531f032becb570bd8052212e3090475fd2de1f6d55ffd1071"
+  },
+  "knife_mount": {
+   "path": "/path/to/simfoundry_logs/twoarm/elrobot_test1/twoarm/knife_frame_nograv.json",
+   "file_sha256": "74e99aebf634be04cf6790d3a89348c3e3c7e372b61d3ccb37da65de9c694721",
+   "T_sha256": "f6178da466c93f9aff5a85124b3b495aec97091e87d42d49fea0766d8be28001"
+  },
+  "wrist_mount": {
+   "path": "/path/to/simfoundry_logs/twoarm/tofu/layout/wrist_mounts_v3_20261114/wrist_mounts.json",
+   "sha256": "13927cf68fe77dee6c89f65c9fd8ebdfb4f05b6ad9e1a9bebe8362eba7954cab",
+   "side": "right",
+   "focal_mm": 24.0
+  },
+  "robot_base": {
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_robot_base_20261202_142143.json",
+   "sha256": "62ba25e0128de5c59ec827fbb69441cbfd2ad37546591972d39f02bd3cddf44d",
+   "content": {
+    "pos_m": [
+     -0.36596134814244685,
+     -0.18957445768112707,
+     0.15
+    ],
+    "yaw_rad": -0.18364014726046474,
+    "q_home0": [
+     -0.9502216932474775,
+     0.7179649542845633,
+     -0.4,
+     -0.2994765006342193,
+     0.025196045989827727,
+     1.5300522125384322,
+     1.0431123694891276
+    ],
+    "lift_m": 0.065,
+    "z_cap_m": 0.1,
+    "z_cap_frame": "knife origin above S.board_top (RULE_v8 2.2)",
+    "ik": "elrobot_onearm.solve_tool_pose at d2435af; retimed by elrobot_retime (src_803a015, md5 90c415fd101df8db0737ecdb6a41b8fd)",
+    "rule": "v9e pedestal scan (dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md) with the documents in rule_files_md5",
+    "rule_md5": "07214b84c45926f6764a07a51e68dbc4",
+    "rule_files_md5": {
+     "PEDESTAL_CRITERIA_v9e_ko.md": "07214b84c45926f6764a07a51e68dbc4",
+     "PEDESTAL_CRITERIA_v9e_addendum_1_ko.md": "d8f6e2eb788f51f5aeb36e4814a46979",
+     "PEDESTAL_CRITERIA_v9e_addendum_2_ko.md": "c7244b17b8c851aeb38c185e5d7b8ba2",
+     "PEDESTAL_CRITERIA_v9d_ko.md": "6a844bfeccec84d4341abc0c95e3f112",
+     "PEDESTAL_CRITERIA_v9d_addendum_1_ko.md": "54a98b1b54486a7e8d2a7227aaa863d7",
+     "PEDESTAL_CRITERIA_v9d_addendum_2_ko.md": "e55429bbe8db2cc629de5fcdc82a314b",
+     "PEDESTAL_CRITERIA_DRAFT_r2_ko.md": "42482e7a8f7f9612671b59376440c1f1",
+     "PEDESTAL_CRITERIA_r2_addendum_8_ko.md": "6052adb4d19ee4b8de037f99950902bc",
+     "PEDESTAL_CRITERIA_r2_addendum_8b_ko.md": "2343f0fa98444dcd33b6baf893d47b57",
+     "PEDESTAL_CRITERIA_r2_addendum_8c_ko.md": "03edf56ced4f34b98136cfbfd02090df"
+    },
+    "written": "20261202_142143",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "passing_seeds": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "failed_seeds": {
+     "4": "b IK residual 34.54 mm 5.98 deg at retimed pose 635 (slide)",
+     "10": "c limit margin 0.000 rad"
+    },
+    "accept": 18,
+    "min_margin_passing_rad": 0.07234948210464842,
+    "board_top_m": 0.010485558998066781,
+    "height_above_counter_m": 0.15,
+    "mount": {
+     "file_sha256": "74e99aebf634be04cf6790d3a89348c3e3c7e372b61d3ccb37da65de9c694721",
+     "T_sha256": "f6178da466c93f9aff5a85124b3b495aec97091e87d42d49fea0766d8be28001",
+     "raw_det": 0.9994297942255046,
+     "raw_rtr_offdiag_max": 0.023878981856333803,
+     "correction_deg": 1.1849781739898904,
+     "moved_mm_at_blade_tip": 1.910488791056738,
+     "moved_mm_at_edge_mid": 0.5970277472052307
+    },
+    "counter_support": {
+     "frame": "robot_base",
+     "footprint_xy_m": [
+      [
+       -0.05,
+       -0.0107
+      ],
+      [
+       0.05,
+       -0.0107
+      ],
+      [
+       0.05,
+       0.0566
+      ],
+      [
+       -0.05,
+       0.0566
+      ]
+     ],
+     "on_counter_xy_m": [
+      [
+       -0.05000000000000002,
+       0.0566
+      ],
+      [
+       -0.04999999999999999,
+       0.004944162888419963
+      ],
+      [
+       0.05000000000000002,
+       0.0271693860111396
+      ],
+      [
+       0.04999999999999998,
+       0.05659999999999999
+      ]
+     ],
+     "r": 0.5,
+     "on_counter_share": 0.6024253424995576,
+     "edge_line": {
+      "y_eq_kx_plus_b": [
+       0.035071764403491815,
+       -0.16105559470011765
+      ],
+      "max_residual_m": 0.000394541700961093,
+      "from": "the photo's counter front edge back-projected through the top camera (RULE_v6 2)"
+     },
+     "edge_estimated": true,
+     "check_world": {
+      "scene_json_sha256": "b9173cb056106e9a35c0f31db1f185b7c34e12034e6748e311898c60d4b82d9b",
+      "footprint_xy_m": [
+       [
+        -0.41707454619267403,
+        -0.1909640565722642
+       ],
+       [
+        -0.31875599799985144,
+        -0.209225028103254
+       ],
+       [
+        -0.30646636415949535,
+        -0.14305664516948438
+       ],
+       [
+        -0.40478491235231795,
+        -0.12479567363849459
+       ]
+      ],
+      "on_counter_xy_m": [
+       [
+        -0.40478491235231795,
+        -0.12479567363849459
+       ],
+       [
+        -0.414217770061358,
+        -0.17558294274344935
+       ],
+       [
+        -0.3118406802013966,
+        -0.17199239756756568
+       ],
+       [
+        -0.30646636415949535,
+        -0.14305664516948438
+       ]
+      ]
+     },
+     "rule": "PEDESTAL_CRITERIA_v9e_ko.md 07214b84c45926f6764a07a51e68dbc4"
+    },
+    "tofu_spot": {
+     "frame": "board_put_on_board",
+     "xy_m": [
+      0.06,
+      0.0
+     ],
+     "board_centre_world_m": [
+      -0.19905541384906456,
+      0.012815163071203894
+     ],
+     "rule": "PEDESTAL_CRITERIA_v9e_ko.md 07214b84c45926f6764a07a51e68dbc4",
+     "check_world": {
+      "scene_json_sha256": "b9173cb056106e9a35c0f31db1f185b7c34e12034e6748e311898c60d4b82d9b",
+      "xy_m": [
+       -0.13905541384906456,
+       0.012815163071203894
+      ]
+     }
+    },
+    "dice": {
+     "counts": [
+      3,
+      3
+     ],
+     "food_m": [
+      0.09631534906748102,
+      0.09183567831794304,
+      0.023
+     ],
+     "retime_f": 0.85,
+     "lift_turn_m_max": 0.04,
+     "hand_parts": [
+      "Gripper_Base_v1_1",
+      "Gripper_Gear_v1_1",
+      "Gripper_Jaw_01_v1_1",
+      "Gripper_Jaw_02_v1_1",
+      "ST3215_8_v1_1",
+      "knife_bolster",
+      "knife_handle"
+     ],
+     "first_deg": 0,
+     "second_deg": -90,
+     "draw": {
+      "shift_m": 0.01,
+      "yaw_deg": 15.0,
+      "start_jitter_m": 0.02,
+      "tilt_deg": [
+       20.0,
+       40.0
+      ],
+      "descend_m_s": [
+       0.05,
+       0.1
+      ]
+     }
+    },
+    "arm_top_z_above_counter_m": 0.38417,
+    "provenance": {
+     "v9e_record": {
+      "file": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_20261202_024826.json",
+      "md5": "5c8bd41695a01ff72268207aa1bf6b03"
+     },
+     "lift_record": {
+      "file": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/runs/v9c/v9e_lift_20261202_141027.json",
+      "md5": "54b7df7dbc8442c6aa2ade4e77ea9b2b"
+     },
+     "pedestal_dx_dy_h": [
+      -0.09,
+      -0.01,
+      0.15
+     ],
+     "tofu_delta_deg": 10.0,
+     "home_index": 27,
+     "family_member": [
+      27
+     ],
+     "check_home0": {
+      "q_home0": [
+       -0.9502216932474775,
+       0.7179649542845633,
+       -0.4,
+       -0.2994765006342193,
+       0.025196045989827727,
+       1.5300522125384322,
+       1.0431123694891276
+      ],
+      "fk_knife_m": [
+       -0.14296459280475565,
+       -0.024102803552842222,
+       0.11048555899806685
+      ],
+      "home0_m": [
+       -0.14296459280475565,
+       -0.024102803552842098,
+       0.11048555899806678
+      ],
+      "diff_mm": 1.4288057044435644e-13,
+      "diff_deg": 1.0844020306546037e-14,
+      "tol_mm": 0.1,
+      "tol_deg": 0.1,
+      "joint_margin_rad": 0.23404778746156785,
+      "tolerance_source": "research 3's placement-rule IK residual limit (a hand value, marked)"
+     },
+     "c8": {
+      "k": 88,
+      "n": 100,
+      "p": 0.88,
+      "wilson95": [
+       0.8019,
+       0.93
+      ],
+      "fail_reasons": {
+       "(ii) eye 7.0 mm pedestal": 1,
+       "b IK at 567": 1,
+       "c limit margin 0.034 rad": 1,
+       "(ii) eye 8.6 mm pedestal": 1,
+       "(ii) eye 8.8 mm pedestal": 1,
+       "b IK at 546": 1,
+       "b IK at 42": 1,
+       "b IK at 51": 1,
+       "b IK at 537": 1,
+       "(ii) eye 9.5 mm pedestal": 1,
+       "c limit margin 0.001 rad": 1,
+       "c limit margin 0.018 rad": 1
+      },
+      "top_z_max_accepted": 0.38443
+     },
+     "writer": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/v9e_write_base_r1.py",
+     "writer_md5": "701d47d84acef41a8d51ac3eeb7384f1",
+     "controls_at_B": {
+      "pos_m": true,
+      "yaw_rad": true,
+      "counter_support": true,
+      "mount": true,
+      "dice": true,
+      "ik": true,
+      "board_top_m": true,
+      "tofu_spot": true,
+      "z_cap_m": true,
+      "psi0_deg": true,
+      "yaw_rule_md5": true
+     }
+    }
+   }
+  },
+  "robot_base_rule": {
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md",
+   "md5": "07214b84c45926f6764a07a51e68dbc4",
+   "rule": "v9e pedestal scan (dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md) with the documents in rule_files_md5"
+  },
+  "footprint_check": {
+   "checked": true,
+   "result": "pass",
+   "max_diff_mm": 0.0,
+   "tol_mm": 1.0,
+   "box_base_xy_m": [
+    [
+     -0.05,
+     -0.0107
+    ],
+    [
+     0.05,
+     -0.0107
+    ],
+    [
+     0.05,
+     0.0566
+    ],
+    [
+     -0.05,
+     0.0566
+    ]
+   ],
+   "box_source": "scripts/elrobot/twoarm/t2_runtime.py PEDESTAL_X_HALF_M, PEDESTAL_Y_RANGE_M"
+  },
+  "tofu_yaw": {
+   "offset_deg": 10.0,
+   "psi0_deg": 73.95557359022389,
+   "psi_deg": 83.95557359022389,
+   "robot_base_md5": "609b2717bc0d6493f11f58f21b6ae8c1",
+   "rule": "RULE_v9b addendum 3 (placement/RULE_v9b_addendum3_ko.md)",
+   "rule_md5": "8c54c6392072781fa51e6c0fbc6d8ada",
+   "rule_path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/RULE_v9b_addendum3_ko.md",
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_tofu_nominal_yaw_20261202_142143.json",
+   "sha256": "f91198b04c37f6ac92a7da547b880e05983d0bc571d42f724bcd4b8f9eb6054d",
+   "psi0_scene_deg": 73.95557359022389,
+   "psi_built_deg": 83.95557359022389
+  }
+ },
+ "elrobot": {
+  "drives": {
+   "armature_kg_m2": 0.01,
+   "armature_read_back": [
+    0.009999999776482582,
+    0.009999999776482582,
+    0.009999999776482582,
+    0.009999999776482582,
+    0.009999999776482582,
+    0.009999999776482582,
+    0.009999999776482582
+   ],
+   "position_iterations": 32,
+   "kp_N_m_per_rad": 80.0,
+   "kd_N_m_s_per_rad": 5.0,
+   "knife_ff_scale": 1.0,
+   "gear_closed_rad": 2.2028,
+   "gear_m_per_rad": 0.0115,
+   "drive_readback": {
+    "rev_motor_01": {
+     "stiffness": 80.0,
+     "damping": 5.0,
+     "max_effort": 2.940000057220459
+    },
+    "rev_motor_02": {
+     "stiffness": 80.0,
+     "damping": 5.0,
+     "max_effort": 2.940000057220459
+    },
+    "rev_motor_03": {
+     "stiffness": 80.0,
+     "damping": 5.0,
+     "max_effort": 2.940000057220459
+    },
+    "rev_motor_04": {
+     "stiffness": 80.0,
+     "damping": 5.0,
+     "max_effort": 2.940000057220459
+    },
+    "rev_motor_05": {
+     "stiffness": 80.0,
+     "damping": 5.0,
+     "max_effort": 2.940000057220459
+    },
+    "rev_motor_06": {
+     "stiffness": 80.0,
+     "damping": 5.0,
+     "max_effort": 2.940000057220459
+    },
+    "rev_motor_07": {
+     "stiffness": 80.0,
+     "damping": 5.0,
+     "max_effort": 2.940000057220459
+    },
+    "rev_motor_08_1": {
+     "stiffness": 20000.0,
+     "damping": 200.0,
+     "max_effort": 127.80000305175781
+    },
+    "rev_motor_08_2": {
+     "stiffness": 20000.0,
+     "damping": 200.0,
+     "max_effort": 127.80000305175781
+    }
+   },
+   "drive_check": {
+    "expected": {
+     "stiffness": 80.0,
+     "damping": 5.0,
+     "max_effort": 2.94
+    },
+    "arm_checked": [
+     "rev_motor_01",
+     "rev_motor_02",
+     "rev_motor_03",
+     "rev_motor_04",
+     "rev_motor_05",
+     "rev_motor_06",
+     "rev_motor_07"
+    ],
+    "ok": true
+   }
+  },
+  "robot_base": {
+   "pos_m": [
+    -0.36596134814244685,
+    -0.18957445768112707,
+    0.15
+   ],
+   "diff_mm": 2.2722149679431068e-05,
+   "diff_deg": 3.4150945850063755e-06,
+   "ok": true
+  },
+  "home0_check": {
+   "q_home0": [
+    -0.9502216932474775,
+    0.7179649542845633,
+    -0.4,
+    -0.2994765006342193,
+    0.025196045989827727,
+    1.5300522125384322,
+    1.0431123694891276
+   ],
+   "fk_knife_m": [
+    -0.14296459280475565,
+    -0.024102803552842222,
+    0.11048555899806685
+   ],
+   "home0_m": [
+    -0.14296459280475562,
+    -0.024102803552842098,
+    0.11048555899806678
+   ],
+   "diff_mm": 1.4555146645863653e-13,
+   "diff_deg": 8.788318753821857e-15,
+   "tol_mm": 0.1,
+   "tol_deg": 0.1,
+   "joint_margin_rad": 0.23404778746156785,
+   "tolerance_source": "research 3's placement-rule IK residual limit (a hand value, marked)"
+  },
+  "q_home0": [
+   -0.9502216932474775,
+   0.7179649542845633,
+   -0.4,
+   -0.2994765006342193,
+   0.025196045989827727,
+   1.5300522125384322,
+   1.0431123694891276
+  ],
+  "lift_m": 0.065,
+  "attach": {
+   "joint": "/World/knife_wrist_fixed_joint",
+   "free_steps": 30,
+   "knife_placed_at_m": [
+    -0.1532357384542566,
+    -0.09428793006134724,
+    0.14631677645375654
+   ],
+   "mount_drift_mm_deg": [
+    0.0036750453855347713,
+    0.022191088579664404
+   ]
+  },
+  "scene_unmoved": {
+   "tolerance": {
+    "pos_mm": 1.0,
+    "angle_deg": 0.1
+   },
+   "objects_checked": 8,
+   "max_move_mm": 0.0,
+   "max_move_name": null,
+   "max_turn_deg": 0.0,
+   "ok": true
+  },
+  "board_vs_scene": {
+   "scene_pos_m": [
+    -0.20099979639053345,
+    0.013274714350700378,
+    0.005550514906644821
+   ],
+   "scene_ori_xyzw": [
+    0.01799309067428112,
+    0.8945269584655762,
+    0.44590121507644653,
+    -0.025882292538881302
+   ],
+   "diff_mm": 1.862645149230957e-06,
+   "diff_deg": 6.15664931839995e-06,
+   "tolerance": {
+    "pos_mm": 1.0,
+    "angle_deg": 0.1
+   },
+   "ok": true
+  },
+  "props_vs_scene": {
+   "iter_7": {
+    "diff_mm": 0.0,
+    "diff_deg": 0.0
+   },
+   "iter_6": {
+    "diff_mm": 0.0,
+    "diff_deg": 0.0
+   },
+   "iter_5": {
+    "diff_mm": 0.0,
+    "diff_deg": 0.0
+   },
+   "iter_3": {
+    "diff_mm": 0.0,
+    "diff_deg": 0.0
+   },
+   "iter_2": {
+    "diff_mm": 0.0,
+    "diff_deg": 0.0
+   },
+   "mesh_background_0": {
+    "diff_mm": 0.0,
+    "diff_deg": 0.0
+   }
+  },
+  "home0_settled": {
+   "diff_mm": 7.7625047481963945,
+   "diff_deg": 1.6483393604353194
+  }
+ },
+ "elrobot_robot_side_objects": [
+  "pedestal_onearm"
+ ],
+ "elrobot_dice_cap": {
+  "z_cap": {
+   "z_cap_m": 0.1,
+   "frame": "knife origin above S.board_top (RULE_v8 2.2)"
+  },
+  "cap_world_z_m": 0.11048555899806678,
+  "board_top_m": 0.010485558998066781,
+  "rule_file": {
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md",
+   "md5": "07214b84c45926f6764a07a51e68dbc4",
+   "rule": "v9e pedestal scan (dice_runner/runs/v9c/PEDESTAL_CRITERIA_v9e_ko.md) with the documents in rule_files_md5"
+  },
+  "tofu_spot": {
+   "xy_m": [
+    0.06,
+    0.0
+   ],
+   "origin_world_m": [
+    -0.19905541384906456,
+    0.012815163071203894
+   ],
+   "nominal_world_m": [
+    -0.13905541384906456,
+    0.012815163071203894
+   ],
+   "scene_json_sha256": "b9173cb056106e9a35c0f31db1f185b7c34e12034e6748e311898c60d4b82d9b",
+   "rule": "PEDESTAL_CRITERIA_v9e_ko.md 07214b84c45926f6764a07a51e68dbc4"
+  },
+  "end_lift_m": 0.065,
+  "tofu_yaw": {
+   "offset_deg": 10.0,
+   "psi0_deg": 73.95557359022389,
+   "psi_deg": 83.95557359022389,
+   "robot_base_md5": "609b2717bc0d6493f11f58f21b6ae8c1",
+   "rule": "RULE_v9b addendum 3 (placement/RULE_v9b_addendum3_ko.md)",
+   "rule_md5": "8c54c6392072781fa51e6c0fbc6d8ada",
+   "rule_path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/RULE_v9b_addendum3_ko.md",
+   "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_tofu_nominal_yaw_20261202_142143.json",
+   "sha256": "f91198b04c37f6ac92a7da547b880e05983d0bc571d42f724bcd4b8f9eb6054d",
+   "psi0_scene_deg": 73.95557359022389,
+   "psi_built_deg": 83.95557359022389
+  }
+ },
+ "retime": {
+  "f": 0.85,
+  "window": 5,
+  "cap_s": 1.0,
+  "v_limit": 4.71,
+  "hold_clearance_m": 0.01,
+  "bottom_tol_m": 0.0005,
+  "modules": {
+   "elrobot_retime.py": "8e515d7a9b44c4367af5bfa26690b72081f6a5d1c0aee32e3888ecff07997fcd",
+   "elrobot_path.py": "29631ea9674a1780d9eceb9b4eca8d2b05b26daa5354e12ee129c90c246a9eb6"
+  }
+ },
+ "hand_model": {
+  "points": "elrobot_hand_points.npz",
+  "points_sha256": "7f33f4b065b65b1b6f4c5a66ef42cb6bec860f4adcccdcedba2ece0d5af9d4d3",
+  "need_sampled_mm": 20.0,
+  "cover_m": null,
+  "need_guaranteed_mm": null,
+  "clearance": "\u2265 20 mm sampled; the guaranteed value waits for HAND_COVER_M"
+ },
+ "dice_draw": {
+  "range": {
+   "shift_m": 0.01,
+   "yaw_deg": 15.0,
+   "start_jitter_m": 0.02,
+   "tilt_deg": [
+    20.0,
+    40.0
+   ],
+   "descend_m_s": [
+    0.05,
+    0.1
+   ]
+  },
+  "source": "base json dice.draw"
+ },
+ "dice_first": {
+  "deg": 0,
+  "source": "base json dice.first_deg"
+ },
+ "dice_second": {
+  "deg": -90,
+  "source": "base json dice.second_deg"
+ },
+ "self_eye": {
+  "gate": "stop",
+  "gate_record": "record: a unit under a bar runs, and success, dice_basic and dice_strict are still False, so the episode is never selected as a demonstration; its readings stay in the outcome",
+  "self_mm": 10.0,
+  "eye_mm": 10.0,
+  "hand_links": [
+   "Gripper_Base_v1_1",
+   "Gripper_Jaw_01_v1_1",
+   "Gripper_Jaw_02_v1_1",
+   "ST3215_8_v1_1"
+  ],
+  "own_links": [
+   "Joint_01_1",
+   "Joint_02_1",
+   "Joint_03_v1_1",
+   "Joint_04_v1_1",
+   "Joint_05_v1_1",
+   "Joint_06_v1_1",
+   "ST3215_1_v1_1",
+   "ST3215_2_v1_1",
+   "ST3215_3_v1_1",
+   "ST3215_4_v1_1",
+   "ST3215_5_v1_1",
+   "ST3215_6_v1_1",
+   "ST3215_7_v1_1",
+   "base_link"
+  ],
+  "scene": "\uc7ac\uc9c0 \uc54a\uc74c",
+  "background_mesh_in_obstacles": false,
+  "end_lift": "measured and recorded, never refused",
+  "why_format": "(i) knife_self D mm LINK (UNIT, LABEL): the rule's tool names its path phase P1-P5 and the label; the runner judges a unit before it runs, so it names the unit",
+  "md5": {
+   "collider_hulls.npz": "1c3c20553cd217edc0c4ea9af61bc000",
+   "convex_distance.py": "55e99c21364bbee25e4397b78750bf81",
+   "exact_clearance.py": "87ee28eaba27adf37738037306b7915c",
+   "arm_ik.py": "5055f182e66b81e53eb8abf77629d5c2",
+   "elrobot_kin.py": "cb9fd09f3e282347c25d5b75d781f987",
+   "elrobot_follower.urdf": "355a5680b34ccb46922ce91a91e9c0e4",
+   "elrobot_self_eye.py": "d09c3090f9408057f1bae8ac5fd4f3e0"
+  }
+ },
+ "dice_board_gap_mm": {
+  "value": -1.0,
+  "source": "CLI"
+ },
+ "plan_budget": {
+  "budget_s": 300.0,
+  "source": "default",
+  "counts": "plan_s: the place search, every unit's retiming and the self and eye checks"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "_about": "The camera record of the clean crash check 4 (the outcome fixtures' episode). The fixture JSON predates the camera record, so the tests add these numbers to its facts; they are tofu_record.camera_frame_stats on the episode's own frames, with tofu_thresholds' camera values. Regenerate them, do not edit them.",
+ "source": "/path/to/simfoundry_logs/twoarm/tofu_crashchecks/_crashcheck_4/episode.npz",
+ "camera_frames": {
+  "front": {
+   "frames": 171,
+   "black": 0,
+   "flat": 0,
+   "occluded": 0,
+   "bad_frames": 0,
+   "first_bad_tick": null,
+   "last_bad_tick": null,
+   "max_dark_fraction": 0.0011
+  },
+  "wrist_left": {
+   "frames": 171,
+   "black": 0,
+   "flat": 0,
+   "occluded": 0,
+   "bad_frames": 0,
+   "first_bad_tick": null,
+   "last_bad_tick": null,
+   "max_dark_fraction": 0.0
+  },
+  "wrist_right": {
+   "frames": 171,
+   "black": 0,
+   "flat": 0,
+   "occluded": 0,
+   "bad_frames": 0,
+   "first_bad_tick": null,
+   "last_bad_tick": null,
+   "max_dark_fraction": 0.0156
+  }
+ }
+}

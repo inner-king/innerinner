@@ -641,6 +641,58 @@ def section_area(hulls, plane, tolerance=1e-9):
     return total
 
 
+def section_extent(hulls, plane, direction, tolerance=1e-9):
+    """Width (m) of the hulls' section by ``plane``, measured along ``direction``.
+
+    The section of a convex hull is the convex polygon where its faces cross the plane. ``direction`` is projected into the
+    plane, and the result is the largest extent of all the section points along it (overlapping hulls count once). This is
+    the knife-edge width of a cut: a cylinder of diameter D cut across its axis gives D.
+
+    Args:
+        hulls: convex colliders with a ``points`` array (link frame, same frame as ``plane``).
+        plane (Plane): the cut plane.
+        direction (array-like): (3,) the measuring direction; it is projected into the plane.
+        tolerance (float): a point this close to the plane counts as on it.
+
+    Returns:
+        float: the section's width along ``direction``, 0.0 if the plane misses every hull.
+
+    Raises:
+        ValueError: if ``direction`` is along the plane normal (it has no width in the plane).
+    """
+    from scipy.spatial import ConvexHull
+
+    d = np.asarray(direction, np.float64)
+    d = d - np.dot(d, plane.normal) * plane.normal
+    length = np.linalg.norm(d)
+    if not length > 0:
+        raise ValueError(f"direction {direction} is along the plane normal; it has no width in the plane")
+    d = d / length
+    crossings = []
+    for h in hulls:
+        P = np.asarray(h.points, np.float64)
+        if len(P) < 4:
+            continue
+        s = plane.signed_distance(P)
+        if s.max() < -tolerance or s.min() > tolerance:
+            continue
+        crossings.extend(P[np.abs(s) <= tolerance])
+        try:
+            hull = ConvexHull(P)
+        except Exception:  # a degenerate hull has no volume to cut
+            continue
+        for a, b, c in hull.simplices:
+            for i, j in ((a, b), (b, c), (c, a)):
+                si, sj = s[i], s[j]
+                if (si > tolerance and sj < -tolerance) or (si < -tolerance and sj > tolerance):
+                    t = si / (si - sj)
+                    crossings.append(P[i] + t * (P[j] - P[i]))
+    if not crossings:
+        return 0.0
+    proj = np.asarray(crossings) @ d
+    return float(proj.max() - proj.min())
+
+
 def hulls_volume_centroid(hulls):
     """Total volume and volume-weighted centroid of a set of convex colliders.
 

@@ -62,6 +62,11 @@ def _holds(stmt, node):
     return any(child is node for child in ast.walk(stmt))
 
 
+def _function(tree, name):
+    """A top-level function of a module tree, by name."""
+    return next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
+
+
 def _dict_value(node, key):
     for k, v in zip(node.keys, node.values):
         if isinstance(k, ast.Constant) and k.value == key:
@@ -173,13 +178,14 @@ def test_the_policy_server_reads_the_last_ten_entries_so_the_support_goes_last()
     np.testing.assert_array_equal(out[-10:], np.array([*range(7, 16), 0.011], dtype=np.float32))
 
 
-def test_action_mode_offers_three_modes_and_absolute_stays_the_default():
+def test_action_mode_offers_its_modes_and_absolute_stays_the_default():
     calls = [n for n in ast.walk(_main(CURRENT))
              if isinstance(n, ast.Call) and _text(n.func) == "ap.add_argument" and n.args
              and isinstance(n.args[0], ast.Constant) and n.args[0].value == "--action-mode"]
     assert len(calls) == 1
     keywords = {k.arg: k.value for k in calls[0].keywords}
-    assert ast.literal_eval(keywords["choices"]) == ["absolute", "delta", "support-log"]
+    # joint is the ElRobot policy's, refused for the Franka (test_elrobot_joint_policy.py)
+    assert ast.literal_eval(keywords["choices"]) == ["absolute", "delta", "support-log", "joint"]
     assert ast.literal_eval(keywords["default"]) == "absolute"
 
 
@@ -214,10 +220,15 @@ def test_the_act_message_carries_the_policy_state_built_for_the_dataset_layout()
     kept = [n for n in ast.walk(main)
             if isinstance(n, ast.Assign) and _text(n.targets[0]) == "state" and _text(n.value) == "tick['state']"]
     assert len(kept) == 1
+    # the act message is built by policy_act_message(tick, state, env_state, cuts_done, send_cams) (--cameras): its state argument is the
+    # policy state of the dataset layout, and the helper packs it under "state" (test_cameras_select.py checks the helper's bytes)
     sends = [n for n in ast.walk(main) if isinstance(n, ast.Call) and _text(n.func) == "conn.send"
-             and isinstance(_dict_value(n.args[0], "cmd"), ast.Constant) and _dict_value(n.args[0], "cmd").value == "act"]
+             and isinstance(n.args[0], ast.Call) and _text(n.args[0].func) == "policy_act_message"]
     assert len(sends) == 1
-    assert _text(_dict_value(sends[0].args[0], "state")) == "pack(state)"
+    assert _text(sends[0].args[0].args[1]) == "state"
+    helper = _function(CURRENT, "policy_act_message")
+    assert any(isinstance(n, ast.Assign) and _text(n.targets[0]) == "msg" and _text(n.value).startswith("{'cmd': 'act', 'state': pack(state)")
+               for n in ast.walk(helper)), "the helper must put pack(state) under 'state'"
     (gate,) = [n for n in ast.walk(main) if isinstance(n, ast.If) and _text(n.test) == "support_s is None"]
     assert any(child is assigns[0] for stmt in gate.orelse for child in ast.walk(stmt))
     block = _block_of(main, gate)

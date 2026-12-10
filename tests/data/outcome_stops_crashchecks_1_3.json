@@ -1,0 +1,67 @@
+{
+ "_crashcheck_1": {
+  "source": {
+   "folder": "_crashcheck_1",
+   "runner_sha256": "387ee8a38fe0"
+  },
+  "ticks": 27,
+  "stopped": "press_early_contact",
+  "press_stage_reached": "P2a",
+  "press_summary_failure": "press_early_contact",
+  "gate": null,
+  "cut_log": [],
+  "cut_occurred": false,
+  "arm_collision": false
+ },
+ "_crashcheck_2": {
+  "source": {
+   "folder": "_crashcheck_2",
+   "runner_sha256": "78427f3da356"
+  },
+  "ticks": 112,
+  "stopped": "press_force_out_of_range",
+  "press_stage_reached": "P3",
+  "press_summary_failure": "press_force_out_of_range",
+  "gate": null,
+  "cut_log": [],
+  "cut_occurred": false,
+  "arm_collision": false
+ },
+ "_crashcheck_3": {
+  "source": {
+   "folder": "_crashcheck_3",
+   "runner_sha256": "f9c9219523f8"
+  },
+  "ticks": 100,
+  "stopped": "press_off_face",
+  "press_stage_reached": "GATE",
+  "press_summary_failure": null,
+  "gate": {
+   "passed": false,
+   "failure": "press_off_face",
+   "conditions": {
+    "1_force": {
+     "passed": true
+    },
+    "2_move_yaw": {
+     "passed": true
+    },
+    "3_normal": {
+     "passed": true
+    },
+    "4_face_spot": {
+     "passed": false
+    },
+    "5_other_link": {
+     "passed": true
+    },
+    "6_two_arm": {
+     "passed": true
+    }
+   }
+  },
+  "cut_log": [],
+  "cut_occurred": false,
+  "arm_collision": false
+ }
+}

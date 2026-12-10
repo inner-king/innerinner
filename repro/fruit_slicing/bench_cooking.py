@@ -36,7 +36,7 @@ dynamics, CCD on, Fabric on), physics at 120 Hz, actions and rendering at 15 Hz.
 Runs in the simfoundry env with this checkout first on PYTHONPATH, and boots Isaac Sim (about 90 s)::
 
     PYTHONPATH=$PWD ~/miniforge3/envs/simfoundry/bin/python repro/fruit_slicing/bench_cooking.py \\
-        --scene /home/inner/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json \\
+        --scene /path/to/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json \\
         --pieces results/diagnostics/fruit_slicing/pieces --out results/diagnostics/fruit_slicing/cooking.json
 """
 import argparse

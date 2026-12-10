@@ -52,7 +52,7 @@ the swap until they settle.
 The rule is registered the way teleop does it (``og_utils.enable_runtime_cutting()``, before the scene is built).
 Runs in the simfoundry env with this checkout first on PYTHONPATH, and boots Isaac Sim (about 90 s)::
 
-    PYTHONPATH=$PWD OMNIGIBSON_DATA_PATH=/home/inner/real2sim/SimFoundry/deps/BEHAVIOR-1K/datasets \\
+    PYTHONPATH=$PWD OMNIGIBSON_DATA_PATH=/path/to/real2sim/SimFoundry/deps/BEHAVIOR-1K/datasets \\
         ~/miniforge3/envs/simfoundry/bin/python repro/fruit_slicing/check_runtime_cut.py cut \\
         --out-dir results/diagnostics/fruit_slicing/runtime_cut
     ... check_runtime_cut.py reload --saved results/diagnostics/fruit_slicing/runtime_cut/<saved>.json \\
@@ -70,8 +70,8 @@ from pathlib import Path
 
 import numpy as np
 
-SCENE = ("/home/inner/real2sim/SimFoundry/assets/scenes/DROID/droid_desk_serve_fruits/"
-         "droid_desk_serve_fruits_scene_state_latest.json")
+SCENE = ((os.environ.get("SIMFOUNDRY_OLD_CLONE", "SimFoundry") + '/assets/scenes/DROID/droid_desk_serve_fruits/droid_desk_serve_fruits_scene_state_latest.json'
+))
 FRUITS = ("red_apple_zlgmzo_2", "yellow_banana_yvjcfy_3", "yellow_pear_uckunr_0", "orange_fruit_rofqtq_4")
 KNIFE = "knife"
 PARK = (0.15, 0.55, 0.25)  # beside the desk, clear of the arm at its reset pose

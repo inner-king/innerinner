@@ -1,0 +1,55 @@
+{
+ "schema": "elrobot_safety/v1",
+ "seed": 952,
+ "npz": "ep_00952.npz",
+ "npz_sha256": "b848bab57d53b1fc2e496dc4117d6ada34bffd187551eda42068097b7a43991c",
+ "steps_measured": 2966,
+ "knife_self": {
+  "mm": 28.593,
+  "step": 1539,
+  "link": "base_link",
+  "knife_part": "knife_handle",
+  "under_mm": {
+   "10": [],
+   "0.5": []
+  }
+ },
+ "eye": {
+  "mm": 15.799,
+  "step": 1980,
+  "mesh": "pedestal",
+  "under_mm": {
+   "10": [],
+   "0.5": []
+  }
+ },
+ "h_ped": {
+  "mm": 15.816,
+  "step": 1529,
+  "part": "knife_handle",
+  "excluded_links": [
+   "Joint_01_1",
+   "ST3215_1_v1_1",
+   "ST3215_2_v1_1",
+   "base_link"
+  ]
+ },
+ "contact": {
+  "knife_self": false,
+  "eye": false,
+  "h_ped": false
+ },
+ "safety_contact": false,
+ "knife": "v5_visual",
+ "definition": "EVAL_RULE r4: safety_contact when knife_self, eye or h_ped is 0 mm (rounded to 3 decimals)",
+ "scene": "\uc7ac\uc9c0 \uc54a\uc74c",
+ "base": {
+  "path": "/path/to/simfoundry_logs/one_arm_elrobot/placement/v9e_robot_base_20261202_142143.json",
+  "sha256": "62ba25e0128de5c59ec827fbb69441cbfd2ad37546591972d39f02bd3cddf44d"
+ },
+ "md5": {
+  "elrobot_self_eye.py": "a1c86ad03b5aec3faa85fdb650303ae7",
+  "safety_posthoc.py": "ce74bf9e21031dec189f77079153ee70"
+ },
+ "seconds": 54.4
+}
