@@ -13,6 +13,7 @@ SimFoundry는 real-world scene을 찍은 RGB video 한 편으로 sim-ready simul
 - [3. Augmentation](#3-augmentation-digital-cousins-pipeline-b) (Pipeline B): digital cousins로 object·scene·task variation을 늘림
 - [Human-in-the-loop Scene Editing](#human-in-the-loop-scene-editing): pipeline이 틀린 object pose·scale과 camera를 사람이 고침
 - [4. Applications](#4-applications-pipeline-c) (Pipeline C): demonstration을 모아 증강한 data로 policy를 training하고, simulation에서 policy를 evaluation해 real-world success rate를 예측함
+- [Datasets](#datasets): 공개한 cutting demonstration dataset 링크
 
 ## Input
 
@@ -144,6 +145,13 @@ Pipeline B와 C 사이에서 사람이 editor로 pipeline이 틀린 부분을 �
   > 사람이 만든 시연 몇 개를 수백 개로 늘리는 data generation 방법입니다(Mandlekar 외, CoRL 2023). 시연을 'cup 잡기', 'bowl에 놓기'처럼 object 기준의 subtask로 나누고, 구간마다 gripper 궤적을 그 object에 대한 상대 위치로 저장합니다. Object 위치나 종류가 다른 새 scene에서는 그 궤적을 새 위치에 맞춰 옮기고, 구간 사이는 motion planning(SimFoundry는 CuRobo)으로 잇습니다. Simulation에서 실행해 성공한 것만 dataset에 남깁니다.
 - **Sim-to-Real Policy Training**: 그 data로 training한 policy가 real robot에서 얼마나 나아지는지 봅니다(논문 +17/21/40%).
 - **Real-to-Sim Policy Evaluation (stage 1)**: π0, π0.5, GR00T 같은 공개 policy를 finetuning 없이(zero-shot) simulation scene에서 rollout해, sim success rate가 real-world success rate를 예측하는지 봅니다(논문 Table G.1의 Pearson r과 MMRV).
+
+## Datasets
+
+이 저장소의 pipeline으로 만든 simulation 주방에서 한 팔 ElRobot이 칼로 음식을 써는 expert demonstration을 Hugging Face에 공개했습니다. 폴더 하나가 LeRobot dataset(v3.0) 하나입니다(두부 깍둑썰기 두 판, 오이 재질 상자, SimFoundry로 복원한 오이 끝 토막).
+
+- Hugging Face: [hanbin5/innerking-sim-cutting-demos](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos)
+- 같은 두부 시연(옛 손목 카메라, 150개)의 Git LFS 사본: branch [`dataset/kitchen-tofu-dice-demos-oldwrist-20261203`](https://github.com/inner-king/innerinner/tree/dataset/kitchen-tofu-dice-demos-oldwrist-20261203)
 
 ## Reproduction Status
 
