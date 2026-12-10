@@ -1050,8 +1050,10 @@ def _knife_side_p2g(x: wp.array(dtype=wp.vec3), piece: wp.array(dtype=int), fiel
         sgn = float(1.0)
         if d < 0.0:
             sgn = -1.0
-        kw_p = wp.dot(r, knife.e_w) - _edge_w(knife, wp.dot(r, knife.e_u))
-        if kw_p >= 0.0 and wp.abs(d) < _half_thickness(knife, kw_p) and field_side[f] != 0:
+        ku_p = wp.dot(r, knife.e_u)
+        ep_ = _edge_w(knife, ku_p)
+        kw_p = wp.dot(r, knife.e_w) - ep_
+        if kw_p >= 0.0 and kw_p <= _spine_w(knife, ku_p) - ep_ and wp.abs(ku_p) <= knife.half_length and field_side[f] != 0:
             sgn = float(field_side[f])
         gx = xp * inv_dx
         bx = int(wp.floor(gx[0] - 0.5))
@@ -2075,11 +2077,15 @@ class MPMCuttingSim:
         side = np.where((x - o) @ e_v >= 0.0, 1, -1)
         split = {}
         new_pairs = []
+        cut_only = getattr(self, "cut_only", None)  # [cut-only overlay] 이번 칼질이 가를 수 있는 조각(None 이면 모두)
         for p in range(self.n_pieces):
             mask = piece == p
             if not mask.any():
                 continue
             sp = side[mask]
+            if cut_only is not None and p not in cut_only:  # [cut-only overlay] 칼 면에 붙어 들려 온 조각 등: 가르지 않고 많은 쪽으로
+                side[mask] = 1 if int((sp > 0).sum()) >= int((sp < 0).sum()) else -1
+                sp = side[mask]
             if self.knife_side == 1:  # [knife-side overlay] 칼 면에 붙어 몇 입자만 칼 너머에 든 조각은 가르지 않고 많은 쪽으로
                 n_pos, n_neg = int((sp > 0).sum()), int((sp < 0).sum())
                 if 0 < min(n_pos, n_neg) <= 30:

@@ -108,3 +108,30 @@ def test_hull_falls_back_on_flat_points():
     flat = np.c_[rng.uniform(-1, 1, (50, 2)), np.zeros(50)] * 1e-3  # all points in one plane: plain qhull refuses
     V, F = fh._hull(flat)
     assert len(V) >= 3 and len(F) >= 1
+
+
+def test_mpm_cut_only_and_fixes_defaults():
+    wp = pytest.importorskip("warp")
+    from simfoundry.cutting.knife import KnifePose
+    from simfoundry.cutting.materials import PRESETS
+    from simfoundry.cutting.mpm import MPMCuttingSim, SimConfig
+    import warp_fixes as wf
+
+    cfg = SimConfig(dx=0.01, particles_per_axis=2, side_margin=0.02, top_margin=0.02, seed=0)
+    sim = MPMCuttingSim(PRESETS["firm_tofu"], (0.04, 0.04, 0.02), config=cfg, device="cpu")
+    mid = sim.block_min + np.array([0.02, 0.02, 0.0])
+    # First cut splits piece 0 -> pieces 0 and 1
+    sim.set_knife(KnifePose(origin=mid, yaw=0.0, pitch=0.0, roll=0.0))
+    sim.begin_cut()
+    assert sim.n_pieces == 2
+    # Second perpendicular cut with cut_only={0} leaves piece 1 unsplit
+    sim.cut_only = {0}
+    sim.set_knife(KnifePose(origin=mid, yaw=np.pi / 2, pitch=0.0, roll=0.0))
+    sim.begin_cut()
+    assert sim.n_pieces == 3
+    # Verify Fixes new options are all off by default
+    fx = wf.Fixes(sim, sim.block_min, 0.02, device="cpu", sep_damp=0.0)
+    assert fx.spine_adh_off is False
+    assert fx.spine_non_active is False
+    assert fx.sep_active_only is False
+    assert fx.adh_one_side == 0

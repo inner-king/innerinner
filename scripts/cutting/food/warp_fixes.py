@@ -89,16 +89,22 @@ def _adh_gap_pct(hist: wp.array(dtype=int), nb: int, q: float, d_lo: float, bw: 
 @wp.kernel
 def _adhere(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), knife: KnifeState, dt: float, rho: float, r0: float,
             r1: float, sigma: float, tau: float, c_n: float, c_t: float, p_a: float, min_kw: float, d_c: float,
-            stats: wp.array(dtype=float), piece: wp.array(dtype=int), shift: wp.array(dtype=float), anchor: int):
+            stats: wp.array(dtype=float), piece: wp.array(dtype=int), shift: wp.array(dtype=float), anchor: int,
+            piece_off: wp.array(dtype=int), field_side: wp.array(dtype=int), one_side: int):
     """칼날 옆면 접착(물막). 날 끝 아래(kw < min_kw)·등 위·칼날 길이 밖은 뺀다(날 끝이 갈고리처럼 재료를 끄는 것 막기, Genesis 11-12 교훈).
     11-13 고침: 흡인은 칼 면까지 거리 d > d_c(입자 반지름, 아직 안 닿음)일 때만, 떼기 점성은 d > 0(칼날 속에 안 든 입자)일 때만.
     전에는 이미 닿은 입자를 칼날 중심 쪽으로 계속 당겨, 격자점에서만 막는 팀원 칼 접촉을 지나 칼날 속(최대 1.2 mm)으로 들어갔고
     그 입자들은 칼 면을 누르지 못해 마찰로 버티지 못했다(reports/36 tune/t3_w05).
     11-17 anchor=1(reports/47): d 를 칼 면이 아니라 그 조각 자신의 칼 쪽 면(_adh_gap_pct 의 shift)에서 잰다. 썬 뒤 갈라진 면은
     칼날 실제 두께 안 격자점에서만 칼에 닿아서, 칼 평면이 격자 칸 안 어디에 있느냐에 따라 조각이 칼 면에서 −0.2~+0.4 mm 떨어져 멈춘다(가짜 틈).
-    구역이 칼 면에 묶여 있으면 그 틈만큼 구역에 드는 입자층이 줄어 τ 가 최대 약 25 % 약해졌다."""
+    구역이 칼 면에 묶여 있으면 그 틈만큼 구역에 드는 입자층이 줄어 τ 가 최대 약 25 % 약해졌다.
+    12-10 piece_off·one_side: 칼등 위로 밀려 올라간 조각(spine_adh_off)은 그 조각만 접착을 끄고, one_side=1 이면 조각이 원래 있는
+    쪽(field_side)에서만 접착해 반대쪽으로 샌 입자를 칼 반대면에 붙이지 않는다."""
     p = wp.tid()
     if knife.enabled == 0:
+        return
+    f = piece[p]
+    if piece_off[f] != 0:
         return
     r = x[p] - knife.origin
     ku = wp.dot(r, knife.e_u)
@@ -109,6 +115,10 @@ def _adhere(x: wp.array(dtype=wp.vec3), v: wp.array(dtype=wp.vec3), knife: Knife
     if kw < min_kw or kw > _spine_w(knife, ku) - e:
         return
     kv = wp.dot(r, knife.e_v)
+    if one_side == 1:
+        fs = field_side[f]
+        if fs != 0 and kv * float(fs) <= 0.0:
+            return
     d = wp.abs(kv) - _half_thickness(knife, kw)
     if anchor == 1:
         side = int(0)
@@ -159,10 +169,11 @@ def _in_adh_zone(xp: wp.vec3, knife: KnifeState, r1: float, min_kw: float):
 
 @wp.kernel
 def _adh_flag(x: wp.array(dtype=wp.vec3), piece: wp.array(dtype=int), knife: KnifeState, r1: float, min_kw: float,
-              flag: wp.array(dtype=int)):
+              flag: wp.array(dtype=int), piece_off: wp.array(dtype=int)):
     p = wp.tid()
-    if _in_adh_zone(x[p], knife, r1, min_kw) == 1:
-        wp.atomic_max(flag, piece[p], 1)
+    f = piece[p]
+    if piece_off[f] == 0 and _in_adh_zone(x[p], knife, r1, min_kw) == 1:
+        wp.atomic_max(flag, f, 1)
 
 
 @wp.kernel
@@ -281,7 +292,8 @@ class Fixes:
                  sep_after=0.06, damp_from="cut_start", board_tol=0.6, step_dt=1e-3, adhesion=None, adh_release="top",
                  bounce_damp=0.0, bounce_h=1.5, release_outer=False, hold_k=1.0e4, hold_fmax=20.0, hold_zeta=1.0, hold_tau=0.0, hold_zclamp=False,
                  end_damp=0.0, end_h=0.008, end_scope="pair", spine_topple=0.0, spine_near=0.006, spine_cool=0.1, spine_max=3,
-                 spine_min_n=50, spine_below=0.05):
+                 spine_min_n=50, spine_below=0.05, spine_adh_off=False, spine_non_active=False, sep_active_only=False,
+                 adh_one_side=False):
         """off: 우리 좌표 → 솔버 좌표 이동. z_top: 재료 윗면(우리 좌표). hold_box: 손 상자 (cx, cy, cz, sx, sy, sz), 우리 좌표.
         board_tol: '도마에 닿음' 문턱, 입자 간격 배수(복사본 솔버일 때만)."""
         self.sim, self.off, self.z_top, self.device = sim, np.asarray(off, float), float(z_top), device
@@ -354,11 +366,17 @@ class Fixes:
         # 정작 완전히 올라갔을 때 못 걸었다(reports/55 2절).
         self.spine_topple, self.spine_near, self.spine_below = float(spine_topple), float(spine_near), float(spine_below)
         self.spine_cool_steps, self.spine_max, self.spine_min_n = int(round(spine_cool / step_dt)), int(spine_max), int(spine_min_n)
+        self.spine_adh_off = bool(spine_adh_off)
+        self.spine_non_active = bool(spine_non_active)
+        self.sep_active_only = bool(sep_active_only)
+        self.adh_one_side = 1 if adh_one_side else 0
+        npc = int(sim.config.max_pieces)
+        self.adh_piece_off_host = np.zeros(npc, dtype=np.int32)
+        self.adh_piece_off = wp.zeros(npc, dtype=int, device=device)
         self.spine_events = []
         self.sp_free = []
         self.sp_released = set()  # 4판(T3d): 한 번 칼등 위로 다 올라갔던 조각은 끝까지 칼 옆 감쇠에서 뺌
         if self.spine_topple > 0:
-            npc = int(sim.config.max_pieces)
             self.sp_cnt = wp.zeros(npc, dtype=float, device=device)
             self.sp_suvw = wp.zeros(npc, dtype=wp.vec3, device=device)
             self.sp_wmin = wp.zeros(npc, dtype=float, device=device)
@@ -396,13 +414,14 @@ class Fixes:
                               self.adh_bw, float(a["anchor_lo"]), float(a["anchor_hi"]), 20, self.adh_shift], device=device)
                 L(_adhere, dim=sim.n_particles, inputs=[sim.x, sim.v, sim._knife, dt, float(sim.material.density), a["r0"],
                           a["r1"], a["sigma"], a["tau"], a["c_n"], a["c_t"], a["p_a"], a["min_kw"], a["d_c"], self.adh_stats,
-                          sim.piece, self.adh_shift, self.adh_anchor],
+                          sim.piece, self.adh_shift, self.adh_anchor, self.adh_piece_off, sim.field_side, self.adh_one_side],
                           device=device)
             if self.bounce_damp > 0:
                 self.piece_flag.zero_()
                 if self.adhesion is not None and self.adh_on:
                     a = self.adhesion
-                    L(_adh_flag, dim=sim.n_particles, inputs=[sim.x, sim.piece, sim._knife, a["r1"], a["min_kw"], self.piece_flag],
+                    L(_adh_flag, dim=sim.n_particles, inputs=[sim.x, sim.piece, sim._knife, a["r1"], a["min_kw"], self.piece_flag,
+                              self.adh_piece_off],
                               device=device)
                 self.piece_touch.zero_()
                 L(_board_flag, dim=sim.n_particles, inputs=[sim.x, sim.piece, float(sim.board_z), self.bounce_h * self.spacing,
@@ -587,6 +606,9 @@ class Fixes:
             st["damping"], st["until"] = False, i + int(round(self.sep_after / self.step_dt))
         if st["damping"] or i <= st["until"]:
             sel = self._select(q)
+            if self.sep_active_only and sim.active_cut >= 0 and hasattr(sim, "field_member"):
+                fm = sim.field_member.numpy()
+                sel &= (fm[self.sim.pieces()] != 0)
             if self.spine_topple > 0 and self.sp_released:  # 칼등 위로 다 올라갔던 조각은 감쇠 안 함(_spine_topple 3·4판)
                 sel &= ~np.isin(self.sim.pieces(), sorted(self.sp_released))
             self.damp.update(on=True, flag=wp.array(sel.astype(np.int32), dtype=int, device=self.device))
@@ -608,8 +630,11 @@ class Fixes:
                                                                      self.sp_below], device=self.device)
         cnt, suvw, wmin, nbelow = self.sp_cnt.numpy(), self.sp_suvw.numpy(), self.sp_wmin.numpy(), self.sp_below.numpy()
         hl, H, taper, tip = float(k.half_length), float(k.height), float(k.spine_taper), float(k.tip_rise)
+        fm = sim.field_member.numpy() if (self.spine_non_active and sim.active_cut >= 0 and hasattr(sim, "field_member")) else None
         kick = []
         for f in np.flatnonzero(cnt >= self.spine_min_n):
+            if fm is not None and fm[f] != 0:
+                continue
             u, v, w = (suvw[f] / cnt[f]).tolist()
             below = float(nbelow[f] / cnt[f])
             if abs(u) > hl or abs(v) > self.spine_near or below > self.spine_below:
@@ -619,6 +644,9 @@ class Fixes:
             # 4판(T3d): 3판은 기울어 무게중심이 칼 평면 6 mm 밖으로 나가는 순간 다시 감쇠돼 14° 에서 0.4초 버텼다 → 한 번 빼면 끝까지 뺌(sp_released).
             self.sp_free.append(int(f))
             self.sp_released.add(int(f))
+            if self.spine_adh_off and self.adh_piece_off_host[f] == 0:
+                self.adh_piece_off_host[f] = 1
+                self.adh_piece_off.assign(self.adh_piece_off_host)
             if self.sp_n[f] >= self.spine_max or i - self.sp_last[f] < self.spine_cool_steps:
                 continue
             if taper > 0:  # 기록용: 무게중심 자리의 칼등 높이(mpm._spine_w 와 같은 모양)
@@ -634,9 +662,11 @@ class Fixes:
         axis = np.cross(ew, ev)
         axis /= np.linalg.norm(axis)  # axis × e_w = e_v: 아래 끝을 축으로 돌리면 윗부분이 +e_v 로 감
         npc = len(cnt)
+        fs_arr = sim.field_side.numpy() if (self.spine_non_active and hasattr(sim, "field_side")) else None
         om, pv = np.zeros((npc, 3), np.float32), np.zeros((npc, 3), np.float32)
         for f, u, v, w, spine, below in kick:
-            sgn = 1.0 if v >= 0.0 else -1.0
+            fs = int(fs_arr[f]) if fs_arr is not None else 0
+            sgn = float(fs) if fs != 0 else (1.0 if v >= 0.0 else -1.0)
             om[f] = sgn * self.spine_topple * axis
             pv[f] = o + u * eu + v * ev + float(wmin[f]) * ew
             self.sp_n[f] += 1
