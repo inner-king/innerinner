@@ -90,4 +90,4 @@
 - Warp MPM 녹화본(`parts.trp`) → 라벨 프레임(rgb · depth · label) 변환. 지금 라벨은 Taichi MPM 판(7 단계)에만 있어요.
 - 손목 카메라 정합(17~84 px), 탑 카메라 높이 10 cm 차이 원인.
 - 깜빡임: `--aa` 재학습 + antialiased 렌더(미착수).
-- 원본 영상 · 녹화본을 팀 드라이브 `Inner-King/reports/93_gs_synth/` 에 올리기(이 기계의 rclone 토큰이 만료돼 아직 못 올림).
+- 원본 자료는 [구글 드라이브](https://drive.google.com/drive/folders/1G3DquJF0mX2pQ3DkdD-h8L-h9DM1wmFI)에 올렸어요(12-11). 팀 공유 드라이브 `Inner-King/reports/` 로 옮기는 일은 남음.

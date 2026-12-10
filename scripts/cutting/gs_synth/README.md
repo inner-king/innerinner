@@ -4,7 +4,7 @@ iPhone 스캔 한 번으로 만든 부엌 3D 가우시안(3DGS) 위에, innerinn
 **합성 영상(비스듬히 · 위 · 손목)과 라벨 프레임**을 만드는 모듈이에요. 2026-12-07 ~ 12-11 작업을 arm_viewer(8_DoF_arm)에서 떼어 왔어요.
 
 - 뷰어(콘솔 Spark 웹뷰어, 네이티브 Metal `scenview`)는 넣지 않았어요. 아래 최종 영상(01d)은 그 네이티브 렌더러로 뽑은 것이라 이 모듈의 Blender 경로와 렌더러가 달라요(같은 녹화본 · 같은 가우시안).
-- 1 MB 넘는 파일(원본 영상, 녹화본, 가우시안 .ply, 로봇 STL, 칼 glb)은 저장소 규칙에 따라 빼고, `reports/93_gs_synth/`(팀 드라이브 `Inner-King/reports/93_gs_synth/` 와 같은 꼴)에 두었어요 → [자산](#자산).
+- 1 MB 넘는 파일(원본 영상, 녹화본, 가우시안 .ply, 로봇 STL, 칼 glb)은 저장소 규칙에 따라 빼고 **구글 드라이브 [`8DoF_gs_synth_20261211`](https://drive.google.com/drive/folders/1G3DquJF0mX2pQ3DkdD-h8L-h9DM1wmFI)**(882 MB, 191 개)에 올렸어요 → [자산](#자산). 아래 `reports/93_gs_synth/` 는 이 폴더를 내려받은 자리예요.
 - 출처 표시: **[ours]** 우리 코드 · **[innerinner]** 팀 코드 그대로 · **[논문]** 공개 방법. 실험 수치는 [EXPERIMENTS.md](EXPERIMENTS.md), 참고문헌은 [REFERENCES.md](REFERENCES.md).
 
 ## 결과 (12-11, 시나리오 `tofu_slice4_01d`)
@@ -19,7 +19,7 @@ iPhone 스캔 한 번으로 만든 부엌 3D 가우시안(3DGS) 위에, innerinn
 - 데모(카메라가 움직이는 40 s): [`media/video/tofu_demo_01d_preview.mp4`](media/video/tofu_demo_01d_preview.mp4), 조각 비교 [`part_cmp_preview.mp4`](media/video/part_cmp_preview.mp4) · [`part_3d_preview.mp4`](media/video/part_3d_preview.mp4).
 - 실제 녹화(12-08) 대비 합성: [`media/figures/compare/`](media/figures/compare/) (탑 렌즈 직선성 · 손목 칼 쥐기 · 나란히/겹침).
 - 논문 그림(파이프라인 · 정성 비교 · ablation 표, 한/영): [`figures/paper_fig/index.html`](figures/paper_fig/index.html).
-- 미리보기는 640 px · 약 0.9 MB 로 줄인 판이에요. 원본(1280×720 / 1920×1080)은 `reports/93_gs_synth/videos/`.
+- 미리보기는 640 px · 약 0.9 MB 로 줄인 판이에요. 원본(1280×720 / 1920×1080)은 드라이브 `videos/` — 먼저 볼 것: [데모 1920×1080 40 s](https://drive.google.com/open?id=1nh9DljLpJIXkDxfUgfyh75cnEvU48e1L), [논문 그림 페이지](https://drive.google.com/open?id=1TqST-wLBGpURzi-NnFkfsxA13YfG51cP).
 
 ## 파이프라인 (입력 → 출력)
 
@@ -89,7 +89,11 @@ python scripts/cutting/gs_synth/gaussian/gs_train.py --help
 
 ## 자산
 
-`reports/93_gs_synth/`(super `~/innercut/innerinner/reports/93_gs_synth/`, git 밖) — 파일 안내는 그 폴더의 `FILES.md`.
+구글 드라이브 [`8DoF_gs_synth_20261211`](https://drive.google.com/drive/folders/1G3DquJF0mX2pQ3DkdD-h8L-h9DM1wmFI) (링크가 있으면 누구나 보기). 내려받아 저장소 루트의 `reports/93_gs_synth/`(git 밖)에 두면 위 명령이 그대로 돌아가요. super 에는 `~/innercut/innerinner/reports/93_gs_synth/` 에 같은 것이 있어요. 파일 안내는 폴더 안 `FILES.md`.
+
+```bash
+rclone copy gdrive:8DoF_gs_synth_20261211 reports/93_gs_synth   # 또는 드라이브 웹에서 폴더 내려받기
+```
 
 | 폴더 | 내용 |
 |---|---|

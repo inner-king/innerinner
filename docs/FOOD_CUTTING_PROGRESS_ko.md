@@ -840,7 +840,7 @@ python scripts/cutting/adhesion_ablation/adh_sweep/video_audit/recheck_1208.py  
 ## 17. 부엌 가우시안 + MPM 두부 합성 영상 모듈 (12-07 ~ 12-11)
 
 iPhone 스캔으로 만든 부엌 3D 가우시안 위에 Warp MPM(13절 `WarpTofu`)으로 자른 두부 · 로봇 · 칼을 올려 합성 영상과 라벨 프레임을 만드는 코드를
-`scripts/cutting/gs_synth/` 에 모았어요(arm_viewer 에서 떼어 옴, 뷰어 엔진은 뺌). 설명 · 입출력 표는 그 폴더 `README.md`, 수치는 `EXPERIMENTS.md`, 참고문헌은 `REFERENCES.md`.
+`scripts/cutting/gs_synth/` 에 모았어요(arm_viewer 에서 떼어 옴, 뷰어 엔진은 뺌). 설명 · 입출력 표는 그 폴더 `README.md`, 수치는 `EXPERIMENTS.md`, 참고문헌은 `REFERENCES.md`. 원본 영상 · 녹화본 · 가우시안: [구글 드라이브](https://drive.google.com/drive/folders/1G3DquJF0mX2pQ3DkdD-h8L-h9DM1wmFI).
 
 - 부엌 가우시안 held-out PSNR: ARKit 자세 그대로 23.50 → ARKit 초기화 SfM 25.37 → LiDAR 깊이 손실 25.83(A100) → 도마 정리 · 위치 고정 색 재학습 26.99(super). Difix3D+ · 법선 손실 · LiDAR 깎기는 낮아져서 뺐어요.
 - 일자 4 조각 시나리오 11 판 녹화(dx 3 mm, 입자 3.0 ~ 4.0 만, 19.4 s → 3060 에서 94 ~ 114 s), 모두 4 조각.
@@ -867,6 +867,6 @@ iPhone 스캔으로 만든 부엌 3D 가우시안 위에 Warp MPM(13절 `WarpTof
 | `85_food_rest_view` | 화면 전용 나머지 채소: 고치기 전·후 비교, 휜 오이·애호박 |
 | `86_aehobak_color` | 애호박 겉색(사진에서 잰 색 견본) |
 | `87_adhesion_ablation` | 칼 접착 학습 실험: `RESULTS.md`(결과 정리), `videos/`(시연·평가 영상 — 먼저 볼 것 `eval_highlights_A0_A1c_A1.mp4`, 8절 `div_highlights_A0_A1c_A1.mp4`), `results_div/`(8절 그림 `div_bars.png` · `div_scenes.png`). 12-08 더함: `videos_all/`(9절, 모든 평가 판 영상 75편 — 세 정책 위아래), `adh_sweep/videos/`(10절, 세 정책 비교 21편 — 먼저 볼 것 `sweep_highlights.mp4`), `adh_sweep/video_audit/videos_4arm/`(11·12절, A2 를 넣은 정책 넷 비교 21편)·`videos_missing/`(12절, 그동안 없던 판 17편). 영상 폴더마다 `INDEX.md`·`FILES.md` 가 안내예요. 9·12절 점검 그림과 10·11절 결과 표·그림은 아직 드라이브에 없어요 |
-| `93_gs_synth` | 17절 원본: 최종 영상(01d 비스듬히 · 탑 · 손목, 데모 1920×1080), MPM 녹화본 11 개, 부엌 가우시안 `k1207_sfm.ply`(183만 개), 칼 · 로봇 자산, 실제 vs 합성 비교, 논문 그림. `FILES.md` 가 안내예요. 12-11 현재 super `reports/93_gs_synth/` 에만 있음(드라이브 업로드 전) |
+| `93_gs_synth` | 17절 원본: 최종 영상(01d 비스듬히 · 탑 · 손목, 데모 1920×1080), MPM 녹화본 11 개, 부엌 가우시안 `k1207_sfm.ply`(183만 개), 칼 · 로봇 자산, 실제 vs 합성 비교, 논문 그림. `FILES.md` 가 안내예요. 팀 드라이브가 아니라 [구글 드라이브 `8DoF_gs_synth_20261211`](https://drive.google.com/drive/folders/1G3DquJF0mX2pQ3DkdD-h8L-h9DM1wmFI)에 있어요(882 MB, 12-11) |
 
 13~15절(12-08 ~ 12-10) 영상·모델 가중치·LeRobot 데이터셋(`90_tofu_warp` · `92_potato_pork_colab`)은 용량 규칙(1 MB 상한)에 따라 이 저장소에 넣지 않았으며, 팀 드라이브 업로드 전 로컬/Colab 보관 상태예요.
