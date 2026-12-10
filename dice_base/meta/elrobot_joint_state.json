@@ -1,0 +1,40 @@
+{
+ "schema": "elrobot_joint_state/v1",
+ "keep_fingers": false,
+ "state_columns": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "finger_ptp_m": [
+  2.8405338525772095e-06,
+  2.4419277906417847e-06
+ ],
+ "ptp_limit_m": 0.0001,
+ "state_names": [
+  "q0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "q5",
+  "q6"
+ ],
+ "action_names": [
+  "q0_cmd",
+  "q1_cmd",
+  "q2_cmd",
+  "q3_cmd",
+  "q4_cmd",
+  "q5_cmd",
+  "q6_cmd"
+ ],
+ "action": "joint_cmd of the next tick; each episode's last tick is left out",
+ "variant": "base",
+ "episodes": 150,
+ "skip_ticks": 5
+}

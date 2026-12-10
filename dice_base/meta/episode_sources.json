@@ -1,0 +1,1052 @@
+{
+ "0": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00000/ep_00000.npz",
+  "npz_sha256": "d09a221cf48cc2120a5d50942fbbdc58ea28973e977af863ece84087e1a819c1",
+  "seed": 0,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "1": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00000/ep_00001.npz",
+  "npz_sha256": "0718714688f8cf12883589b50c5076fe1d8af92d456c499d7d0553758cea438b",
+  "seed": 1,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "2": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00000/ep_00002.npz",
+  "npz_sha256": "39bcd247c3b56ffc9e2f224566cdd90853b79f572ca1d83e7efdf8d2d9c86a16",
+  "seed": 2,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "3": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00000/ep_00003.npz",
+  "npz_sha256": "3238b6ef1c1481c292a98f19faf7c2239cf77fd8091f1026df1161c243ad13ef",
+  "seed": 3,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "4": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00005.npz",
+  "npz_sha256": "8a0001341e9eb919b9eaebb32ae6bdd62fae7f12d13e6ed210b1b46a0d640997",
+  "seed": 5,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "5": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00006.npz",
+  "npz_sha256": "b201d09f871d892f6dad0a5dfa5a761f46bf227c93e7f040413429047560205d",
+  "seed": 6,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "6": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00007.npz",
+  "npz_sha256": "00e4750da9c7f95f0c424686fbd457a1e0dbd5add213b50f59156e05ba7a2d26",
+  "seed": 7,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "7": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00008.npz",
+  "npz_sha256": "edf910e1c7584c293c9a64a7e215f669ab4c763ab31460f21649ee1c6791cf56",
+  "seed": 8,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "8": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00009.npz",
+  "npz_sha256": "5f69caa2d40314e90804d193b64b8ef085ecd7500438b364f6fba9c434ab85f4",
+  "seed": 9,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "9": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00010.npz",
+  "npz_sha256": "1cdf42e5702e5ae70ac4ca0a26b3feafc5c1880444029d011589aa543c597a5f",
+  "seed": 10,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "10": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00011.npz",
+  "npz_sha256": "fcfb723984c8e7934b6e837293ef2c1caa3dc7c5039ff9bf1475f0bba9506c7d",
+  "seed": 11,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "11": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00012.npz",
+  "npz_sha256": "606148dd17140d8aff16430cd9fe79befa1a0e5f46d6e53d649d041cdb53ed67",
+  "seed": 12,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "12": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00013.npz",
+  "npz_sha256": "56a167755e4ff79194d2996a432ef84a803319ba6812fc70804227358334b542",
+  "seed": 13,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "13": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00005/ep_00014.npz",
+  "npz_sha256": "9dcf491f9086d579cd4e555134ea5e393e4539297423d1a674e07426783bdc53",
+  "seed": 14,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "14": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00015.npz",
+  "npz_sha256": "7bb77d60f77836e1638993a13c119b4e3700326bb5f88deca40310f899d21445",
+  "seed": 15,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "15": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00016.npz",
+  "npz_sha256": "ff04b3de52a39ad8ba00a0cd9518ccb3ec41a7359c0bc99f6ee17cd9d3246eb9",
+  "seed": 16,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "16": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00017.npz",
+  "npz_sha256": "88108ceda492e6f919318a7f7ae9734f4a2b346e60ffde409ab6b0cce6cc9e8b",
+  "seed": 17,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "17": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00018.npz",
+  "npz_sha256": "73b8f4fd3d14f4ce9e9bc28f84088e87c3e8902c6c3da2831905732dd85321df",
+  "seed": 18,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "18": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00019.npz",
+  "npz_sha256": "89a366dfbb15fd7dad4e436c39f93f5116fd457ae314db67126330b3e4a3fc00",
+  "seed": 19,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "19": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00020.npz",
+  "npz_sha256": "2707a518de0a5c50633d85d98b7c2ab1324d28214b8b845e08bf52db6c34ecb9",
+  "seed": 20,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "20": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00021.npz",
+  "npz_sha256": "22372a642e96fe0b00a2d1e5e83f7b83b81aeff03553d22d0ce2bca2856f7d83",
+  "seed": 21,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "21": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00022.npz",
+  "npz_sha256": "3fcba4d87d4f0d802204e525620b5fca24e5b699458c070b5e6505215606b36e",
+  "seed": 22,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "22": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00023.npz",
+  "npz_sha256": "687c01ab8f174b3268d10eb2ca48194fa284802c32b7e4a405efd64e59c2c988",
+  "seed": 23,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "23": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00015/ep_00024.npz",
+  "npz_sha256": "cf9728d3aa9baa8a5ea472d5fa08da4d195a5118c5e8ff0561f099ec965b3e7a",
+  "seed": 24,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "24": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00025/ep_00025.npz",
+  "npz_sha256": "d94a39009c2ed238b6e6d6e65b52c0b0890dac4558db215972cd9c9d5186fb8a",
+  "seed": 25,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "25": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00025/ep_00026.npz",
+  "npz_sha256": "30e4f44a7187d9b9003d0381cf05f33cbfefeb869f5f04cac3a2083cc7d8728f",
+  "seed": 26,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "26": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00025/ep_00027.npz",
+  "npz_sha256": "94cf3569f44dbd1a76b5958f4d3765825f64bf566b03ce47c579c9ca029da0ca",
+  "seed": 27,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "27": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00025/ep_00028.npz",
+  "npz_sha256": "36276ee50a13bcac35fd4818a2bd11361be614fcaaa919f0025b76fb5d16033f",
+  "seed": 28,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "28": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00030/ep_00030.npz",
+  "npz_sha256": "6e2e6b37da8b520eae37ed919e726b271d90d340025fd6bc1010759970bf0f6a",
+  "seed": 30,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "29": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00030/ep_00031.npz",
+  "npz_sha256": "2b6d82079970945fad10c44d27f724ecf12ff1fb88363fbfd1bbb23c0e0b51ef",
+  "seed": 31,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "30": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00033/ep_00033.npz",
+  "npz_sha256": "fa10a586af1b94d51482a4504750ba69ab02ec3283df5ff4ee54a5495c046ecf",
+  "seed": 33,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "31": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00033/ep_00034.npz",
+  "npz_sha256": "85e26d1516b404164a8e6bac3766b78fb6909c0878c531648c31b0d77a5c56b2",
+  "seed": 34,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "32": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00033/ep_00035.npz",
+  "npz_sha256": "57db995ed8dc2eaefae48088c0178917a1a362c4e6113c2d4ce35fa348a0d774",
+  "seed": 35,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "33": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00033/ep_00036.npz",
+  "npz_sha256": "50e5d0ea8d0b48ecf2abd64f6701d1df9ce506cf57b32eaf68aca2add773ea28",
+  "seed": 36,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "34": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00033/ep_00037.npz",
+  "npz_sha256": "36c77137ef0bc485af917653947be3b3b82bb905bba2d2039372c81a93dfc159",
+  "seed": 37,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "35": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00033/ep_00038.npz",
+  "npz_sha256": "313f878abd03e4b4c3a8a9c3cd5ae74a275d67970f49ab356d2b4dbfce0e61fc",
+  "seed": 38,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "36": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00033/ep_00039.npz",
+  "npz_sha256": "260ddd5368d5c465dcc089829f71abf3ab208adbf8119727a65bbd7077ef5c04",
+  "seed": 39,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "37": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00041/ep_00041.npz",
+  "npz_sha256": "057bf444dee53735e9db2d740f1d3a819aca7e1f51a6a5a9f0cf269225734462",
+  "seed": 41,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "38": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00041/ep_00042.npz",
+  "npz_sha256": "22f0141ef7ef92b143dcef4a3b64d662b563e209d4bd8b770ef395dff147d277",
+  "seed": 42,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "39": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00041/ep_00043.npz",
+  "npz_sha256": "3f5d0aa8613346c94123d6b4ac268a42adf33a4ad9a4a9b6b4ba418ccc7dffe5",
+  "seed": 43,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "40": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00045/ep_00045.npz",
+  "npz_sha256": "13f64554608a9a7ade19a62376cffe22513b3c5c0de48d10f89f4214746b563b",
+  "seed": 45,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "41": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00045/ep_00046.npz",
+  "npz_sha256": "189dc60d06d5f323ea1fcf59628d4c4f23501f4c1488f31655cc60e918435df2",
+  "seed": 46,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "42": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00045/ep_00047.npz",
+  "npz_sha256": "04dae70d63f6abb6f34df7e740c920089e7395851a4d24cb90ea759933e13142",
+  "seed": 47,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "43": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00045/ep_00048.npz",
+  "npz_sha256": "5d1b9ab63ad34fc61b211f32564f24254b18ee8625a29a763e50c5806852a289",
+  "seed": 48,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "44": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00050/ep_00050.npz",
+  "npz_sha256": "d5f86968e06bae793c9dab87c178316e0a25a3c9ef31896367b69fbc56ed8093",
+  "seed": 50,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "45": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00050/ep_00051.npz",
+  "npz_sha256": "6b5afb00181e2ec7286b38e30355dd27bf3c5e1c0e786fafd618169cbff6ba47",
+  "seed": 51,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "46": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00050/ep_00052.npz",
+  "npz_sha256": "2b93e9c3d156839b0c15edc064f41982cf1e8b1da5bc2ae3c81df2063a2f542c",
+  "seed": 52,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "47": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00050/ep_00053.npz",
+  "npz_sha256": "908c53111293dbf3fbd381f4fe9e87b65ab361de400efa878d8717f9900be5ad",
+  "seed": 53,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "48": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00050/ep_00054.npz",
+  "npz_sha256": "3a1b5b992809da81f5097f8cf819935dbe69f235fe85842496819ea4c2cdf1f2",
+  "seed": 54,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "49": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00050/ep_00055.npz",
+  "npz_sha256": "dee00d15df560282eb1fdd8b2dd65de7255b98fa3cc4b2a7d1d48e1ddaf255b6",
+  "seed": 55,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "50": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00057/ep_00057.npz",
+  "npz_sha256": "d2c6ad5f80853860845179d9473c5472f721d95f4733cf1bb8d912a17cb49d71",
+  "seed": 57,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "51": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00057/ep_00058.npz",
+  "npz_sha256": "b62d70ee54429859e22ddd987fc23c2fe507af6ad6c10deefb35e75f9c9631bc",
+  "seed": 58,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "52": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00057/ep_00059.npz",
+  "npz_sha256": "cada7c5f0c9655f7ddcad54f19883ada728491b79c6744979e70277fd20c3932",
+  "seed": 59,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "53": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00057/ep_00060.npz",
+  "npz_sha256": "5bbd780b4a5ef107bcc958f0b9f8bd3bd5447333b926ab4c7b172dc893abeaf4",
+  "seed": 60,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "54": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00057/ep_00061.npz",
+  "npz_sha256": "d2a4eb17e56d8ca3fea82178f6b10b2f52b12ef884a194a60ce9d23f9e4073ac",
+  "seed": 61,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "55": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00057/ep_00062.npz",
+  "npz_sha256": "45baa7ea35f94f0cfa0fabf22327a165c64241636403f7a9f02ecf2875eca1a3",
+  "seed": 62,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "56": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00057/ep_00063.npz",
+  "npz_sha256": "2e4ea1c1ae1595ac85c74e9d80b772f24747b4f34d81cfa372b557155d9d2459",
+  "seed": 63,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "57": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00057/ep_00064.npz",
+  "npz_sha256": "3fd486f29a5d24c03f091e729ee4c2fbd1e4b3a8af59c2bc7d7a4db1b1b68084",
+  "seed": 64,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "58": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00066.npz",
+  "npz_sha256": "4f7c56701e77fe0ed2317384f622292e2b1b8443ad3b878231f6ee00f02c4e7d",
+  "seed": 66,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "59": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00067.npz",
+  "npz_sha256": "192df5a524127f57d5365034f1578e2cda94a5272aa63230cded10c3869b4809",
+  "seed": 67,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "60": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00068.npz",
+  "npz_sha256": "7b7576d8eb975e13a453613d78d9990ec60759afda6c5b54eeaf4bae4c009808",
+  "seed": 68,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "61": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00069.npz",
+  "npz_sha256": "7a30a2722bb6254f353be3bb569a98c9617905440161347c709129fcb6ca81f2",
+  "seed": 69,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "62": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00070.npz",
+  "npz_sha256": "85abef48b10f99dd97c741751ff64986500134034dc22af43d10944777c64f1e",
+  "seed": 70,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "63": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00071.npz",
+  "npz_sha256": "a70d5d048dbe25dd2b9d92d47f2b3f742fa5de5564561a9668862d68dbddc596",
+  "seed": 71,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "64": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00072.npz",
+  "npz_sha256": "59aa2ee174eaacbe9f8df6de72bbc98c24077c0bf7914dd9c02896cc7d5f0a74",
+  "seed": 72,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "65": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00073.npz",
+  "npz_sha256": "e2e1e2a82fef516b324068b29d6e65e1f5123645f0a7a799ccf9c4eb88fb30b2",
+  "seed": 73,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "66": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00074.npz",
+  "npz_sha256": "5041425d1dd1a5a32ad136fd5dd53cc5ef1bcaa0886052c24cfe367d4d9f67b9",
+  "seed": 74,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "67": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00066/ep_00075.npz",
+  "npz_sha256": "3ccfb40db9ff06263290df3100b26bb28bdb6ad44bbaaec3f1e3857a3e601375",
+  "seed": 75,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "68": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00076/ep_00076.npz",
+  "npz_sha256": "d8c687483f3c214f39598563d6b1061694c8edf159bc982255ef6e41fadf9449",
+  "seed": 76,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "69": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00076/ep_00077.npz",
+  "npz_sha256": "35e66aa598fc88ca39459e82cf7d0db30526d0f61968613f1012fed207791455",
+  "seed": 77,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "70": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00076/ep_00078.npz",
+  "npz_sha256": "9e569a0f8c11ce8ae01a916a4e7021ec677ff043e4215fafaedc730397b0f64e",
+  "seed": 78,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "71": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00080/ep_00080.npz",
+  "npz_sha256": "cd41c83e4d80153c053bc549b91024af1d38e1d46cbbcdb1c6d470acdac4b69d",
+  "seed": 80,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "72": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00080/ep_00081.npz",
+  "npz_sha256": "3c1a3c4ddf39ec780e5cdb68e423194a4ee0f871015f41c8a1c92012208eaa98",
+  "seed": 81,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "73": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00080/ep_00082.npz",
+  "npz_sha256": "5efafde21d186d11c41e209fee750a4cd09403b05b17052da2ab763e16275d93",
+  "seed": 82,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "74": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_mesh_v5b_visual_mat_r1/chunk_00080/ep_00083.npz",
+  "npz_sha256": "ca439a0b5422bd06c658fe13a8a9a280d9c7daea7b1b9e58f3b69dcabbe801a8",
+  "seed": 83,
+  "background": "kitchen_mesh",
+  "role": "train"
+ },
+ "75": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01000/ep_01000.npz",
+  "npz_sha256": "f22df8e29ee1c84b43fa33c373e9b7f669f9c0295e610aa4886ae4edbe5acb63",
+  "seed": 1000,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "76": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01000/ep_01001.npz",
+  "npz_sha256": "351c0a703967752d18c70a018baf2d9c4ffff435ba98e5995f232ebaa2e5f32f",
+  "seed": 1001,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "77": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01000/ep_01002.npz",
+  "npz_sha256": "98365977ebd9d0e729d61c4c6d6f4dd16d78c831a18d9b3c4be38814cfa1f31e",
+  "seed": 1002,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "78": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01004/ep_01004.npz",
+  "npz_sha256": "691bd0396d50528efaf55eba8b4b3927318414347b3dec19ec41aca60c982599",
+  "seed": 1004,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "79": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01006.npz",
+  "npz_sha256": "2bb608a03a80661acf954825aba779328a7a80bb4863c5e72b7ef7b6ab6473d2",
+  "seed": 1006,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "80": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01007.npz",
+  "npz_sha256": "b5ab34540323708aaa338a49f2cfbc727770632e82f2b1400f4f83c8b205d969",
+  "seed": 1007,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "81": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01008.npz",
+  "npz_sha256": "910d9370d8cd9136bcec925cfebbe64b4d25227647d4353eb87523963249f23b",
+  "seed": 1008,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "82": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01009.npz",
+  "npz_sha256": "f1adb999f473fa02ea8b3937d8f8e4b97a58f9af02e6bfda9ac545d5e694228c",
+  "seed": 1009,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "83": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01010.npz",
+  "npz_sha256": "964340cf4df5d05d744a910841f6c6eaf97a89aab308c92e31dcc78c6fd42781",
+  "seed": 1010,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "84": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01011.npz",
+  "npz_sha256": "b5aeea13fb2a1d423538843fa77d6ef84725a6ea97ff1882baf8ba4bcfcd229b",
+  "seed": 1011,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "85": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01012.npz",
+  "npz_sha256": "5315656367c8ca122c516f948a9a27002f95d31dfcd1f73a31cbac6b6a96d10c",
+  "seed": 1012,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "86": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01013.npz",
+  "npz_sha256": "614468be576f2c083c4d2877e5e7864d13cb8d815e149916704e9d5641e18389",
+  "seed": 1013,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "87": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01014.npz",
+  "npz_sha256": "59548854046edb6ef019c62359f16a299b7f563e8a99f35aa0d70d1df47cf30c",
+  "seed": 1014,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "88": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01006/ep_01015.npz",
+  "npz_sha256": "a72a968c989609abc74133622b4641c5018d04a28d0c8876d12450a220aede67",
+  "seed": 1015,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "89": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01018/ep_01018.npz",
+  "npz_sha256": "3e347b4b12e6c12280abca3d02be92f24d80268e7dd2622237e69deb36edd15e",
+  "seed": 1018,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "90": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01020.npz",
+  "npz_sha256": "5cd04a60ac9bf3ee7f67fc5dc95b82e320378fd91c3cb4dfcae047062e3a894a",
+  "seed": 1020,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "91": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01021.npz",
+  "npz_sha256": "a83fc2ca0eff1261b8161eac97c4fa955a2cd5a65256b7a5becaebe6a7fda5b7",
+  "seed": 1021,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "92": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01022.npz",
+  "npz_sha256": "0df7af9b2f69ca91ce65e530699139fae7a94ceb6c3f967638b6c898d6fece75",
+  "seed": 1022,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "93": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01023.npz",
+  "npz_sha256": "2c33d4e7d2fd5d1e9a9398d289b03fb6622734b350ff10ddb4f130d7ca025c30",
+  "seed": 1023,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "94": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01024.npz",
+  "npz_sha256": "6af58bbc5a0d188deff93ac1be4ce3c87f7a78b397d8bbdcba3b4ba535319f70",
+  "seed": 1024,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "95": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01025.npz",
+  "npz_sha256": "d585fe037b6784291bdd71b6b58a10a690eea6b89ab82d611257110e0dfc7d9c",
+  "seed": 1025,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "96": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01026.npz",
+  "npz_sha256": "477542ffad7b6f4252250d8e25ce4e90db868af3eb1cace44aea9185616fd76f",
+  "seed": 1026,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "97": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01027.npz",
+  "npz_sha256": "3c21fa7e2db50cf387e8c9fd0e630496fa047181e9984a6c31df0d509b8d6b07",
+  "seed": 1027,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "98": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01028.npz",
+  "npz_sha256": "9b7b7470a002c625d1f45b205d010f702b633604471042dec51b28a9c8fd10d5",
+  "seed": 1028,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "99": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01020/ep_01029.npz",
+  "npz_sha256": "dbeda936c40986c87860bd03077e633f36eadc250ce073fb5edbd26d2041d1ab",
+  "seed": 1029,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "100": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01030/ep_01030.npz",
+  "npz_sha256": "c00100426fbab529e18ea5802a39e75361265e45ca693d97875fc7efdeb108dc",
+  "seed": 1030,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "101": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01030/ep_01031.npz",
+  "npz_sha256": "e3b3426dd45d164d8937d8e8873f0b4f547a2641495eb04cb481a92bcd844205",
+  "seed": 1031,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "102": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01034/ep_01034.npz",
+  "npz_sha256": "59f73bdc68df37d4363fe767dd80631c63f6aedfb5ad2c95e978ac1fcf53c6a5",
+  "seed": 1034,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "103": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01034/ep_01035.npz",
+  "npz_sha256": "2c4adb5a91377b4425461a700e703e0884f7e8fb0465784abffa156f93073c1d",
+  "seed": 1035,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "104": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01034/ep_01036.npz",
+  "npz_sha256": "a0fe38d8df9eb960bca27f5024f1867ad8fb00609153217e6ff8925e767ba30c",
+  "seed": 1036,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "105": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01034/ep_01037.npz",
+  "npz_sha256": "93c26146fe5a408ed912b9ec7558a0556894e1523fb9d443ca7d139a2a2daa26",
+  "seed": 1037,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "106": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01039/ep_01039.npz",
+  "npz_sha256": "cd6e5ff7644fb2e7db6a691810ea4131e2852d3152a27c8cce48b21edaa0c9cc",
+  "seed": 1039,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "107": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01039/ep_01040.npz",
+  "npz_sha256": "b9cf0df49f5fc8a3da9cc682e937cf68cbdc06d8e6541a2f21f9b985b618e229",
+  "seed": 1040,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "108": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01042/ep_01042.npz",
+  "npz_sha256": "a645af76d92bebcdba3042d2abbd94df817feb8049eed73418a9ad2f7c8a4103",
+  "seed": 1042,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "109": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01044/ep_01044.npz",
+  "npz_sha256": "70a86cfe988b290327748fdbf3782af4dadbde343a1e2214ad9d9e525ba3799c",
+  "seed": 1044,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "110": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01044/ep_01045.npz",
+  "npz_sha256": "32785f383b0367623ab5938dcaec879b5a22959852763972b8915021daf22671",
+  "seed": 1045,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "111": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01044/ep_01046.npz",
+  "npz_sha256": "075306ce503affef9da216ac5c59f829b80c77859748db7f7e54b3af5ab19dbe",
+  "seed": 1046,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "112": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01049/ep_01049.npz",
+  "npz_sha256": "91bd81dfef48eaaa9c5d03b5df34a1d72b9177669f2cb66afeac344eebae0ce6",
+  "seed": 1049,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "113": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01051/ep_01051.npz",
+  "npz_sha256": "0232a3485f96f60f8007a38c1f743a3da35bb52004fa704d58e4db077ec31b73",
+  "seed": 1051,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "114": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01053/ep_01053.npz",
+  "npz_sha256": "83fe36bc24bdf49164859a0409324d86505f70d520aa4ef077737be9e1fd6128",
+  "seed": 1053,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "115": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01055/ep_01055.npz",
+  "npz_sha256": "6355b158d271ac9061ff01a8a4eb7e7e10784bfde4e4190213fd3d4aee1c9411",
+  "seed": 1055,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "116": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01055/ep_01056.npz",
+  "npz_sha256": "7e416324e2058934fa0cfcdc938850e80f2b6ba0eb60d90a5c0b454d75635ec3",
+  "seed": 1056,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "117": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01059/ep_01059.npz",
+  "npz_sha256": "2c26b7b30d1082f553aa9b318c5c44e1c3d325983280b21b8a17dbf1a2d2263b",
+  "seed": 1059,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "118": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01061/ep_01061.npz",
+  "npz_sha256": "47fae0b45ae07c86971ca46cdf94a2fb82a97af22adce99d663ba886a689217b",
+  "seed": 1061,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "119": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01061/ep_01062.npz",
+  "npz_sha256": "c808ac8f603edfb952eb434a012469c7c173779fef304a4af3b9cd87145fd34a",
+  "seed": 1062,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "120": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01061/ep_01063.npz",
+  "npz_sha256": "1082d8e754e7d61bc89fbf400880233444796b203d31739d6f7107a51c25117f",
+  "seed": 1063,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "121": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01061/ep_01064.npz",
+  "npz_sha256": "b2c68d173b393246b4e1016e2072ce9aaefe146bde0018f81357aefdf766886e",
+  "seed": 1064,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "122": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01066/ep_01066.npz",
+  "npz_sha256": "1289c008aab8832c06d5453faf8c8c640ecde53f4098d80d9ea62e30d869d357",
+  "seed": 1066,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "123": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01066/ep_01067.npz",
+  "npz_sha256": "60c2755c975afc0f47cb75b369c3da713cd0aba2961350ced4cad3563ac62cdc",
+  "seed": 1067,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "124": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01066/ep_01068.npz",
+  "npz_sha256": "5a0306f8e349973ed39d8b79c68c9052d8319520ed3057817509d3d383632c83",
+  "seed": 1068,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "125": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01066/ep_01069.npz",
+  "npz_sha256": "739e5993e5cd7f3cf33fc96a5cfd9b5e7acf9a127ba93395b837647589e75c66",
+  "seed": 1069,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "126": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01066/ep_01070.npz",
+  "npz_sha256": "6251e595bbc3d77fcd1e088f6d903c71f2f85008643b733a510f399c858197fc",
+  "seed": 1070,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "127": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01066/ep_01071.npz",
+  "npz_sha256": "260b489189e1ddb462a44d1d7195a9ee9a792a3b3d0de35625c30e922791b2fa",
+  "seed": 1071,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "128": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01066/ep_01072.npz",
+  "npz_sha256": "5d6f0351590f6f59224f2b1b482a2e1086a34c6adfc38b9c4ce802143779ee68",
+  "seed": 1072,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "129": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01066/ep_01073.npz",
+  "npz_sha256": "2e5acd3283a6cebc7f216860df009bf58902315e9d52ebbf80126ae443209ca7",
+  "seed": 1073,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "130": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01075/ep_01075.npz",
+  "npz_sha256": "f4ff60302c727659cc2f2403b35fcf24654bd315dc7467c2bd04d575886b6373",
+  "seed": 1075,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "131": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01075/ep_01076.npz",
+  "npz_sha256": "aa2810ddf30b1854dad1ed8350836f8e3664031922ac09bf0fcc4de92e04d315",
+  "seed": 1076,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "132": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01075/ep_01077.npz",
+  "npz_sha256": "27b653b45072a9e8d3550c5711c71dc46a272caae2679913bb3e64c0feb79690",
+  "seed": 1077,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "133": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01075/ep_01078.npz",
+  "npz_sha256": "bf56680c00c1e993a4233e544b73d08ee1f9eea736ffe14bfb3052d5c50cdcf9",
+  "seed": 1078,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "134": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01080/ep_01080.npz",
+  "npz_sha256": "85900deae54f664cea1eab9bbb156b7bfbeb87f68fbc3736669d2cbc0d619ff4",
+  "seed": 1080,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "135": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01082/ep_01082.npz",
+  "npz_sha256": "0ef4698793cee09f5028c61b97ea9b4e1712284894c03dcffb3c127e1cf08732",
+  "seed": 1082,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "136": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01082/ep_01083.npz",
+  "npz_sha256": "ddfa9697c21379ad0c2935d3be59784fd7600a7710dabf9d57ccdab002c82b5a",
+  "seed": 1083,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "137": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01082/ep_01084.npz",
+  "npz_sha256": "36a4d67f24ccbdcb2ebde0ca178d0088d0947c8f0196b88c2425e3cb2be654e2",
+  "seed": 1084,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "138": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01082/ep_01085.npz",
+  "npz_sha256": "0fcfd51dbcc5e8ac236633c145df828cf78cec1f3484c72fb1006893f3938367",
+  "seed": 1085,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "139": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01082/ep_01086.npz",
+  "npz_sha256": "652082ec5101c34f3126132588aa22daa19800853b854990760e34846c4177fd",
+  "seed": 1086,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "140": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01088/ep_01088.npz",
+  "npz_sha256": "2d8bef339325a7a2c6686533c71de76f1c22a336e717bd96c41a52d30535bae1",
+  "seed": 1088,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "141": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01088/ep_01089.npz",
+  "npz_sha256": "83ab4b80c824ab4bafef205a6b50a3140c4cd38ef9bd2250af23e5d0de796c7f",
+  "seed": 1089,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "142": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01088/ep_01090.npz",
+  "npz_sha256": "f6951bbd0dc3b4711bc289326335db37b619123474ae081505a68c810a18f79a",
+  "seed": 1090,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "143": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01088/ep_01091.npz",
+  "npz_sha256": "a113268f41e025e31a9e68165431e421bcdf30f2dce8300980194e9ccda8011a",
+  "seed": 1091,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "144": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01093/ep_01093.npz",
+  "npz_sha256": "ae79365db59d3db6c7eec6659860655ece068496ff91c4df0c6a49c8f3ed6790",
+  "seed": 1093,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "145": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01093/ep_01094.npz",
+  "npz_sha256": "33419c13b5c0132d6091d6ec92a4a83194ee1c7d16b53b87c2bb478147f32661",
+  "seed": 1094,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "146": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01093/ep_01095.npz",
+  "npz_sha256": "5839303afa9866233ebb1d0ab055dde3dea920135be02d02ebf32f13d4b82f5e",
+  "seed": 1095,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "147": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01093/ep_01096.npz",
+  "npz_sha256": "54ecd6ef54bdfca432cf15f499e15ced0567bdf2661a4f63ec1398d71567a564",
+  "seed": 1096,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "148": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01093/ep_01097.npz",
+  "npz_sha256": "aab6a145b919fbbb98aa39fa47d4442457d1e583d4ec7d6def0f59f70a5ca418",
+  "seed": 1097,
+  "background": "kitchen_p1",
+  "role": "train"
+ },
+ "149": {
+  "npz": "local:simfoundry_logs/one_arm_elrobot/dice_runner/demos/demo_4d071e9_kitchen_p1_v5b_visual_mat_r1/chunk_01093/ep_01098.npz",
+  "npz_sha256": "68d05954bacfde8bf94c05ebb9ed7e088205caef7d251b761a6282a81d915c73",
+  "seed": 1098,
+  "background": "kitchen_p1",
+  "role": "train"
+ }
+}
