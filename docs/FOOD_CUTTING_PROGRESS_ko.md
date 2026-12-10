@@ -1,6 +1,12 @@
-# 식재료 썰기: 식재료 늘리기 · 칼에 붙음 · 칼 힘 한계 · 붙은 편 떼어내기 · 칼 접착 학습 실험 (2026-11-26, 12-05 ~ 12-08 보충)
+# 식재료 썰기: 식재료 늘리기 · 칼에 붙음 · 칼 힘 한계 · 붙은 편 떼어내기 · 칼 접착 학습 실험 · ElRobot 두부·3×3 깍둑썰기·감자·돼지 (2026-11-26, 12-05 ~ 12-10 보충)
 
-`research4/food-cutting` 브랜치에서 최근에 한 일을 설명해요. 실행 명령과 파일 목록은 [scripts/cutting/food/README.md](../scripts/cutting/food/README.md)에 있고, 이 문서는 **무엇을, 왜, 어떻게 했고 결과가 어땠는지**를 적어요.
+`research4/food-cutting` 브랜치에서 최근에 한 일을 설명해요. 실행 명령과 파일 목록은 [scripts/cutting/food/README.md](../scripts/cutting/food/README.md) · [scripts/cutting/tofu_warp/README.md](../scripts/cutting/tofu_warp/README.md) · [scripts/cutting/food_warp/README.md](../scripts/cutting/food_warp/README.md)에 있고, 이 문서는 **무엇을, 왜, 어떻게 했고 결과가 어땠는지**를 적어요.
+
+> **ElRobot 두부 Warp MPM (`w2`) · 3×3 직각 깍둑썰기 · 감자/돼지 Colab 파이프라인 (12-08 ~ 12-10, [13절](#13-elrobot-두부-warp-mpm-합성학습닫힌-고리-평가-12-08--12-10) · [14절](#14-33-직각90-교차-깍둑썰기-시범-12-10) · [15절](#15-감자생-돼지-warp-mpm--colab-l4-파이프라인-12-10))**
+> - **두부 `w2` 물리 근본 수정**: `w1` 얇게 썰기에서 두부가 연두부처럼 흐물거리고 2번째 칼질에서 1번 편이 칼날을 관통하던 원인 4가지를 규명·해결했어요 — ① 점탄성 이완 제거(`--relax_ratio 0.0`, 전 구간 `E ≈ 26.4 kPa` 유지, 속도 손해 0%), ② 솔버 `mpm.py` 칼날 사각형 전체에서 `field_side[f]` 유지 + `cut_only` 옵션, ③ 안쪽 흡인 상한 `p_a ≤ 350 Pa` + 떼기 저항 `sigma = 80×wet` + 미끄럼 `tau × 2.5` + 단면 접착(`adh_one_side=True`), ④ `sep_active_only=True` + 칼등 넘어가기(`spine_below=0.75`, 해당 조각만 접착 해제 + 원래 쪽 바깥 방향 고정). 임의 떨어뜨리기 없이 1번 편이 칼에 붙어 내려오다 자연 낙하하고 2번 편도 깔끔하게 붙어요(`ep0117`·`ep0129` 관통 `1,630 → 0입자`).
+> - **두부 `w2` 학습·닫힌 고리 평가**: QC 통과 38판(두껍게 19 · 얇게 19, 19,659 프레임, PSNR 41.7 dB)으로 SmolVLA 15,000 스텝(12.21 에포크, 최종 손실 `0.037`) 학습 후 처음 보는 8장면 닫힌 고리 평가 완주 — 두껍게 1/4 완전 성공(`ep0904_own`: 목표 대비 `1.6 mm` 이내), 얇게 0/4(첫 편 범위 안 1/4).
+> - **3×3 직각(90°) 교차 깍둑썰기 시범 (`ep0301`)**: 실제 ElRobot URDF 관절 한계 전수 검사로 도마 앞쪽 `(0.05, 0.25)`에서 `yaw 30°~130°`(100° 연속 폭) 도달을 확인, 작은 부침용 두부(`5.1×3.3×2.2 cm`)를 `125°` 2번 → `35°` 2번(정확히 90° 교차)으로 썰어 **9조각 균등 · IK 오차 `0.00 mm` · 관통 0입자 · 교차 칼질 때 작은 깍둑 조각이 칼날에 붙어 올라오는** 시범을 4.3분 만에 성공했어요.
+> - **감자·생 돼지 Colab L4 파이프라인 (`scripts/cutting/food_warp/`)**: 시뮬 장면 모델 `food_sim_v1`(SmolVLA 3,000 스텝) 닫힌 고리 6판 중 **2판 성공**(감자 편썰기 901 · 돼지 편썰기 901; 주방 배경 첫 모델 0/7 대비 개선) + 접착 감자·돼지 시연 확인.
 바탕은 팀 `integration` 의 Warp MPM 절단 솔버(`simfoundry/cutting/mpm.py`)와 OmniGibson 안 Franka 예요. MPM(Material Point Method)은 재료를 입자 수만 개로 나눠 변형·절단을 계산하는 방식이에요. 식재료는 MPM 으로, 로봇·칼·잘린 조각은 같은 프로세스의 PhysX 로 계산해요.
 
 > - 숫자는 모두 시뮬에서 잰 값이에요. 문헌값은 '문헌'이라고 따로 적었어요. 칼 힘·붙음은 대부분 한 판(시드 하나)씩 잰 값이에요.
@@ -755,10 +761,59 @@ python scripts/cutting/adhesion_ablation/adh_sweep/video_audit/verify_all_322.py
 python scripts/cutting/adhesion_ablation/adh_sweep/video_audit/recheck_1208.py     # 위 json 과 Data/adh_main/merged 를 읽어 → recheck_1208.txt
 ```
 
-영상 112편은 이 저장소에 없고, 팀 드라이브 `Inner-King/reports/87_adhesion_ablation/` 에 있어요(12-08 올림, 13절).
+영상 112편은 이 저장소에 없고, 팀 드라이브 `Inner-King/reports/87_adhesion_ablation/` 에 있어요(12-08 올림, 16절).
 정책 넷 비교는 `adh_sweep/video_audit/videos_4arm/`, 그동안 없던 판은 `adh_sweep/video_audit/videos_missing/`, 7·8절 판은 `videos_all/` 이에요. 점검 시트 그림은 드라이브에 없어요.
 
-## 13. 영상·결과
+## 13. ElRobot 두부 Warp MPM 합성·학습·닫힌 고리 평가 (12-08 ~ 12-10)
+
+코드: `scripts/cutting/tofu_warp/` · `scripts/cutting/tofu_gs/` · `scripts/cutting/tofu_warp/vla/` (자세히 [tofu_warp/README.md](../scripts/cutting/tofu_warp/README.md)).
+
+### 13-1. Taichi 임시 MPM(`v1~v3`)에서 Warp MPM(`w1` → `w2`)으로 전환
+
+- 실제 부엌 ElRobot 2부 녹화를 바탕으로 탑뷰·손목 카메라 보정, 배경 복원, ElRobot 7자유도 FK/IK + DART 흔들림 + 다시 썰기(`recut`) 합성기를 먼저 만들고(`v1~v3`), 물리 엔진을 **팀원·우리 패치 Warp MPM 솔버(`simfoundry/cutting/mpm.py` + `warp_fixes.py` + `food_variation.py`)**로 교체했어요(`w1`).
+- `w1` 37판 점검 결과 두껍게 통과 16판은 깨끗했으나, 얇게 썰기에서 두 가지 문제가 드러났어요:
+  1. **연두부처럼 무른 변형**: `FIRM_TOFU` 프리셋의 점탄성 이완(`relaxed_modulus = E/4 = 6.6 kPa`, `relaxation_time = 2.0 s`) 때문에 10~15초 천천히 써는 ElRobot 칼질 도중 `SILKEN_TOFU(5.2 kPa)` 수준으로 물러짐.
+  2. **2번째 칼질 칼날 관통(`1,584~1,630` 입자)**: 칼 단면(`v-w`) X-선 진단으로 4가지 원인을 확인했어요 — ① 오이(`1,100 kPa`) 기준 `ADHESION_FILM3`의 안쪽 흡인 `p_a(250 Pa)`를 `wet ≈ 3.6배` 곱해 `~900 Pa`로 걸어 공중 이동 때부터 `25 kPa` 두부가 `1.1 mm` 칼날을 뚫고 반대면(`-2.7~-4.8 mm`)으로 빨려 나감, ② `mpm.py` `_knife_side_p2g`가 `|d| < 0.55 mm` 밖 입자의 쪽(`sgn`)을 뒤집어 반대면으로 더 밀어냄, ③ `sep_damp = 300`이 이미 썬 1번 편까지 얼려 자연 낙하를 방해, ④ `spine_below = 0.05`라 `30 mm` 두부가 `37 mm` 칼등을 넘어가도 `_spine_topple`이 발동하지 못함.
+
+### 13-2. `w2` 근본 수정과 검증 (임의 떨어뜨리기 없음 · 속도 손해 0%)
+
+- **`gen_tofu_episode_w.py`**: `--relax_ratio 0.0`으로 점탄성 이완을 꺼 전 구간 `E ≈ 26.4 kPa` 유지(`dt`는 빠른 `E`에만 의존하므로 계산 시간 증가 **0%**).
+- **`simfoundry/cutting/mpm.py`**: `knife_side == 1`(기본 0)일 때 칼날 사각형 전체에서 `field_side[f]` 유지 + `cut_only` 옵션(기본 `None`, 칼에 붙어 온 조각은 다음 칼질에 다시 가르지 않음).
+- **`scripts/cutting/food/warp_fixes.py` · `warp_tofu.py`**: `p_a` 상한 `350 Pa`, 떼기 저항 `sigma = 80×wet`(칼 안으로 안 밀어 넣음), 미끄럼 저항 `tau × 2.5`, 단면 접착(`adh_one_side=True`, `anchor_lo=0`), `sep_active_only=True`, 칼등 넘어가기(`spine_below=0.75`, `spine_topple=4.0`, 해당 조각만 접착 해제 + `field_side` 바깥 방향 고정). 닫힌 고리(`closed_loop_w.py`)도 동일 설정 반영, `qc_episodes_w.py`에 관통(`max_straddle_frac > 0.08`) 자동 탈락 추가.
+- **검증**: 기존 최악 관통 판 `ep0117`·`ep0129`에서 1번 편이 1번째 칼질 뒤 칼에 붙어(`94%`·`86%`) 2번째 칼질까지 따라가다 도마 왼쪽에 각지게 자연 낙하하고, 2번 편도 `96%`·`80%` 깔끔하게 붙음(`ep0129` 관통 `1,630 → 0입자`).
+
+### 13-3. `w2` 데이터 생성 · SmolVLA 학습 · 닫힌 고리 8장면 평가
+
+- **데이터(`tofu_warp_w2`)**: `w1` 두껍게 정상 16판 재사용 + `w2` 신규 두껍게 3판 · 얇게 20판 생성 → QC 통과 **38판(두껍게 19 · 얇게 19, 총 19,659 프레임)**(`ep0115` 관통 12.3% 1판 자동 탈락). 얇게 통과 19판 전원 첫 편 칼 붙음. LeRobot 변환 검증: 상태·행동 오차 `0.0000°`, 영상 PSNR 가운데 `41.7 dB`(최소 `40.6 dB`).
+- **학습(`w2_smolvla_s1`)**: `lerobot/smolvla_base` 미세조정, 15,000 스텝(`batch 16`, **12.21 에포크**, RTX 5060 3시간 35분), 최종 손실 **`0.037`**(`grdn 0.821`).
+- **닫힌 고리 평가(`test_scenes_w2` 8장면, 추론 중앙값 `6.3 ms`)**:
+  - **두껍게 (`thick`)**: 성공 **1/4**(`ep0904_own`: `3.43 · 3.29 cm`, 목표 대비 `1.6 mm` 이내), 첫 편 범위 안 2/4, 2줄 끝까지 썰기 2/4. 실패 3판은 과다 썰기(`ep0900` 3줄), 위치 치우침(`ep0906`), 덜 내려감(`ep0902` `4.6~10.7 mm`).
+  - **얇게 (`thin`)**: 성공 **0/4**, 첫 편 범위 안 **1/4**(`ep0903_own` `0.64 cm` 1줄). 실패 원인은 덜 내려감(`ep0907` `4.7~7.8 mm`), 과두께(`ep0905` `2.27 cm`), 바깥 헛칼질(`ep0901`).
+  - **진단**: 8장면 모두 물리 관통·폭발 없이 완주했으나, 과제당 19판 소량 데이터라 처음 보는 두부 위치·높이에서 일반화가 부족해 데이터 증량(과제당 60~80판)이 필요해요.
+
+## 14. 3×3 직각(90°) 교차 깍둑썰기 시범 (12-10)
+
+코드: `scripts/cutting/tofu_warp/gen_dice3x3_w.py`.
+
+- **ElRobot 관절 한계 전수 분석(CPU IK)**:
+  - 기존 두부 위치 `(0.08, 0.36)`에서는 실제 ElRobot URDF 한계(`j6 ∈ [-78.9°, +101.1°]`)로 `yaw 60°~100°`(40° 폭)만 오차 `< 3 mm`로 도달 가능하고, 90° 교차(`2.8°`/`182.8°`)는 오차 `81~357 mm`로 불가능해요.
+  - 도마 영역(`x ∈ [-0.094, 0.357], y ∈ [0.154, 0.468]`) 안에서 작은 두부를 앞쪽 가운데 **`(0.05, 0.25)`**에 두고 `35°` 돌리면 도달 범위가 **`yaw 30°~130°`(100° 연속 폭)**로 열려, **정확한 90° 직각 교차(`125°` 2번 → `35°` 2번)**가 칼질 4번 모두 **IK 오차 `0.00 mm / 0.00°`**(전체 최대 `1.64 mm / 1.69°`)로 풀려요.
+- **시범 결과(`ep0301`)**:
+  - 작은 부침용 두부(`5.1 × 3.3 × 2.2 cm` 실제, `dx = 2.0 mm`, `36,618` 입자, `w2` 물리).
+  - 1~2번째 칼질(`125°`, `1.7 cm` 띠 3개)은 도마에 반듯하게 남고, 3~4번째 90° 교차 칼질(`35°`, `0.95 cm`)에서 **정확히 9조각**(`3,296~4,784` 입자 균등, `cut_complete = [True]×4`, `plane_dev_mm = [0.0]×4`, **칼 관통 `0입자`**, 경고 0, 물리 `257초` = 4.3분)으로 갈리며 작은 깍둑 조각들이 칼날에 선명하게 붙어 올라가요(3번째 칼질 뒤 2조각 `89~91%`, 4번째 칼질 뒤 여러 조각 `66~100%`).
+
+## 15. 감자·생 돼지 Warp MPM + Colab L4 파이프라인 (12-10)
+
+코드: `scripts/cutting/food_warp/` (자세히 [food_warp/README.md](../scripts/cutting/food_warp/README.md)).
+
+- 로컬 GPU 없이 Colab L4 두 개에서 감자(편썰기 → 채썰기)와 생 돼지(편썰기) Warp MPM 데이터를 만들고 다중 지시문 SmolVLA로 학습·닫힌 고리 평가까지 연결했어요.
+- **주방 배경 첫 모델 `food_v1`**(SmolVLA 4,000 스텝, 손실 `0.066`): 닫힌 고리 7판 모두 실패(`0/7`).
+- **시뮬 장면 첫 모델 `food_sim_v1`**(감자 20 · 돼지 24 중 거르기 통과 45단계 · 10,401 프레임, SmolVLA 3,000 스텝, 접착 켠 시험 장면 6판):
+  - **6판 중 2판 성공** — 감자 편썰기 901(`2/3`, 폭 `2.2 mm`) · 돼지 편썰기 901(`2/3`, 폭 `4.2~5.0 mm`).
+  - 감자 채썰기는 변환 때 옛 거르기 모듈 캐시 탓에 6단계만 학습돼 0/2(새 기준이면 15/20 통과 → 재변환·재학습 필요).
+- **접착 켠 감자·돼지 시연 확인**: 감자(`wet 1.256`, `adh_release="top"`) `seed 39`에서 둘째 칼질 뒤 편이 칼에 붙어 올라갔다 옮길 때 떨어짐 확인; 돼지(`wet 0.5`)는 거의 붙지 않음.
+
+## 16. 영상·결과
 
 11-26 까지 영상은 팀 드라이브 `Inner-King/reports/videos_2026-11-21_26/` 에 있어요(모두 시뮬, `2x` = 2배속).
 
@@ -778,3 +833,5 @@ python scripts/cutting/adhesion_ablation/adh_sweep/video_audit/recheck_1208.py  
 | `85_food_rest_view` | 화면 전용 나머지 채소: 고치기 전·후 비교, 휜 오이·애호박 |
 | `86_aehobak_color` | 애호박 겉색(사진에서 잰 색 견본) |
 | `87_adhesion_ablation` | 칼 접착 학습 실험: `RESULTS.md`(결과 정리), `videos/`(시연·평가 영상 — 먼저 볼 것 `eval_highlights_A0_A1c_A1.mp4`, 8절 `div_highlights_A0_A1c_A1.mp4`), `results_div/`(8절 그림 `div_bars.png` · `div_scenes.png`). 12-08 더함: `videos_all/`(9절, 모든 평가 판 영상 75편 — 세 정책 위아래), `adh_sweep/videos/`(10절, 세 정책 비교 21편 — 먼저 볼 것 `sweep_highlights.mp4`), `adh_sweep/video_audit/videos_4arm/`(11·12절, A2 를 넣은 정책 넷 비교 21편)·`videos_missing/`(12절, 그동안 없던 판 17편). 영상 폴더마다 `INDEX.md`·`FILES.md` 가 안내예요. 9·12절 점검 그림과 10·11절 결과 표·그림은 아직 드라이브에 없어요 |
+
+13~15절(12-08 ~ 12-10) 영상·모델 가중치·LeRobot 데이터셋(`90_tofu_warp` · `92_potato_pork_colab`)은 용량 규칙(1 MB 상한)에 따라 이 저장소에 넣지 않았으며, 팀 드라이브 업로드 전 로컬/Colab 보관 상태예요.

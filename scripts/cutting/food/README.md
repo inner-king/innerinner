@@ -31,6 +31,8 @@ Scripts in [../adhesion_ablation/](../adhesion_ablation/README.md), explanation 
 | `food_variation.py` | Per-episode size, shape and stiffness of the same food (tofu, cucumber, zucchini): centre × (1 + CV·z), z a normal cut at ±2. Writes the shape files and, for cucumber and zucchini, a render-only rest of the whole vegetable (`--rest_view`). Called by the runner with `--vary_food` |
 | `food_policy_eval.py` | Closed-loop policy evaluation (`--task_kind policy`): a policy server sends the next hand pose every 0.1 s, the knife phases are re-derived from the motion, pieces go to PhysX when the cutting is done, and the episode is judged like the expert ones |
 | `../policy/food_npz_to_lerobot.py` | The LeRobot converter with our task sentences and an optional 10th action column for the gripper (`--gripper_action`) |
+| `../tofu_warp/`, `../tofu_gs/` | ElRobot real-to-sim-to-real tofu cutting (`w1`→`w2` firm tofu, impenetrable blade contact, SmolVLA training/closed-loop eval) and 90° 3x3 dicing (`gen_dice3x3_w.py`). See [../tofu_warp/README.md](../tofu_warp/README.md) |
+| `../food_warp/` | Potato (slice → julienne) and raw pork (slice) Warp MPM + Colab L4 SmolVLA pipeline. See [../food_warp/README.md](../food_warp/README.md) |
 
 ## Set-up
 
