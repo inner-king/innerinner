@@ -1,0 +1,17 @@
+# CUDA 쪽(super RTX 3060, Python 3.10.12 에서 확인한 판)
+# torch 는 CUDA 판에 맞춰 따로: pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu124
+gsplat==1.5.3            # 미리 빌드한 휠: gsplat==1.5.3+pt24cu124 (https://docs.gsplat.studio/whl)
+warp-lang==1.19.0
+taichi==1.7.4            # dataset/ (12-07 라벨 생성기)만
+numpy==1.26.4
+scipy==1.15.3
+scikit-image==0.25.2
+opencv-python>=4.11
+plyfile
+Pillow
+websockets>=12           # mpm/innercut_live.py 실시간 서버만
+# scan/ (CPU, Mac 도 됨)
+pycolmap==4.2.*
+# gaussian/gs_surface_proxy.py, experiments/gs_tsdf.py
+open3d
+# render/scen_render_blender.py 는 Blender 5.x 안의 Python 으로 돌림(bpy · numpy 내장)
