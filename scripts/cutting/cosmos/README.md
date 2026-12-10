@@ -29,3 +29,7 @@ Source: copied from the author's working repository `scripts/vla/cosmos/` (paths
 
 Paths such as `data/cosmos/...`, `data/sim_demos/...`, `outputs/...` are relative to the repository root and are not
 included (data is kept out of git).
+
+## Cosmos3-Nano-Sim-Transfer (2026-12-11)
+
+See [`sim_transfer/`](sim_transfer/README.md): a Colab CLI pipeline and scoring for issue #2. The videos are at https://huggingface.co/datasets/jiu121/cosmos3-sim-transfer-cutting
