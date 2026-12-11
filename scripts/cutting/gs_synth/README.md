@@ -86,6 +86,7 @@ python scripts/cutting/gs_synth/gaussian/gs_train.py --help
 | `calibrations/` | `cameras.json`(11-29 탑 · 손목 K · 왜곡 · 자세) |
 | `figures/` | 논문 그림 페이지(`paper_fig/`), 그림 · 실제 비교 영상 만드는 스크립트 |
 | `media/` | 미리보기 영상 · 그림(파일마다 1 MB 아래) |
+| `vla/` | VLA(SmolVLA) 학습 데이터 정리 · LeRobot 변환 · 학습 명령. 데이터는 드라이브 [`8DoF_vla_tofu_20261211`](https://drive.google.com/drive/folders/19wE-MR4F3qCjQn0km2QcKnt0EPn7f8pQ) → [vla/README.md](vla/README.md) |
 
 ## 자산
 
