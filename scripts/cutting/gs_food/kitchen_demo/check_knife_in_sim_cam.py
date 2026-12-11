@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import demo_k1207_r5 as D   # noqa: E402  (module import only; main() is not run)
+import demo_k1207_r6 as D   # noqa: E402  (module import only; main() is not run)
 PR = Path(os.environ["SIMFOUNDRY_LOGS"]) / "render_gs_food_2026-12/proto_r1"
 import cams_r1   # noqa: E402
 import elrobot_knife as EK   # noqa: E402

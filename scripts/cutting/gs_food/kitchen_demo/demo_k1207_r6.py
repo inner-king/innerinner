@@ -3,10 +3,11 @@
 """Task D food (MPM particles as Gaussians, skin fit r3d, causal binding), the ElRobot arm and the knife, drawn on a
 teammate's 3DGS kitchen (k1207) from three cameras, CPU only.
 
-Versions r1-r5 (kept in docs/gs_food_kitchen_demo_r1/README.md): r1 food + box knife on the kitchen; r2 + the arm
+Versions r1-r6 (kept in docs/gs_food_kitchen_demo_r1/README.md): r1 food + box knife on the kitchen; r2 + the arm
 from the URDF meshes posed by FK and a stand-in pedestal; r3 + soft shadows from one light taken from the kitchen's
 env map; r4 + any episode of the v2 s0 run (--ep); r5 + the sim's own knife model (v5b visual meshes and textures)
-as metal discs that reflect the env map. This file is r5.
+as metal discs that reflect the env map; r6 + the skin fit moved into each episode's food placement (the fit is in
+episode 0's world frame, so r4 and r5 drew a second, misplaced skin over episodes 1-4). This file is r6.
 
 Everything is Gaussians: the kitchen (1.83 M, SH degree 1, k1207_sfm.ply) is rendered once per fixed camera (per
 tick for the wrist); food, knife, arm and pedestal per tick, composited over the kitchen with their own alpha.
@@ -18,7 +19,7 @@ episodes ep_v2_s0*, particle replays particles_v2_s0*_cuda.npz, fit result, caus
 teammate's Drive download (gs_synth_drive_20261211/gs_synth: gaussian/k1207_sfm.{ply,json}, assets/_assets/
 {surf.npz, views.json, env.hdr}) and the knife triangles (KNIFE_TRIS, made by extract_knife_usd.py).
 
-usage: python -I demo_k1207_r5.py --ep K --out DIR [--ticks T ...] [--views top oblique wrist]
+usage: python -I demo_k1207_r6.py --ep K --out DIR [--ticks T ...] [--views top oblique wrist]
 """
 import argparse, json, os, sys, time
 from pathlib import Path
@@ -198,6 +199,27 @@ def pedestal_points(z_top):
     return np.concatenate(out_p), np.concatenate(out_n).astype(float)
 
 
+def fit_for_episode(fit_path, W_ep, out_dir):
+    """The skin fit (fit_result_r3d) for this episode's food placement.
+
+    The fit's disc rest positions and covariances are in episode 0's world frame (fit on episode 0's rest state).
+    Every episode of the v2 s0 run has the same particles in the solver's frame (x0_sim) and its own placement W, so
+    the map from episode 0's world to this episode's world is W_ep @ inv(W_0). Episode 0 gets its file unchanged.
+    """
+    W0 = R.rest_state(PROTO / "ep_v2_s0", "ep_00000")["W"]
+    T = np.asarray(W_ep, float) @ np.linalg.inv(np.asarray(W0, float))
+    if np.allclose(T, np.eye(4), atol=1e-12):
+        return fit_path
+    f = dict(np.load(fit_path))
+    Rm = T[:3, :3]
+    assert abs(np.linalg.det(Rm) - 1.0) < 1e-6, "placement is not a rotation"
+    f["disc_s0"] = f["disc_s0"] @ Rm.T + T[:3, 3]
+    f["disc_cov"] = np.einsum("ij,njk,lk->nil", Rm, f["disc_cov"], Rm)
+    out = Path(out_dir) / "fit_result_r3d_this_episode.npz"
+    np.savez(out, **f)
+    return out
+
+
 def knife_model(npz, half_length, spacing=0.0005):
     """Surface samples of the knife's visual meshes: points and outward normals (MPM knife frame), linear albedo from
     the textures, and a roughness per part (blade 0.2, handle and bolster 0.3)."""
@@ -305,7 +327,7 @@ def main():
     Gs.alb_in, _ = GD.cross_section_albedo_at(Gs.X0, x0w, skin, xsec, Gs.parent)
     Gs.photo_in = Gs.alb_in.copy(); Gs.photo_board = board_photo
     FLR.floor_rule(Gs, rs["food_ep"], final_piece, (x0w, skin, xsec), k=2.0)
-    SFT.apply_fit(Gs, PROTO / "fit/run_pkg_r3/out/fit_result_r3d.npz", final_piece)
+    SFT.apply_fit(Gs, fit_for_episode(PROTO / "fit/run_pkg_r3/out/fit_result_r3d.npz", rs["W"], a.out), final_piece)
     sched, _ = field_schedule_matched(CB, pieces, CB.load_began(Path(__file__).resolve().parent / f"cut_timing/cut_timing_ep{EPK}.json"))
     binder = CB.CausalBinder(Gs, sched)
     geom = EK.get(args["knife"])["mpm"]["geometry"]

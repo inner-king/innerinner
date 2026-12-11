@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 SimFoundry contributors
 # SPDX-License-Identifier: Apache-2.0
-"""Package the r5 renders as a small dataset: per episode the three views' frames (rendered there by
-demo_k1207_r5.py), data.npz (robot state, joint commands, phases, cut count, cameras) and a 3-view video frame set.
+"""Package the renders as a small dataset: per episode the three views' frames (rendered there by
+demo_k1207_r6.py), data.npz (robot state, joint commands, phases, cut count, cameras) and a 3-view video frame set.
 
 usage: package_r5.py <dataset dir> <proto_r1 dir> <ep> [<ep> ...]
 """

@@ -17,7 +17,7 @@
 
 영상: [figures/demo_ep0_800px.gif](figures/demo_ep0_800px.gif) (에피소드 0, 130틱, 10 fps, 글자 없음). mp4는 저장소 규칙(LFS 밖 바이너리 금지)에 따라 넣지 않았습니다.
 
-## 1. 판 순서 (r1 → r5)
+## 1. 판 순서 (r1 → r6)
 
 | 판 | 바뀐 것 |
 |---|---|
@@ -26,6 +26,7 @@
 | r3 | 부드러운 그림자: 팀원 env.hdr 위쪽 반구의 밝기 가중 평균 방향 빛 하나, 빛 공간 불투명도 지도(1 mm/픽셀, 4 mm 흐림), 세기 0.5 |
 | r4 | 에피소드 번호 인자(`--ep 0..4`). 재생에서 떨어지지 않은 컷은 인과 묶기에서 뺌(에피소드 1) |
 | r5 | 칼을 시뮬이 쓰는 칼 모델(v5b 시각 메시, 텍스처)로 바꿈. 강철이라 env.hdr를 거울 방향으로 반사 |
+| r6 | 껍질 fit을 에피소드마다 그 에피소드의 음식 자리로 옮김. fit은 에피소드 0의 월드 좌표라서, r4와 r5는 에피소드 1–4에 어긋난 껍질을 한 겹 더 그렸음(음식이 두 개 겹쳐 보임). 에피소드 0은 r5와 픽셀까지 같음 |
 
 ![같은 틱(80)의 위 카메라 시점. 왼쪽부터 r1, r2, r3, r5](figures/versions_r1_r2_r3_r5_top_t080.png)
 
@@ -37,11 +38,11 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| `demo_k1207_r5.py` | 한 에피소드의 세 시점 프레임과 `cameras.npz`(카메라 K와 자세, k1207 좌표, OpenCV 축)를 만듭니다 |
+| `demo_k1207_r6.py` | 한 에피소드의 세 시점 프레임과 `cameras.npz`(카메라 K와 자세, k1207 좌표, OpenCV 축)를 만듭니다 |
 | `extract_knife_usd.py` | 칼 USD(`knife_wrist_v5b_visual.usda`)의 시각 메시, UV, 텍스처 경로를 npz로 뽑습니다. usd-core가 있는 환경(`simfoundry-editor`)에서 돌립니다 |
 | `check_knife_in_sim_cam.py` | 양성 대조: 칼 표본만 시뮬의 위/손목 카메라에 투영해 시뮬 화면 위에 빨갛게 겹칩니다 |
 | `package_r5.py` | 에피소드별 `data.npz`(시간, 로봇 상태 16, 관절 명령 7, 명령 9, 단계, 컷 수, 카메라), `episode.json`, 영상 프레임을 만듭니다 |
-| `run_all_r5.sh` | 에피소드 0–4 렌더 → 묶기 → 영상까지 한 번에 돌립니다 |
+| `run_all_r6.sh` | 에피소드 0–4 렌더 → 묶기 → 영상까지 한 번에 돌립니다 |
 | `cut_timing/cut_timing_ep*.json` | 에피소드별 컷 시작 틱. 프로토타입의 `cut_timing_r1.py`로 만들었고, 다섯 개 모두 재생과 에피소드의 컷 수가 틱마다 같습니다(`ticks_cuts_done_differ 0`) |
 | `height_check_each_r1.py`, `groups_height_r2.json` | 받침 높이별 도달 검사(§4.1) |
 
@@ -49,8 +50,8 @@
 export SIMFOUNDRY_LOGS=<데이터 루트>
 python -I extract_knife_usd.py <knife_wrist_v5b_visual.usda> $SIMFOUNDRY_LOGS/gs_synth_drive_20261211/demo_r5/knife_v5b_visual_tris.npz   # simfoundry-editor 환경
 cd $SIMFOUNDRY_LOGS/render_gs_food_2026-12/proto_r1
-python -I <저장소>/scripts/cutting/gs_food/kitchen_demo/demo_k1207_r5.py --ep 0 --ticks 90 --out /tmp/k1207_test
-PY=python FF=ffmpeg CPUS=0,1 <저장소>/scripts/cutting/gs_food/kitchen_demo/run_all_r5.sh <출력 폴더>
+python -I <저장소>/scripts/cutting/gs_food/kitchen_demo/demo_k1207_r6.py --ep 0 --ticks 90 --out /tmp/k1207_test
+PY=python FF=ffmpeg CPUS=0,1 <저장소>/scripts/cutting/gs_food/kitchen_demo/run_all_r6.sh <출력 폴더>
 ```
 
 **필요한 입력은 저장소에 없습니다.** 모두 `$SIMFOUNDRY_LOGS` 아래에서 읽습니다.
@@ -73,7 +74,8 @@ PY=python FF=ffmpeg CPUS=0,1 <저장소>/scripts/cutting/gs_food/kitchen_demo/ru
 | 팔 FK가 맞는가 | 손 = `Gripper_Base_v1_1` × 고정 오프셋 (1.6, 88.5, −0.2) mm. 오프셋의 틱별 차이는 0.003 mm, 0.0013°입니다. 이 손에 놓은 칼이 재생 기록 `knife_world`와 130틱 모두 0.0 mm로 같습니다 |
 | 칼 자세가 맞는가 | 칼 링크 = MPM 칼 좌표 × x축 −80 mm(half_length). 시뮬 손목 카메라에서 칼 표본이 시뮬 화면의 칼 위에 겹칩니다(틱 40, 70, 100). 아래 그림 |
 | 판을 바꿔도 같은가 | r4 `--ep 0`이 r3와 픽셀까지 같습니다(틱 80, 세 시점) |
-| 저장소 사본이 같은가 | 경로만 바꾼 이 사본이 로컬 r5와 픽셀까지 같습니다(에피소드 3, 틱 90, 세 시점) |
+| 저장소 사본이 같은가 | 경로만 바꾼 이 사본이 로컬 r6와 픽셀까지 같습니다(에피소드 1, 틱 60, 세 시점) |
+| 껍질이 음식 위에 있는가 | 껍질 원판 12,103개에서 가장 가까운 휴지 입자까지의 거리(중앙값/최대). 에피소드 0: 1.29/2.33 mm. 에피소드 1–4에 fit을 그대로 쓰면 최대 12.7–19.2 mm로 어긋나고, r6처럼 옮기면 다섯 에피소드 모두 1.29/2.33 mm입니다 |
 | 컷 시점이 맞는가 | 다섯 에피소드 모두 재생과 원래 에피소드의 틱별 컷 수가 같습니다 |
 
 ![양성 대조: 칼 표본(빨강)을 시뮬의 위 카메라(왼쪽 두 열)와 손목 카메라(오른쪽 두 열)에 투영. 각 쌍에서 왼쪽이 시뮬 원본, 위부터 틱 40, 70, 100](figures/knife_overlay_sim_cameras.png)
@@ -139,7 +141,7 @@ PY=python FF=ffmpeg CPUS=0,1 <저장소>/scripts/cutting/gs_food/kitchen_demo/ru
   - 비스듬한 카메라: `oblique_K`, `oblique_T_world_cam`, `oblique_size`
   - 손목 카메라(틱별): `wrist_K`, `wrist_T_world_cam`, `wrist_tick`, `wrist_size`
 - 좌표는 k1207(팀원 로봇 받침 좌표, z 위)이고, 카메라 자세는 OpenCV 축의 camera → world입니다.
-- 필요하면 위 §2의 `run_all_r5.sh`로 다시 만들 수 있습니다. 2코어로 에피소드당 약 5분 걸립니다.
+- 필요하면 위 §2의 `run_all_r6.sh`로 다시 만들 수 있습니다. 2코어로 에피소드당 약 5분 걸립니다.
 
 ## 6. 이어서 개선할 때
 
