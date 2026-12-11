@@ -135,3 +135,86 @@ def test_regions_not_on_disk_or_of_another_resolution_are_left_out_of_the_union(
 def test_an_unknown_mode_is_refused():
     with pytest.raises(ValueError, match="ghost_union_mode"):
         ghosts_for_mode([_trace()], _three_pieces(), PROMPT_ORDER, THRESHOLD, "yes")
+
+
+# --------------------------------------------------------------------------------------
+# Off is the default, and off is the code before the union check
+# --------------------------------------------------------------------------------------
+
+REPO = __import__("pathlib").Path(__file__).resolve().parents[1]
+BASE_COMMIT = "6ec85ce"  # removal_ghosts.py before the union check
+
+
+def _base_module():
+    import subprocess
+    import types
+
+    try:
+        src = subprocess.run(["git", "show", f"{BASE_COMMIT}:simfoundry/pipeline/removal_ghosts.py"], cwd=REPO,
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError) as error:
+        pytest.skip(f"the base commit {BASE_COMMIT} is not in this clone: {error}")
+    import sys
+
+    module = types.ModuleType("removal_ghosts_base")
+    sys.modules["removal_ghosts_base"] = module  # dataclasses looks its module up there
+    exec(compile(src, "removal_ghosts_base.py", "exec"), module.__dict__)
+    return module
+
+
+def test_the_default_mode_is_off_and_a_config_without_the_key_reads_off():
+    from omegaconf import OmegaConf
+
+    main = OmegaConf.load(REPO / "scripts" / "cfg" / "real2sim_cfg.yaml")
+    assert main.s5_scene.ghost_union_mode == "off" and isinstance(main.s5_scene.ghost_union_mode, str), \
+        "quoted in the YAML: a bare off is the boolean False"
+    others = [p for p in (REPO / "scripts" / "cfg").glob("*.yaml") if p.name != "real2sim_cfg.yaml"]
+    with_s5 = [p for p in others if "s5_scene" in OmegaConf.load(p)]
+    assert with_s5, "the task configs carry their own s5_scene"
+    for p in with_s5:
+        cfg = OmegaConf.load(p)
+        OmegaConf.set_struct(cfg, True)
+        assert cfg.s5_scene.get("ghost_union_mode", "off") == "off", p.name  # 5_decompose_scene.py reads it this way
+
+
+def test_off_gives_the_base_codes_ghosts_and_skip_records_byte_for_byte():
+    base = _base_module()
+    rng = np.random.default_rng(0)
+    cases = 0
+    for trial in range(60):
+        regions_new, regions_old = [], []
+        if trial % 2 == 0:  # the three pieces first: _trace() is then a union ghost that off must not see
+            for r in _three_pieces():
+                regions_new.append(r)
+                regions_old.append(base.RemovedRegion(iteration=r.iteration, origin_iter=r.origin_iter, region=r.region.copy(),
+                                                      prompt_types_tried=list(r.prompt_types_tried)))
+        for it in range(len(regions_new) + 5, len(regions_new) + 5 + int(rng.integers(1, 6))):
+            y, x = int(rng.integers(0, H - 30)), int(rng.integers(0, W - 30))
+            m = _box(y, y + int(rng.integers(8, 30)), x, x + int(rng.integers(8, 30)))
+            tried = list(rng.choice(PROMPT_ORDER, size=int(rng.integers(1, 3)), replace=False))
+            regions_new.append(RemovedRegion(iteration=it, origin_iter=it, region=grow_region(m), prompt_types_tried=tried))
+            regions_old.append(base.RemovedRegion(iteration=it, origin_iter=it, region=grow_region(m), prompt_types_tried=tried))
+        masks = []
+        for k in range(4):
+            if k == 0 and regions_new:  # one mask inside a region: a single-region ghost
+                r = regions_new[int(rng.integers(0, len(regions_new)))].region
+                ys, xs = np.nonzero(r)
+                masks.append(_box(ys.min() + 6, ys.max() - 5, xs.min() + 6, xs.max() - 5))
+            else:
+                y, x = int(rng.integers(0, H - 40)), int(rng.integers(0, W - 40))
+                masks.append(_box(y, y + int(rng.integers(5, 40)), x, x + int(rng.integers(5, 40))))
+        masks.append(_trace())  # a union ghost whenever the three pieces happen to be there; never one for off
+        phrases = [f"p{k}" for k in range(len(masks))]
+        new, _ = ghosts_for_mode(masks, regions_new, PROMPT_ORDER, THRESHOLD, "off")
+        old = base.find_ghosts(masks, regions_old, prompt_order=PROMPT_ORDER, threshold=THRESHOLD)
+        rec_new = [{"phrase": phrases[g.index], "reason": GHOST_SKIP_REASON, "ghost_of_iter": g.origin_iter,
+                    "overlap": g.overlap, **ghost_record_extra(g)} for g in new]
+        rec_old = [{"phrase": phrases[g.index], "reason": base.GHOST_SKIP_REASON, "ghost_of_iter": g.origin_iter,
+                    "overlap": g.overlap} for g in old]  # the base's record, as 5_decompose_scene.py at 6ec85ce builds it
+        assert json.dumps(rec_new) == json.dumps(rec_old), trial
+        assert [(g.index, g.origin_iter, g.overlap, g.untried_prompt_types) for g in new] == \
+               [(g.index, g.origin_iter, g.overlap, g.untried_prompt_types) for g in old]
+        cases += len(old)
+    assert cases > 30, "the trials did make ghosts"
+    assert ghosts_for_mode([_trace()], _three_pieces(), PROMPT_ORDER, THRESHOLD, "on")[1], \
+        "the case the even trials carry is a union ghost for on: off is tested on one"
