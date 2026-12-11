@@ -1,0 +1,63 @@
+{
+ "tag": "ctrl",
+ "run": "lidar_kitchen_f20293_da3_r1",
+ "name": "iter_3",
+ "category": "cucumber",
+ "kind": "cucumber",
+ "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/lidar_kitchen_f20293_da3_r1/s11_sim/objects/cucumber/zmpypm/urdf/shape/visual/cucumber_zmpypm_link_textured_mesh.obj",
+ "piece": {
+  "axis": [
+   0.9998426514302402,
+   0.01411073517663897,
+   -0.01074986203269331
+  ],
+  "extent_along_axis_m": 0.23464692267091442,
+  "cut": true,
+  "plane_origin": [
+   0.0556539015192909,
+   0.0037895470530995793,
+   -0.004151147379580406
+  ],
+  "watertight": true,
+  "volume_m3": 6.57107430984556e-05,
+  "extents_m": [
+   0.060374477144957014,
+   0.0422853,
+   0.04366950942690297
+  ],
+  "area_m2": 0.008742003174946038,
+  "trimesh": "5.1.1"
+ },
+ "n_disc": 12360,
+ "n_disc_sampled": 24283,
+ "n_particles": 8327,
+ "n_small_full": 66616,
+ "n_small_band": 40729,
+ "floor": {
+  "k": 2.0,
+  "depth_m": 0.0011,
+  "n_moved": 10009,
+  "n_outside": 2210,
+  "frac_moved": 0.2457
+ },
+ "img": 129,
+ "f_px": 456.87499999999994,
+ "dist_m": 0.2515603322535753,
+ "L_m": 0.06037447974085808,
+ "px_mm_centre": 0.5506108503498229,
+ "hit_px": 230439,
+ "skin_px": 186301,
+ "skin_px_holdout": [
+  6381,
+  7432,
+  7727,
+  7652
+ ],
+ "dmax_m": 0.02048935471881842,
+ "build_s": 8.4,
+ "band_check": {
+  "mean_abs": 4.59425245935563e-06,
+  "max_abs": 0.0020122528076171875,
+  "pass": true
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "tag": "zucchini",
+ "run": "yt_zucchini_mBRy2DZCz_o_t10p5_v4sup_r1",
+ "name": "iter_2",
+ "category": "zucchini",
+ "kind": "zucchini",
+ "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_zucchini_mBRy2DZCz_o_t10p5_v4sup_r1/s11_sim/objects/zucchini/ekwnra/urdf/shape/visual/zucchini_ekwnra_link_textured_mesh.obj",
+ "piece": {
+  "axis": [
+   0.9963105099312802,
+   -0.008779286007332146,
+   0.0853714937064743
+  ],
+  "extent_along_axis_m": 0.48568279893062904,
+  "cut": true,
+  "plane_origin": [
+   0.18300422216540602,
+   0.002373187897489001,
+   -0.00326810196524804
+  ],
+  "watertight": true,
+  "volume_m3": 0.0015400847366073514,
+  "extents_m": [
+   0.06183819461345183,
+   0.19182743000000002,
+   0.2017450669071241
+  ],
+  "area_m2": 0.0900213169869427,
+  "trimesh": "5.1.1"
+ },
+ "n_disc": 102588,
+ "n_disc_sampled": 250059,
+ "n_particles": 192605,
+ "n_small_full": 1540840,
+ "n_small_band": 496233,
+ "floor": {
+  "k": 2.0,
+  "depth_m": 0.0011,
+  "n_moved": 98254,
+  "n_outside": 22785,
+  "frac_moved": 0.198
+ },
+ "img": 384,
+ "f_px": 1360.0,
+ "dist_m": 0.8406044294436773,
+ "L_m": 0.20174506306648254,
+ "px_mm_centre": 0.6180914922379981,
+ "hit_px": 1990585,
+ "skin_px": 1341591,
+ "skin_px_holdout": [
+  29039,
+  30233,
+  43600,
+  59237
+ ],
+ "dmax_m": 0.05508713747310075,
+ "build_s": 213.1
+}

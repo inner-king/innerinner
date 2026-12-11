@@ -1,0 +1,848 @@
+{
+ "rule": "GATES_multiveg_skin_r1_ko.md c8a7765b",
+ "food_keys": [
+  "carrot",
+  "cucumber",
+  "garlic",
+  "luncheon",
+  "onion",
+  "potato",
+  "tofu",
+  "zucchini"
+ ],
+ "candidates": [
+  {
+   "run": "lidar_kitchen_f20293_da3_r1",
+   "name": "iter_2",
+   "category": "onion",
+   "model": "iuuusx",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/lidar_kitchen_f20293_da3_r1/s11_sim/objects/onion/iuuusx/urdf/shape/visual/onion_iuuusx_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0519,
+    0.0851,
+    0.0852
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.00019521058810570253,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "onion",
+   "kinds_matched": [
+    "onion"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "lidar_kitchen_f20293_da3_r1",
+   "name": "iter_3",
+   "category": "cucumber",
+   "model": "zmpypm",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/lidar_kitchen_f20293_da3_r1/s11_sim/objects/cucumber/zmpypm/urdf/shape/visual/cucumber_zmpypm_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.0481,
+    0.0513,
+    0.2346
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.00028265246048592613,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "cucumber",
+   "kinds_matched": [
+    "cucumber"
+   ],
+   "control": true,
+   "pass": true
+  },
+  {
+   "run": "lidar_kitchen_f20293_da3_r1",
+   "name": "iter_5",
+   "category": "tofu_block",
+   "model": "khccbh",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/lidar_kitchen_f20293_da3_r1/s11_sim/objects/tofu_block/khccbh/urdf/shape/visual/tofu_block_khccbh_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0132,
+    0.0873,
+    0.0997
+   ],
+   "Q3": false,
+   "watertight": true,
+   "volume_m3": 9.434629660600264e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "tofu",
+   "kinds_matched": [
+    "tofu"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_0",
+   "category": "carrot_slices",
+   "model": "hvqtdu",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot_slices/hvqtdu/urdf/shape/visual/carrot_slices_hvqtdu_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.0156,
+    0.0837,
+    0.0856
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 6.616671113775374e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": true
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_10",
+   "category": "cucumber",
+   "model": "uiasim",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/cucumber/uiasim/urdf/shape/visual/cucumber_uiasim_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.024,
+    0.0364,
+    0.0395
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 6.293532409195271e-06,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "cucumber",
+   "kinds_matched": [
+    "cucumber"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_11",
+   "category": "carrot",
+   "model": "hzxmng",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/hzxmng/urdf/shape/visual/carrot_hzxmng_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0164,
+    0.0697,
+    0.0854
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 5.230033570114979e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_14",
+   "category": "carrot",
+   "model": "yngyhs",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/yngyhs/urdf/shape/visual/carrot_yngyhs_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0171,
+    0.0232,
+    0.0919
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 2.0769260022790443e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_15",
+   "category": "carrot",
+   "model": "phphfu",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/phphfu/urdf/shape/visual/carrot_phphfu_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0234,
+    0.0669,
+    0.0675
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 3.1827357182878664e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_20",
+   "category": "carrot",
+   "model": "frrwuj",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/frrwuj/urdf/shape/visual/carrot_frrwuj_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0271,
+    0.0657,
+    0.0696
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 3.9670637364560894e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_22",
+   "category": "carrot",
+   "model": "ohivzu",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/ohivzu/urdf/shape/visual/carrot_ohivzu_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.0646,
+    0.0774,
+    0.0871
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.0001254003873908854,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": true
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_23",
+   "category": "cucumber",
+   "model": "xisxrc",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/cucumber/xisxrc/urdf/shape/visual/cucumber_xisxrc_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0441,
+    0.0657,
+    0.0772
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 7.551449066324016e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "cucumber",
+   "kinds_matched": [
+    "cucumber"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_24",
+   "category": "carrot",
+   "model": "lvseek",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/lvseek/urdf/shape/visual/carrot_lvseek_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.0917,
+    0.1458,
+    0.1544
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 1.73709942138322e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": true
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_25",
+   "category": "carrot",
+   "model": "lwwrqi",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/lwwrqi/urdf/shape/visual/carrot_lwwrqi_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0287,
+    0.0436,
+    0.2641
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 4.238301890363301e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_26",
+   "category": "carrot",
+   "model": "kfiinn",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/kfiinn/urdf/shape/visual/carrot_kfiinn_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint",
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0576,
+    0.0642,
+    0.3046
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.0005798241760577049,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_27",
+   "category": "carrot",
+   "model": "djqzpj",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/djqzpj/urdf/shape/visual/carrot_djqzpj_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0115,
+    0.0897,
+    0.0898
+   ],
+   "Q3": false,
+   "watertight": true,
+   "volume_m3": 5.7767020980077557e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_28",
+   "category": "carrot",
+   "model": "kvtplm",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/kvtplm/urdf/shape/visual/carrot_kvtplm_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint",
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0573,
+    0.0623,
+    0.3995
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.0006474614376843461,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_30",
+   "category": "carrot",
+   "model": "mfknkm",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/mfknkm/urdf/shape/visual/carrot_mfknkm_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint",
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0106,
+    0.0697,
+    0.0771
+   ],
+   "Q3": false,
+   "watertight": true,
+   "volume_m3": 2.5101287875605328e-05,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_7",
+   "category": "carrot",
+   "model": "gnjhjn",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/gnjhjn/urdf/shape/visual/carrot_gnjhjn_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.0058,
+    0.0319,
+    0.0446
+   ],
+   "Q3": false,
+   "watertight": true,
+   "volume_m3": 2.061688150720172e-06,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_8",
+   "category": "carrot",
+   "model": "lrirvc",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/lrirvc/urdf/shape/visual/carrot_lrirvc_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.0876,
+    0.0919,
+    0.1071
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 8.743104651054386e-06,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "carrot",
+   "kinds_matched": [
+    "carrot"
+   ],
+   "control": false,
+   "pass": true
+  },
+  {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_9",
+   "category": "cucumber",
+   "model": "vrdutg",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/cucumber/vrdutg/urdf/shape/visual/cucumber_vrdutg_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0232,
+    0.0266,
+    0.0428
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 1.095189978264575e-05,
+   "Q4": true,
+   "n_faces": 39999,
+   "kind": "cucumber",
+   "kinds_matched": [
+    "cucumber"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_cucumber_6H-0zH5D2tk_r1",
+   "name": "iter_0",
+   "category": "cucumber",
+   "model": "kxvmnl",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_cucumber_6H-0zH5D2tk_r1/s11_sim/objects/cucumber/kxvmnl/urdf/shape/visual/cucumber_kxvmnl_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0637,
+    0.1195,
+    0.3742
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.0007031089447922662,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "cucumber",
+   "kinds_matched": [
+    "cucumber"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_cucumber_6H-0zH5D2tk_r1",
+   "name": "iter_1",
+   "category": "cucumber",
+   "model": "ifyjqw",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_cucumber_6H-0zH5D2tk_r1/s11_sim/objects/cucumber/ifyjqw/urdf/shape/visual/cucumber_ifyjqw_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0418,
+    0.0809,
+    0.3955
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.00034435558382151546,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "cucumber",
+   "kinds_matched": [
+    "cucumber"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_cucumber_6H-0zH5D2tk_r1",
+   "name": "iter_2",
+   "category": "cucumber",
+   "model": "oxhwnr",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_cucumber_6H-0zH5D2tk_r1/s11_sim/objects/cucumber/oxhwnr/urdf/shape/visual/cucumber_oxhwnr_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0439,
+    0.0666,
+    0.4024
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.0001666560252057102,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "cucumber",
+   "kinds_matched": [
+    "cucumber"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_onion_gvaenBbzkwk_t4p5_r1",
+   "name": "iter_0",
+   "category": "red_onion",
+   "model": "feongm",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_onion_gvaenBbzkwk_t4p5_r1/s11_sim/objects/red_onion/feongm/urdf/shape/visual/red_onion_feongm_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "height"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0813,
+    0.1267,
+    0.1362
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.0008324695234996859,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "onion",
+   "kinds_matched": [
+    "onion"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_tofu_3RJpRrW1_-M_t10p5_r1",
+   "name": "iter_4",
+   "category": "white_tofu_block",
+   "model": "zprfpo",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_tofu_3RJpRrW1_-M_t10p5_r1/s11_sim/objects/white_tofu_block/zprfpo/urdf/shape/visual/white_tofu_block_zprfpo_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.0587,
+    0.1029,
+    0.1639
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.0008328616145539463,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "tofu",
+   "kinds_matched": [
+    "tofu"
+   ],
+   "control": false,
+   "pass": true
+  },
+  {
+   "run": "yt_tofu_3RJpRrW1_-M_t10p5_r1",
+   "name": "iter_5",
+   "category": "white_tofu_block",
+   "model": "wmqvgn",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_tofu_3RJpRrW1_-M_t10p5_r1/s11_sim/objects/white_tofu_block/wmqvgn/urdf/shape/visual/white_tofu_block_wmqvgn_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [
+    "footprint"
+   ],
+   "Q2": false,
+   "extents_m": [
+    0.0529,
+    0.0993,
+    0.1613
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.0007109803154170804,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "tofu",
+   "kinds_matched": [
+    "tofu"
+   ],
+   "control": false,
+   "pass": false
+  },
+  {
+   "run": "yt_zucchini_kgoCium_ONE_t19p5_r1",
+   "name": "iter_1",
+   "category": "green_zucchini",
+   "model": "uzssqd",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_zucchini_kgoCium_ONE_t19p5_r1/s11_sim/objects/green_zucchini/uzssqd/urdf/shape/visual/green_zucchini_uzssqd_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.1013,
+    0.1077,
+    0.4265
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.002497679852513614,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "zucchini",
+   "kinds_matched": [
+    "zucchini"
+   ],
+   "control": false,
+   "pass": true
+  },
+  {
+   "run": "yt_zucchini_mBRy2DZCz_o_t10p5_v4sup_r1",
+   "name": "iter_2",
+   "category": "zucchini",
+   "model": "ekwnra",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_zucchini_mBRy2DZCz_o_t10p5_v4sup_r1/s11_sim/objects/zucchini/ekwnra/urdf/shape/visual/zucchini_ekwnra_link_textured_mesh.obj",
+   "Q1": true,
+   "size_check_warnings": [],
+   "Q2": true,
+   "extents_m": [
+    0.1918,
+    0.2021,
+    0.4786
+   ],
+   "Q3": true,
+   "watertight": true,
+   "volume_m3": 0.009121753581609467,
+   "Q4": true,
+   "n_faces": 40000,
+   "kind": "zucchini",
+   "kinds_matched": [
+    "zucchini"
+   ],
+   "control": false,
+   "pass": true
+  }
+ ],
+ "selected": {
+  "carrot": {
+   "run": "yt_carrot_AqheTkH9Bjc_r1",
+   "name": "iter_22",
+   "category": "carrot",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_carrot_AqheTkH9Bjc_r1/s11_sim/objects/carrot/ohivzu/urdf/shape/visual/carrot_ohivzu_link_textured_mesh.obj",
+   "extents_m": [
+    0.0646,
+    0.0774,
+    0.0871
+   ],
+   "volume_m3": 0.0001254003873908854
+  },
+  "tofu": {
+   "run": "yt_tofu_3RJpRrW1_-M_t10p5_r1",
+   "name": "iter_4",
+   "category": "white_tofu_block",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_tofu_3RJpRrW1_-M_t10p5_r1/s11_sim/objects/white_tofu_block/zprfpo/urdf/shape/visual/white_tofu_block_zprfpo_link_textured_mesh.obj",
+   "extents_m": [
+    0.0587,
+    0.1029,
+    0.1639
+   ],
+   "volume_m3": 0.0008328616145539463
+  },
+  "zucchini": {
+   "run": "yt_zucchini_mBRy2DZCz_o_t10p5_v4sup_r1",
+   "name": "iter_2",
+   "category": "zucchini",
+   "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_zucchini_mBRy2DZCz_o_t10p5_v4sup_r1/s11_sim/objects/zucchini/ekwnra/urdf/shape/visual/zucchini_ekwnra_link_textured_mesh.obj",
+   "extents_m": [
+    0.1918,
+    0.2021,
+    0.4786
+   ],
+   "volume_m3": 0.009121753581609467
+  }
+ },
+ "control": {
+  "run": "lidar_kitchen_f20293_da3_r1",
+  "name": "iter_3",
+  "category": "cucumber",
+  "model": "zmpypm",
+  "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/lidar_kitchen_f20293_da3_r1/s11_sim/objects/cucumber/zmpypm/urdf/shape/visual/cucumber_zmpypm_link_textured_mesh.obj",
+  "Q1": true,
+  "size_check_warnings": [],
+  "Q2": true,
+  "extents_m": [
+   0.0481,
+   0.0513,
+   0.2346
+  ],
+  "Q3": true,
+  "watertight": true,
+  "volume_m3": 0.00028265246048592613,
+  "Q4": true,
+  "n_faces": 40000,
+  "kind": "cucumber",
+  "kinds_matched": [
+   "cucumber"
+  ],
+  "control": true,
+  "pass": true
+ }
+}

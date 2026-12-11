@@ -1,0 +1,58 @@
+{
+ "tag": "tofu",
+ "run": "yt_tofu_3RJpRrW1_-M_t10p5_r1",
+ "name": "iter_4",
+ "category": "white_tofu_block",
+ "kind": "tofu",
+ "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_tofu_3RJpRrW1_-M_t10p5_r1/s11_sim/objects/white_tofu_block/zprfpo/urdf/shape/visual/white_tofu_block_zprfpo_link_textured_mesh.obj",
+ "piece": {
+  "axis": [
+   0.029145071866164787,
+   0.9995740794653543,
+   -0.001491457980173902
+  ],
+  "extent_along_axis_m": 0.16615786485231232,
+  "cut": true,
+  "plane_origin": [
+   -0.0017688246839250156,
+   0.024204670767724833,
+   -0.0024050478002613056
+  ],
+  "watertight": true,
+  "volume_m3": 0.0002985402194206353,
+  "extents_m": [
+   0.10251311,
+   0.06027786654020999,
+   0.05550941382331006
+  ],
+  "area_m2": 0.026059134552369294,
+  "trimesh": "5.1.1"
+ },
+ "n_disc": 35207,
+ "n_disc_sampled": 72386,
+ "n_particles": 37513,
+ "n_small_full": 300104,
+ "n_small_band": 133533,
+ "floor": {
+  "k": 2.0,
+  "depth_m": 0.0011,
+  "n_moved": 28184,
+  "n_outside": 6091,
+  "frac_moved": 0.2111
+ },
+ "img": 219,
+ "f_px": 775.625,
+ "dist_m": 0.42713796719908714,
+ "L_m": 0.10251311212778091,
+ "px_mm_centre": 0.5507016498940688,
+ "hit_px": 680672,
+ "skin_px": 520964,
+ "skin_px_holdout": [
+  12315,
+  3009,
+  1711,
+  10906
+ ],
+ "dmax_m": 0.027280635358635213,
+ "build_s": 42.0
+}

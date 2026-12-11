@@ -1,0 +1,58 @@
+{
+ "tag": "onion_sup",
+ "run": "yt_onion_gvaenBbzkwk_t4p5_r1",
+ "name": "iter_0",
+ "category": "red_onion",
+ "kind": "onion",
+ "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_onion_gvaenBbzkwk_t4p5_r1/s11_sim/objects/red_onion/feongm/urdf/shape/visual/red_onion_feongm_link_textured_mesh.obj",
+ "piece": {
+  "axis": [
+   0.9879387513349182,
+   -0.15030224982731732,
+   0.03723247651781911
+  ],
+  "extent_along_axis_m": 0.13794234040813183,
+  "cut": true,
+  "plane_origin": [
+   0.008283237665774823,
+   -0.0033911758622502666,
+   -0.010914543289567601
+  ],
+  "watertight": true,
+  "volume_m3": 0.0003330113813183209,
+  "extents_m": [
+   0.06788012609519481,
+   0.12294504897012429,
+   0.08027452655327791
+  ],
+  "area_m2": 0.028466071726322345,
+  "trimesh": "5.1.1"
+ },
+ "n_disc": 34069,
+ "n_disc_sampled": 79072,
+ "n_particles": 41829,
+ "n_small_full": 334632,
+ "n_small_band": 145970,
+ "floor": {
+  "k": 2.0,
+  "depth_m": 0.0011,
+  "n_moved": 31296,
+  "n_outside": 6587,
+  "frac_moved": 0.2144
+ },
+ "img": 262,
+ "f_px": 927.9166666666667,
+ "dist_m": 0.512271032979091,
+ "L_m": 0.12294504791498184,
+ "px_mm_centre": 0.552065774202882,
+ "hit_px": 752785,
+ "skin_px": 514676,
+ "skin_px_holdout": [
+  14268,
+  17078,
+  18713,
+  22830
+ ],
+ "dmax_m": 0.039198642082841226,
+ "build_s": 65.1
+}

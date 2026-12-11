@@ -153,6 +153,7 @@ Pipeline B와 C 사이에서 사람이 editor로 pipeline이 틀린 부분을 �
 - 시연 데이터셋(Hugging Face): [hanbin5/innerking-sim-cutting-demos](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos)
 - 학습한 정책 체크포인트(Hugging Face): [hanbin5/innerking-sim-cutting-policies](https://huggingface.co/hanbin5/innerking-sim-cutting-policies)
 - 실험마다 결과 숫자와 데이터 · 체크포인트 · 영상 링크: [docs/RESULTS.md](docs/RESULTS.md)
+- 과제 D 껍질 렌더러를 여러 야채에 적용한 실험의 복원 장면 · 메시 · 입력 데이터(Hugging Face): [veg_recon_multiveg_20261211](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos/tree/main/veg_recon_multiveg_20261211)
 
 ## Reproduction Status
 
