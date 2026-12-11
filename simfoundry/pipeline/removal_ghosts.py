@@ -27,6 +27,15 @@ that removal has since repainted. In the induction cooktop run the pot had stood
 after its removal SAM3 segmented the whole empty cooktop from it, and stage 5 removed the cooktop
 as a new object. :func:`point_in_removed_regions` finds such a point, one inside a region that a
 removal made at or after the iteration which gave the point, so stage 5 does not fall back to it.
+
+A leftover can also straddle several removals: a pile of cut pieces removed one by one leaves a
+trace that no single region holds at the threshold but all of them together do (yt_carrot,
+iteration 22). :func:`find_union_ghosts` tests the union of the earlier regions for the masks no
+single region holds, under ``ghost_union_mode``: ``off`` (not tested), ``record`` (tested and
+recorded, nothing removed) or ``on`` (treated as ghosts). The single-region argument above does not
+carry over to the union: a real object hidden behind several removed objects can lie inside their
+union once it is revealed. That risk is measured before ``on`` is used
+(the pre-registered criteria document, md5 4a281fcd).
 """
 
 from __future__ import annotations
@@ -58,6 +67,9 @@ REGION_GROWTH_ITERATIONS = 5
 
 _RECORD_NAME = re.compile(r"iter_(\d+)\.json")
 
+# s5_scene.ghost_union_mode values (find_union_ghosts); a config without the key is "off".
+GHOST_UNION_MODES = ("off", "record", "on")
+
 
 @dataclass
 class RemovedRegion:
@@ -77,8 +89,14 @@ class Ghost:
 
     index: int  # position among the masks passed to find_ghosts
     origin_iter: int
-    overlap: float  # fraction of the mask inside the removed region
+    overlap: float  # fraction of the mask inside the removed region (the union's for a union ghost)
     untried_prompt_types: list
+    # A union ghost (find_union_ghosts): held by the union of earlier regions, not by one. Its
+    # origin_iter is the single region holding most of it; union_iters are every removal whose
+    # region holds part of it.
+    union: bool = False
+    union_iters: list = field(default_factory=list)
+    best_single_overlap: Optional[float] = None
 
 
 def grow_region(mask: np.ndarray) -> np.ndarray:
@@ -111,6 +129,36 @@ def find_ghost_origin(mask, removed_regions: Sequence[RemovedRegion], threshold:
     return match
 
 
+def find_union_origin(mask, removed_regions: Sequence[RemovedRegion], threshold: float):
+    """For a mask no single region holds: ``(origin_iter, overlap, union_iters, best_single)`` when the
+    union of the regions holds it at ``threshold``, else None.
+
+    ``origin_iter`` is that of the region holding most of the mask (the latest on a tie), so that a
+    retried removal reads the prompt types of the object that left most of the trace. ``union_iters``
+    are the iterations of the regions holding any of its pixels; ``best_single`` is that region's
+    coverage. ``removed_regions`` must be in iteration order.
+    """
+    union = np.zeros(mask.shape, dtype=bool)
+    best = None
+    iters = []
+    for removed in removed_regions:
+        if removed.region is None or removed.region.shape != mask.shape:
+            continue
+        overlap = mask_coverage(mask, removed.region)
+        if overlap <= 0.0:
+            continue
+        union |= removed.region
+        iters.append(removed.iteration)
+        if best is None or overlap >= best[1]:
+            best = (removed.origin_iter, overlap)
+    if best is None:
+        return None
+    overlap = mask_coverage(mask, union)
+    if overlap < threshold:
+        return None
+    return best[0], overlap, iters, best[1]
+
+
 def prompt_types_tried(removed_regions: Sequence[RemovedRegion], origin_iter: int) -> list:
     """Prompt types already tried on the object of ``origin_iter`` and on its ghosts."""
     tried = []
@@ -132,6 +180,52 @@ def find_ghosts(masks, removed_regions: Sequence[RemovedRegion], prompt_order, t
         untried = [t for t in prompt_order if t not in tried]
         ghosts.append(Ghost(index=index, origin_iter=origin_iter, overlap=overlap, untried_prompt_types=untried))
     return ghosts
+
+
+def find_union_ghosts(masks, removed_regions: Sequence[RemovedRegion], prompt_order, threshold: float,
+                      skip=()) -> list:
+    """The masks that no single earlier region holds but their union does (``union=True`` ghosts).
+
+    ``skip`` are indices already found by :func:`find_ghosts`. A mask one region holds is never a
+    union ghost, so with ``skip`` from find_ghosts the two lists do not share an index.
+    """
+    ghosts = []
+    for index, mask in enumerate(masks):
+        if index in skip or find_ghost_origin(mask, removed_regions, threshold) is not None:
+            continue
+        match = find_union_origin(mask, removed_regions, threshold)
+        if match is None:
+            continue
+        origin_iter, overlap, iters, best_single = match
+        tried = prompt_types_tried(removed_regions, origin_iter)
+        untried = [t for t in prompt_order if t not in tried]
+        ghosts.append(Ghost(index=index, origin_iter=origin_iter, overlap=overlap, untried_prompt_types=untried,
+                            union=True, union_iters=iters, best_single_overlap=best_single))
+    return ghosts
+
+
+def ghosts_for_mode(masks, removed_regions: Sequence[RemovedRegion], prompt_order, threshold: float, mode: str):
+    """``(ghosts, union_ghosts)``: the ghosts stage 5 acts on, and the union ghosts found.
+
+    ``off`` does not look for union ghosts; ``record`` finds them and leaves ``ghosts`` exactly what
+    ``off`` gives; ``on`` adds them to ``ghosts`` in mask order.
+    """
+    if mode not in GHOST_UNION_MODES:
+        raise ValueError(f"ghost_union_mode must be one of {GHOST_UNION_MODES}, got {mode!r}")
+    ghosts = find_ghosts(masks, removed_regions, prompt_order=prompt_order, threshold=threshold)
+    if mode == "off":
+        return ghosts, []
+    union_ghosts = find_union_ghosts(masks, removed_regions, prompt_order, threshold, skip={g.index for g in ghosts})
+    if mode == "on":
+        ghosts = sorted(ghosts + union_ghosts, key=lambda g: g.index)
+    return ghosts, union_ghosts
+
+
+def ghost_record_extra(ghost: Ghost) -> dict:
+    """The keys a union ghost adds to a skip record (none for a single-region ghost)."""
+    if not ghost.union:
+        return {}
+    return {"union": True, "union_iters": list(ghost.union_iters), "best_single_overlap": ghost.best_single_overlap}
 
 
 def point_in_removed_regions(point_xy, removed_regions: Sequence[RemovedRegion], frame_shape,

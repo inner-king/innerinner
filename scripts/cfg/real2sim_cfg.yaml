@@ -161,6 +161,7 @@ s5_scene:     # env: simfoundry
   z_prune_threshold_proportion: 0.1
   overlap_threshold_proportion: 0.9
   duplicate_mask_intersect_area_threshold: 0.95
+  ghost_union_mode: "off"                         # removal ghosts straddling several removed regions (removal_ghosts.find_union_ghosts): off | record (ghost_union/ only) | on
   min_valid_pixel_prop: 0.10
   update_categories_period: 3
   merge_output_images: true

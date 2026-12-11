@@ -49,8 +49,8 @@ from simfoundry.utils.python_utils import assert_valid_key
 from simfoundry.pipeline.stage_utils import StageResult, bootstrap_hydra_workdir, finalize_stage
 from simfoundry.pipeline.frame_selection import resolve_img_idx
 from simfoundry.pipeline.support_graph import support_levels
-from simfoundry.pipeline.removal_ghosts import GHOST_SKIP_REASON, RemovedRegion, find_ghosts, grow_region, \
-    load_removed_regions, point_in_removed_regions
+from simfoundry.pipeline.removal_ghosts import GHOST_SKIP_REASON, GHOST_UNION_MODES, RemovedRegion, ghost_record_extra, \
+    ghosts_for_mode, grow_region, load_removed_regions, point_in_removed_regions
 from simfoundry.pipeline.crop_source import (
     MARGIN_FRACTION, MARGIN_FRACTION_FOCUS, CropParams, OriginalPool, composite_cutout, crop_like_5a, match_iteration_mask,
     object_record, occluded_by, original_instance_record, originals_record, pack_originals, rescue_plan,
@@ -638,6 +638,25 @@ def write_skipped_iteration(out_dir: str, record: dict) -> None:
         json.dump(record, f, indent=4)
 
 
+def write_ghost_union_record(out_dir: str, pending) -> None:
+    """Publish ghost_union/iter_N.json and iter_N.npy (the candidates' masks, stacked) for the masks
+    that only the union of earlier removal regions holds (removal_ghosts.find_union_ghosts).
+
+    ``pending`` is ``(record, masks)`` taken at detection, before ``on`` drops the ghosts from the
+    lists, or None. Written after the iteration's old data is deleted, which includes this folder.
+    """
+    if pending is None:
+        return
+    record, masks = pending
+    dir_path = os.path.join(out_dir, "ghost_union")
+    os.makedirs(dir_path, exist_ok=True)
+    with atomic_output_path(os.path.join(dir_path, f"iter_{record['iteration']}.npy")) as tmp_fpath:
+        with open(tmp_fpath, "wb") as f:
+            np.save(f, np.stack(masks).astype(bool))
+    with atomic_output_path(os.path.join(dir_path, f"iter_{record['iteration']}.json")) as tmp_fpath, open(tmp_fpath, "w+") as f:
+        json.dump(record, f, indent=4)
+
+
 def delete_iteration_data(out_dir: str, start_iter: int, end_iter: int = None):
     """
     Delete iteration data for specified iterations.
@@ -652,7 +671,7 @@ def delete_iteration_data(out_dir: str, start_iter: int, end_iter: int = None):
         "masked_object", "masked_object_focus", "masked_object_background",
         "detected_phrases", "removal_mask", "removal_mask_resized",
         "pre_object_removal", "post_object_removal", "metric_depth", "obj_cat_list",
-        "skipped_iterations", "object_mask",
+        "skipped_iterations", "object_mask", "ghost_union",
     ]
     
     # Find all iteration files if end_iter not specified
@@ -1388,6 +1407,12 @@ def main(cfg):
     # within-detection duplicate threshold. Read back from disk so that a resumed run knows
     # which prompt types each object has already had.
     ghost_overlap_threshold = cfg.s5_scene.duplicate_mask_intersect_area_threshold
+    # A leftover straddling several removals (find_union_ghosts): "off" does not look, "record"
+    # writes ghost_union/ and changes nothing else, "on" treats it as a ghost. A config without
+    # the key is "off".
+    ghost_union_mode = cfg.s5_scene.get("ghost_union_mode", "off")
+    if ghost_union_mode not in GHOST_UNION_MODES:
+        raise ValueError(f"s5_scene.ghost_union_mode must be one of {GHOST_UNION_MODES}, got {ghost_union_mode!r}")
     removed_regions = load_removed_regions(
         out_dir, before_iter=current_iteration, default_prompt_type=obj_removal_prompt_order[0],
     )
@@ -1902,11 +1927,30 @@ def main(cfg):
         # whatever that rested on. A ghost with no type left is dropped. An iteration that 5b
         # feedback pinned to a category or a point is taken as the reviewer gave it.
         ghosts = []
+        union_ghosts = []
         if current_iteration not in category_overrides and current_iteration not in point_prompts:
-            ghosts = find_ghosts(
+            ghosts, union_ghosts = ghosts_for_mode(
                 pruned_masks, removed_regions,
-                prompt_order=obj_removal_prompt_order, threshold=ghost_overlap_threshold,
+                prompt_order=obj_removal_prompt_order, threshold=ghost_overlap_threshold, mode=ghost_union_mode,
             )
+        union_pending = None
+        if union_ghosts:
+            for ghost in union_ghosts:
+                logger.warning(
+                    f"'{pruned_phrases[ghost.index]}' lies {ghost.overlap:.1%} inside the union of the regions "
+                    f"iterations {ghost.union_iters} removed (at most {ghost.best_single_overlap:.1%} in one): "
+                    f"a union ghost, {'removed as a ghost' if ghost_union_mode == 'on' else 'recorded only'} "
+                    f"(ghost_union_mode={ghost_union_mode})"
+                )
+            union_pending = ({
+                "iteration": current_iteration, "mode": ghost_union_mode, "threshold": ghost_overlap_threshold,
+                "candidates": [{
+                    "phrase": pruned_phrases[ghost.index], "index": ghost.index, "origin_iter": ghost.origin_iter,
+                    "overlap": ghost.overlap, "union_iters": ghost.union_iters,
+                    "best_single_overlap": ghost.best_single_overlap, "untried_prompt_types": ghost.untried_prompt_types,
+                    "box_xyxy": [float(v) for v in pruned_boxes_xyxy[ghost.index]],
+                } for ghost in union_ghosts],
+            }, [pruned_masks[ghost.index] for ghost in union_ghosts])
         for ghost in ghosts:
             logger.warning(
                 f"'{pruned_phrases[ghost.index]}' lies {ghost.overlap:.1%} inside the region iteration "
@@ -1918,7 +1962,7 @@ def main(cfg):
         if ghost_to_remove is None and ghosts:
             ghost_skipped_objects = [
                 {"phrase": pruned_phrases[ghost.index], "reason": GHOST_SKIP_REASON,
-                 "ghost_of_iter": ghost.origin_iter, "overlap": ghost.overlap}
+                 "ghost_of_iter": ghost.origin_iter, "overlap": ghost.overlap, **ghost_record_extra(ghost)}
                 for ghost in ghosts
             ]
             keep = np.ones(len(pruned_masks), dtype=bool)
@@ -1932,6 +1976,7 @@ def main(cfg):
                 if detection_iteration >= cfg.s5_scene.min_detection_iterations:
                     break
                 delete_iteration_data(out_dir, current_iteration, current_iteration)
+                write_ghost_union_record(out_dir, union_pending)
                 write_skipped_iteration(out_dir, {
                     "iteration": current_iteration,
                     "reason": "only_removal_ghosts_detected",
@@ -1946,6 +1991,7 @@ def main(cfg):
         # start_iter, or 5b feedback) can reach an index a previous run already used: clear it
         # first, so that no stale record or image ever pairs with this run's partial output.
         delete_iteration_data(out_dir, current_iteration, current_iteration)
+        write_ghost_union_record(out_dir, union_pending)
 
         pruned_phrases_unique_ids = [f"{phrase}_{i}" for i, phrase in enumerate(pruned_phrases)]
 
@@ -2267,6 +2313,7 @@ def main(cfg):
                 "ghost_of_iter": ghost_to_remove.origin_iter,
                 "ghost_phrase": obj_phrase_to_remove,
                 "ghost_overlap": ghost_to_remove.overlap,
+                **ghost_record_extra(ghost_to_remove),
                 "removed": False,
                 "removal_prompt_type": None,
                 "removal_prompt_types_tried": removal_prompt_types_tried,
@@ -2427,6 +2474,7 @@ def main(cfg):
                 "ghost_of_iter": ghost_to_remove.origin_iter,
                 "ghost_phrase": obj_phrase_to_remove,
                 "ghost_overlap": ghost_to_remove.overlap,
+                **ghost_record_extra(ghost_to_remove),
                 "removed": True,
                 "removal_prompt_type": obj_removal_prompt_type,
                 "removal_prompt_types_tried": removal_prompt_types_tried,
