@@ -117,6 +117,18 @@ PY=python FF=ffmpeg CPUS=0,1 <저장소>/scripts/cutting/gs_food/kitchen_demo/ru
 - 자르는 위치: 메시의 평평한 자른 면에서 4, 8, 12 mm예요.
 - 힘 균형 예측: 사용자가 본 두꺼운 조각(19 mm 원판, 15–21 g 반쪽)은 판정 구간에서 붙지 않습니다. 그래서 이 시험이 붙어도 그 장면이 고쳐진다는 뜻은 아닙니다.
 
+### 4.3 다른 야채 r1의 "당근" 무늬
+
+[docs/gs_food_multiveg_r1](../gs_food_multiveg_r1/README.md)의 당근 표면에 있는 소용돌이 무늬는 실제 당근에 없습니다. 복원 단계 5가 만든 흔적입니다.
+
+- 단계 5는 물체를 하나씩 지우고 그 자리를 그림 모델로 다시 칠합니다. 썬 당근 더미를 지운 자리의 흐릿한 흔적이 22번째 물체 "carrot"으로 다시 잡혔습니다.
+- 그 그림에 이미 무늬가 있었고, Hunyuan이 그것을 색과 요철로 옮겼습니다.
+- 단계 5의 흔적 검사는 이번 실행에서도 켜져 있었습니다. 같은 단계에서 토마토 흔적은 걸렀지만 이 흔적은 놓쳤습니다. 수정은 코드 리드가 맡았습니다.
+- 그래서 다른 야채 r1의 당근 숫자는 "이 자산을 잘 옮긴다"는 뜻입니다.
+- 기록: [records/CARROT_PATTERN_CHECK_ko.md](records/CARROT_PATTERN_CHECK_ko.md)
+
+![왼쪽부터 원본 프레임, 21번 지운 뒤 같은 자리, 잘라 낸 22번째 물체, Hunyuan 메시](figures/carrot_pattern_chain.png)
+
 ## 5. 데이터 (GitHub에 없음)
 
 에피소드 0–4의 프레임, `data.npz`, 영상은 약 0.4 GB라 이 브랜치에 넣지 않았습니다.
