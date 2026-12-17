@@ -59,6 +59,6 @@
 | [results/](results/) | 야채 고르기 결과, 판정 json, 야채별 묶음 기록, Colab 학습 기록. 로컬 데이터 경로는 `$SIMFOUNDRY_LOGS/`로 바꿨습니다 |
 | [figures/](figures/) | 위 그림과 정답 그림 |
 | [scripts/cutting/gs_food/multiveg/](../../scripts/cutting/gs_food/multiveg/README.md) | 고르기 → 조각 → 묶음 → 학습 → 판정 → 자르기 재생 → 2단계 판정 코드 |
-| Hugging Face [veg_recon_multiveg_20261211](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos/tree/main/veg_recon_multiveg_20261211) | 복원 장면 7개 원본(약 1.33 GB, 영상 프레임 포함), 실험에 쓴 메시 10개, 학습 묶음, 2단계 입자 기록 |
+| Hugging Face [veg_recon_multiveg_20261211](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos/tree/main/veg_recon_multiveg_20261211) | 복원 장면 원본 1개(팀이 찍은 LiDAR 부엌), 실험에 쓴 메시 10개, 학습 묶음, 2단계 입자 기록 |
 
-복원 장면 6개는 YouTube 요리 영상(AqheTkH9Bjc, 6H-0zH5D2tk, gvaenBbzkwk, 3RJpRrW1_-M, kgoCium_ONE, mBRy2DZCz_o)의 프레임에서, 하나는 팀이 직접 찍은 LiDAR 부엌 영상에서 복원했습니다. 영상의 저작권은 각 게시자에게 있고, 사용 조건은 아직 정리되지 않았습니다.
+복원 장면 6개는 YouTube 요리 영상(AqheTkH9Bjc, 6H-0zH5D2tk, gvaenBbzkwk, 3RJpRrW1_-M, kgoCium_ONE, mBRy2DZCz_o)의 프레임에서, 하나는 팀이 직접 찍은 LiDAR 부엌 영상에서 복원했습니다. 영상의 저작권은 각 게시자에게 있습니다. 사용 조건이 정리되지 않아, YouTube 장면 6개의 원본(영상 프레임 포함)은 2026-12-17에 Hugging Face에서 내렸습니다. 실험에 쓴 메시와 학습 묶음은 남아 있습니다.

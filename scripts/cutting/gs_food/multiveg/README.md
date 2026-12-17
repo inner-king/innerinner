@@ -16,6 +16,6 @@
 
 ## 필요한 것
 
-- 데이터 위치: 환경 변수 `SIMFOUNDRY_LOGS`(꼭 설정해야 합니다) 아래 `final_veg/yt/runs/Data/<장면>`. 복원 장면은 Hugging Face [veg_recon_multiveg_20261211](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos/tree/main/veg_recon_multiveg_20261211)의 `raw_scenes/`에 있습니다. 학습 묶음과 2단계 입자 기록도 같은 폴더에 있습니다.
+- 데이터 위치: 환경 변수 `SIMFOUNDRY_LOGS`(꼭 설정해야 합니다) 아래 `final_veg/yt/runs/Data/<장면>`. 복원 장면은 Hugging Face [veg_recon_multiveg_20261211](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos/tree/main/veg_recon_multiveg_20261211)의 `raw_scenes/`에 LiDAR 부엌 장면만 있습니다(YouTube 장면 6개는 영상 사용 조건 때문에 2026-12-17에 내렸고, 실험에 쓴 메시는 `meshes/`에 있습니다). 학습 묶음과 2단계 입자 기록도 같은 폴더에 있습니다.
 - 상위 폴더(`scripts/cutting/gs_food`)의 렌더러 모듈과, 그 폴더의 에피소드 입력(`ep_v2_s0/`, `particles_v2_s0_cuda.npz`, `fit/run_pkg_r3/fit_package_r3.npz`)을 씁니다. 이 입력들은 저장소에 없습니다.
 - 재질 색 표는 `simfoundry/cutting/food_albedo.py`, 칼과 팔은 `scripts/cutting/elrobot_knife.py` · `elrobot_onearm.py`입니다.
