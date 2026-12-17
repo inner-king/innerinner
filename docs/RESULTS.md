@@ -1,6 +1,6 @@
 # 실험 결과 목록
 
-실험마다 한 줄입니다. 숫자는 모두 최종 보고서 공개판 r9([FINAL_REPORT_public_ko.md](FINAL_2026-12/FINAL_REPORT_public_ko.md), md5 059eeb216e86a24501d6f2719309a5b2) 한 곳에서 옮겼고, 그 밖의 숫자는 쓰지 않았습니다. 결과가 나오면 줄을 더합니다.
+실험마다 한 줄입니다. 숫자는 모두 최종 보고서 공개판 r9([FINAL_REPORT_public_ko.md](FINAL_2026-12/FINAL_REPORT_public_ko.md), md5 86c748a09361002593f20438822bc373) 한 곳에서 옮겼고, 그 밖의 숫자는 쓰지 않았습니다. 결과가 나오면 줄을 더합니다.
 
 - 코드, 사전 등록 규칙, 결과 요약: 이 저장소(`integration`).
 - 시연 데이터셋(LeRobot): Hugging Face 데이터셋 [hanbin5/innerking-sim-cutting-demos](https://huggingface.co/datasets/hanbin5/innerking-sim-cutting-demos), 실험마다 폴더 하나. 아래 표의 폴더는 2026-12-17에 모두 있는 것을 확인했습니다.
