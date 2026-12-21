@@ -324,7 +324,7 @@ def _call(name, runs, out, monkeypatch, gap=None, knife="v4_handmade"):
 
             picked.clear()
             monkeypatch.setattr(demo_selection, "run",
-                                lambda o, r, b, trial=False, board_gap=None, when=None, knife=None: picked.append(board_gap) or print("picked"))
+                                lambda o, r, b, trial=False, board_gap=None, when=None, knife=None, quota=None: picked.append(board_gap) or print("picked"))
             index = ["--background-index", "0"]
         argv = [*flag, *index, str(out), *map(str, runs)]
     else:

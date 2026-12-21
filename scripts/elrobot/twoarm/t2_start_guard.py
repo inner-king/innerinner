@@ -20,7 +20,7 @@ from pathlib import Path
 #: The solver files of the T2 run, by path under the worktree, with the md5 each one must have (the files at the commit that carries them). A
 #: change to one of them is a change of the physics: the pin is then updated on purpose, in the same commit.
 SOLVER_PINS = {
-    "simfoundry/cutting/mpm.py": "785f468c6c6699f71116ad1192a7924a",
+    "simfoundry/cutting/mpm.py": "226db2fd722fc250bd77049c9e1421d9",
     "simfoundry/cutting/press_plate.py": "ec45c46e2c83ddcd0443ac4e89fc8ee1",
     "simfoundry/cutting/two_tool_cosim.py": "768eecc7afaa60fd1bcbd2719db6d16e",
     "simfoundry/cutting/og_two_tool_cosim.py": "8a5c199c46a6b78b37d77fa9aaeebad3",

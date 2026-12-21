@@ -278,7 +278,7 @@ def _call(name, runs, out, monkeypatch, trial=False):
     elif name == "dice_select":
         import demo_selection  # the ElRobot's picking starts after the second door: here it only says it was reached
 
-        monkeypatch.setattr(demo_selection, "run", lambda out, runs, b, trial=False, board_gap=None, when=None, knife=None: print("picked"))
+        monkeypatch.setattr(demo_selection, "run", lambda out, runs, b, trial=False, board_gap=None, when=None, knife=None, quota=None: print("picked"))
         argv = [*flag, "--background-index", "0", str(out), *map(str, runs)]
     else:  # the summaries: one label per run folder, all of one call
         argv = [*flag, *(f"r{k}={d}" for k, d in enumerate(runs))]

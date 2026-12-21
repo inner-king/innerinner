@@ -63,7 +63,7 @@ SOURCE_MAP = (
     ("smallest piece share", "scripts/cutting/tofu_policy_episodes.py", 727, "smallest = float(counts.min() / counts.sum())"),
     ("connected pieces", "scripts/cutting/tofu_policy_episodes.py", 730, '"connected_pieces": int(sim.connected_pieces()),'),
     ("ligament", "scripts/cutting/tofu_policy_episodes.py", 733, "sim.ligament_height(0, sim.positions())"),
-    ("cut frame (blade normal e_v)", "simfoundry/cutting/mpm.py", 1905, "self._cut_frames.append((o, e_u, e_v, e_w))"),
+    ("cut frame (blade normal e_v)", "simfoundry/cutting/mpm.py", 2281, "self._cut_frames.append((o, e_u, e_v, e_w))"),
     ("camera frame rule", "scripts/elrobot/twoarm/tofu_record.py", 836, "is_black, is_flat, is_occluded = mean < black_mean, std < flat_std, dark > occluded_fraction"),
     ("wall band blow", "simfoundry/cutting/two_tool_cosim.py", 432, 'self._blow("wall_band")'),
     ("background category", "simfoundry/pipeline/background_usd.py", 367, "category=BACKGROUND_CATEGORY,"),
