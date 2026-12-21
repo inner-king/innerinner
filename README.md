@@ -2,6 +2,25 @@
 
 > The default branch is `integration`: branch from it and open pull requests against it. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute and [docs/BRANCHES.md](docs/BRANCHES.md) for the branch map.
 
+## Inner-king 최종 프로젝트
+
+이 저장소는 SimFoundry를 바탕으로, iPhone 요리 영상에서 주방을 시뮬레이션으로 복원하고 입자(MPM) 기반으로 잘리는 식재료와 한 팔 로봇 ElRobot을 넣어 칼질 시연을 자동으로 만들고 정책을 학습·평가한 프로젝트입니다. 팀원은 오한빈 · 이해찬 · 현지우입니다. 결과는 모두 시뮬레이션이며 실물 로봇에서 정책을 돌리지는 않았습니다.
+
+| 무엇 | 어디 |
+|---|---|
+| 실험별 결과 숫자와 데이터·체크포인트 링크 | [docs/RESULTS.md](docs/RESULTS.md) |
+| 공개용 보고서(r9) | [docs/FINAL_2026-12/FINAL_REPORT_public_ko.md](docs/FINAL_2026-12/FINAL_REPORT_public_ko.md) |
+| 절단 물리(MPM 솔버, 칼, 식재료 물성, 재료 색) | [simfoundry/cutting/](simfoundry/cutting/) |
+| 로봇 칼질 러너, 시연 생성·선별, 정책 변환·서버·판정 | [scripts/cutting/](scripts/cutting/)(두부 러너 `tofu_policy_episodes.py`, 정책 도구 `policy/`) |
+| ElRobot 모델·자리·궤적 | [scripts/elrobot/](scripts/elrobot/), `scripts/cutting/elrobot_*.py` |
+| 식재료 11종 절단, Franka 오이 편썰기·칼 부착 실험(현지우) | [scripts/cutting/food/](scripts/cutting/food/), [scripts/cutting/adhesion_ablation/](scripts/cutting/adhesion_ablation/) |
+| 3DGS 주방에서 합성 칼질 영상 만들기(이해찬) | [scripts/cutting/gs_synth/](scripts/cutting/gs_synth/) |
+| 잘린 음식을 가우시안으로 그리기(과제 D) | [scripts/cutting/gs_food/](scripts/cutting/gs_food/) |
+| 시뮬레이션–실물 성공률 비교 등 재현 기록 | [repro/](repro/) |
+| 보고서 4장 실험의 실행 래퍼·재집계·분석(as-run 사본) | [scripts/report_runs/](scripts/report_runs/) |
+
+---
+
 SimFoundry는 real-world scene을 찍은 RGB video 한 편으로 sim-ready simulation scene을 자동으로 만들고, 이를 robot policy의 evaluation과 training에 쓰는 real-to-sim pipeline입니다. 논문은 Extraction → Generation → Augmentation의 세 stage와 Background Reconstruction으로 설명하고, 저장소는 이를 Pipeline A·B·C로 나눕니다.
 
 ## Overview
