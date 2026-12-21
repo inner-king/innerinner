@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>실제 vs 합성 · 탑 / 손목</title>
+<style>
+  :root { --bg:#f6f6f4; --fg:#1d1d1b; --mut:#6b6b66; --line:#dcdcd6; --acc:#1f5fbf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 24px 28px; background: var(--bg); color: var(--fg); font: 14px/1.5 -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  h1 { font-size: 17px; margin: 0 0 4px; font-weight: 600; }
+  .sub { color: var(--mut); margin: 0 0 14px; font-size: 13px; }
+  .bar { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .bar button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+  .bar label { color: var(--mut); }
+  .bar select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .grid { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 10px 12px; align-items: start; }
+  .colh { font-weight: 600; font-size: 13px; padding-left: 2px; }
+  .rowh { font-weight: 600; font-size: 13px; padding-top: 6px; }
+  .rowh small { display: block; font-weight: 400; color: var(--mut); font-size: 12px; }
+  figure { margin: 0; }
+  video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; display: block; }
+  figcaption { color: var(--mut); font-size: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .notes { margin-top: 16px; color: var(--mut); font-size: 12.5px; max-width: 1100px; }
+  .notes li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>실제 녹화 vs 합성 렌더 — 탑 카메라 / 손목 카메라</h1>
+<p class="sub">실제: ElRobot 두부 썰기 2026-12-08 (2개 파일, 원래 1491 s + 1902 s, 탑 · 손목 같은 시간축). 합성: 시나리오 tofu_slice4_01d (12-11 다시 녹화: 칼 가장 깊숙이 · 볼스터 바로 뒤, 로봇 조리대 끝 · 15 mm 위, MPM 19.4 s, 네이티브 Metal 렌더 · 구면 렌즈).</p>
+
+<div class="bar">
+  <button id="play">모두 재생</button>
+  <button id="restart">처음부터</button>
+  <label>실제 배속 <select id="rs"><option value="0.5">×0.5</option><option value="1" selected>×1 (칼 속도 = 합성)</option><option value="2">×2</option></select></label>
+  <label>합성 배속 <select id="ss"><option value="0.5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select></label>
+</div>
+
+<div class="grid">
+  <div></div><div class="colh">탑 카메라</div><div class="colh">손목 카메라</div>
+
+  <div class="rowh">실제<small>칼 보정 · 멈춘 시간 뺌</small></div>
+  <figure><video class="real" src="real_top.mp4" muted loop playsinline></video><figcaption class="t"></figcaption></figure>
+  <figure><video class="real" src="real_wrist.mp4" muted loop playsinline></video><figcaption class="t"></figcaption></figure>
+
+  <div class="rowh">합성<small>tofu_slice4_01d</small></div>
+  <figure><video class="synth" src="synth_top.mp4" muted loop playsinline></video><figcaption class="t"></figcaption></figure>
+  <figure><video class="synth" src="synth_wrist.mp4" muted loop playsinline></video><figcaption class="t"></figcaption></figure>
+</div>
+
+<ul class="notes">
+  <li>실제 영상: 썰기 전 칼 보정(1부 구간 0–27, 약 108 s)을 빼고, 관절 속도가 1°/s를 넘는 구간만 남김(앞뒤 0.3 s, 2 s 미만 쉼은 합침): 49 구간, 459 s → 파일 104 s, 처음 4조각이 되는 칼질(2부 1794–1814 s)에서 끝냄. 구간 목록: real_segments.json, 스크립트: make_real.sh.</li>
+  <li>속도 맞춤: 칼날 최저점 높이(관절값 FK)로 두부를 가르며 내려가는 속도를 잼. 합성 12.9 mm/s, 실제 1부 2.22 · 2부 3.26 mm/s → 실제 영상을 1부 5.8배 · 2부 4.0배로 만듦. 기본값(×1)에서 네 화면의 칼 내려가는 속도가 같음. 2부 중간에 사람이 두부를 돌려 놓는 장면(손)이 있음.</li>
+  <li>합성: 64 spp 경로 추적 + Intel OIDN, 빛 = 실제 부엌 천장등 방향, 두부 = MPM 입자 → 매 프레임 표면 메쉬. 로봇은 보이는 것만 15 mm 올림(조리대 높이 차) → 칼날도 15 mm 높게 보임.</li>
+  <li>카메라: 탑 = k1207_sfm.json top_cam (실제 사진 대비 부엌 어긋남 중앙 6 px), 손목 = calibrations/cameras.json (실제 사진 대비 17–84 px 어긋남, 로봇 ↔ 가우시안 정합 오차로 추정).</li>
+</ul>
+
+<script>
+  const V = [...document.querySelectorAll('video')];
+  const rs = document.getElementById('rs'), ss = document.getElementById('ss');
+  const rate = () => { V.forEach(v => v.playbackRate = v.classList.contains('real') ? +rs.value : +ss.value); };
+  rs.onchange = ss.onchange = rate;
+  const btn = document.getElementById('play');
+  btn.onclick = () => { const go = V.some(v => v.paused); V.forEach(v => go ? v.play() : v.pause()); btn.textContent = go ? '모두 멈춤' : '모두 재생'; };
+  document.getElementById('restart').onclick = () => V.forEach(v => { v.currentTime = 0; });
+  V.forEach(v => v.addEventListener('loadedmetadata', rate));
+  const fmt = s => (s / 60 | 0) + ':' + String((s % 60).toFixed(1)).padStart(4, '0');
+  setInterval(() => document.querySelectorAll('figure').forEach(f => {
+    const v = f.querySelector('video'), real = v.classList.contains('real');
+    const k = 1;
+    f.querySelector('.t').textContent = `${fmt(v.currentTime)} / ${fmt(v.duration || 0)} · ${real ? '원래 속도의 1부 ' + (5.8 * rs.value).toFixed(1) + '배 · 2부 ' + (4.0 * rs.value).toFixed(1) + '배' : '시뮬 ' + ss.value + '배'}`;
+  }), 200);
+</script>
+</body>
+</html>

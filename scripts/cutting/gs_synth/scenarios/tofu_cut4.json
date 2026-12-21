@@ -1,0 +1,702 @@
+{
+ "scenarios": [
+  {
+   "id": "tofu_cut4_01",
+   "name": "두부 1 · 8.4×5.0×2.8 cm · -1°",
+   "food": "tofu",
+   "model": "tofu_s0000_70a619c5.json",
+   "seed": 0,
+   "size_m": [
+    0.0838,
+    0.0498,
+    0.0282
+   ],
+   "material": {
+    "E_kPa": 24.21,
+    "Gc": 2.995,
+    "rho": 1071.6
+   },
+   "centre": [
+    0.0993,
+    0.2042
+   ],
+   "yaw_deg": -1.5,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     4408,
+     4408,
+     2938,
+     2938
+    ],
+    "particles": 14692,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       7346,
+       7346
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       4408,
+       4408,
+       2938,
+       2938
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 18.0,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_02",
+   "name": "두부 2 · 8.0×5.5×3.2 cm · -16°",
+   "food": "tofu",
+   "model": "tofu_s0001_cbadb0fd.json",
+   "seed": 1,
+   "size_m": [
+    0.08,
+    0.0546,
+    0.0322
+   ],
+   "material": {
+    "E_kPa": 25.45,
+    "Gc": 2.523,
+    "rho": 1067.5
+   },
+   "centre": [
+    0.1048,
+    0.1806
+   ],
+   "yaw_deg": -15.6,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     4799,
+     4797,
+     3843,
+     3841
+    ],
+    "particles": 17280,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       8640,
+       8640
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       4799,
+       4797,
+       3843,
+       3841
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 20.8,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_03",
+   "name": "두부 3 · 8.1×4.6×2.9 cm · +12°",
+   "food": "tofu",
+   "model": "tofu_s0002_66b7b9e6.json",
+   "seed": 2,
+   "size_m": [
+    0.0814,
+    0.046,
+    0.0289
+   ],
+   "material": {
+    "E_kPa": 28.19,
+    "Gc": 3.156,
+    "rho": 1043.3
+   },
+   "centre": [
+    0.0908,
+    0.1943
+   ],
+   "yaw_deg": 12.4,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     4027,
+     4005,
+     2594,
+     2568
+    ],
+    "particles": 13194,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       6621,
+       6573
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       4027,
+       4005,
+       2594,
+       2568
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 18.6,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_04",
+   "name": "두부 4 · 8.4×5.1×2.8 cm · -0°",
+   "food": "tofu",
+   "model": "tofu_s0003_46ddd61f.json",
+   "seed": 3,
+   "size_m": [
+    0.0838,
+    0.0513,
+    0.0284
+   ],
+   "material": {
+    "E_kPa": 26.72,
+    "Gc": 2.975,
+    "rho": 1054.1
+   },
+   "centre": [
+    0.0793,
+    0.1903
+   ],
+   "yaw_deg": -0.3,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     4328,
+     4328,
+     3160,
+     3160
+    ],
+    "particles": 14976,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       7488,
+       7488
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       4328,
+       4328,
+       3160,
+       3160
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 20.5,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_05",
+   "name": "두부 5 · 8.2×5.3×3.2 cm · -18°",
+   "food": "tofu",
+   "model": "tofu_s0004_33a40bde.json",
+   "seed": 4,
+   "size_m": [
+    0.0817,
+    0.0525,
+    0.0322
+   ],
+   "material": {
+    "E_kPa": 21.94,
+    "Gc": 2.866,
+    "rho": 1062.1
+   },
+   "centre": [
+    0.0681,
+    0.1852
+   ],
+   "yaw_deg": -18.1,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     4603,
+     4567,
+     3938,
+     3926
+    ],
+    "particles": 17034,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       8541,
+       8493
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       4603,
+       4567,
+       3938,
+       3926
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 20.7,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_06",
+   "name": "두부 6 · 8.0×4.6×3.1 cm · -11°",
+   "food": "tofu",
+   "model": "tofu_s0005_4c6898d3.json",
+   "seed": 5,
+   "size_m": [
+    0.0799,
+    0.0456,
+    0.0309
+   ],
+   "material": {
+    "E_kPa": 29.78,
+    "Gc": 3.04,
+    "rho": 1064.5
+   },
+   "centre": [
+    0.0729,
+    0.2172
+   ],
+   "yaw_deg": -10.6,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     3978,
+     3972,
+     2918,
+     2911
+    ],
+    "particles": 13779,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       6896,
+       6883
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       3978,
+       3972,
+       2918,
+       2911
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 20.0,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_07",
+   "name": "두부 7 · 7.7×5.2×3.1 cm · -10°",
+   "food": "tofu",
+   "model": "tofu_s0006_56e6fb67.json",
+   "seed": 6,
+   "size_m": [
+    0.0767,
+    0.0524,
+    0.0305
+   ],
+   "material": {
+    "E_kPa": 25.78,
+    "Gc": 2.654,
+    "rho": 1078.4
+   },
+   "centre": [
+    0.0882,
+    0.204
+   ],
+   "yaw_deg": -10.1,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     4275,
+     4275,
+     3135,
+     3135
+    ],
+    "particles": 14820,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       7410,
+       7410
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       4275,
+       4275,
+       3135,
+       3135
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 20.8,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_08",
+   "name": "두부 8 · 8.5×4.8×3.0 cm · +7°",
+   "food": "tofu",
+   "model": "tofu_s0007_9b542513.json",
+   "seed": 7,
+   "size_m": [
+    0.0854,
+    0.0476,
+    0.0299
+   ],
+   "material": {
+    "E_kPa": 28.05,
+    "Gc": 2.919,
+    "rho": 1073.5
+   },
+   "centre": [
+    0.0723,
+    0.2126
+   ],
+   "yaw_deg": 7.1,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     4496,
+     4437,
+     3186,
+     3125
+    ],
+    "particles": 15244,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       7682,
+       7562
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       4496,
+       4437,
+       3186,
+       3125
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 21.5,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_09",
+   "name": "두부 9 · 7.5×5.2×3.2 cm · -14°",
+   "food": "tofu",
+   "model": "tofu_s0008_5f38ea2e.json",
+   "seed": 8,
+   "size_m": [
+    0.075,
+    0.0524,
+    0.0323
+   ],
+   "material": {
+    "E_kPa": 25.03,
+    "Gc": 2.276,
+    "rho": 1067.2
+   },
+   "centre": [
+    0.078,
+    0.2125
+   ],
+   "yaw_deg": -14.1,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     4147,
+     4138,
+     3560,
+     3539
+    ],
+    "particles": 15384,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       7698,
+       7686
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       4147,
+       4138,
+       3560,
+       3539
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 21.6,
+    "ok": true
+   }
+  },
+  {
+   "id": "tofu_cut4_10",
+   "name": "두부 10 · 7.3×4.5×3.2 cm · -23°",
+   "food": "tofu",
+   "model": "tofu_s0009_4b653f5a.json",
+   "seed": 9,
+   "size_m": [
+    0.0726,
+    0.0452,
+    0.0315
+   ],
+   "material": {
+    "E_kPa": 29.96,
+    "Gc": 3.85,
+    "rho": 1061.3
+   },
+   "centre": [
+    0.0714,
+    0.1931
+   ],
+   "yaw_deg": -22.5,
+   "cuts": [
+    {
+     "name": "x 가운데 가로질러",
+     "along": "y"
+    },
+    {
+     "name": "y 가운데 따라",
+     "along": "x"
+    }
+   ],
+   "target_pieces": 4,
+   "check": {
+    "pieces": 4,
+    "piece_particles": [
+     3744,
+     3742,
+     2878,
+     2876
+    ],
+    "particles": 13240,
+    "per_cut": [
+     {
+      "cut": "x 가운데 가로질러",
+      "pieces": 2,
+      "counts": [
+       6620,
+       6620
+      ]
+     },
+     {
+      "cut": "y 가운데 따라",
+      "pieces": 4,
+      "counts": [
+       3744,
+       3742,
+       2878,
+       2876
+      ]
+     }
+    ],
+    "cuts_started": 2,
+    "wall_s": 20.7,
+    "ok": true
+   }
+  }
+ ],
+ "dx_m": 0.004,
+ "knife": {
+  "handle": {
+   "len": 0.1,
+   "h": 0.022,
+   "t": 0.016,
+   "front": 0.015
+  },
+  "blade": {
+   "len": 0.17,
+   "h": 0.04,
+   "t": 0.0015
+  },
+  "spine_above_tcp": 0.011,
+  "grasp_R": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "origin": [
+   0.0018,
+   0.11939999999999999,
+   0.0178
+  ]
+ },
+ "made": "2026-12-11 00:03"
+}

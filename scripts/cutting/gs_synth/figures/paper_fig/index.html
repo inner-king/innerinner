@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두부 썰기 합성 데이터셋 파이프라인</title>
+<meta name="claude:search" content="Paper-style figures and tables for a real-to-sim tofu-cutting method: overview, static environment from an iPhone RGB-D scan (3D Gaussian splatting, Hunyuan3D-2.1 objects), qualitative comparison against ARKit poses, the dynamic MPM environment, Claude querying the simulated environment to generate and refine cutting policies into verified scenarios, verification results and SmolVLA policy learning. Korean and English.">
+<style>
+/* VOICE: 학회 논문 본문 — 그림은 사진·기호·짧은 이름표, 설명은 캡션, 수치는 booktabs 표
+   IDEA: 그림마다 한 가지 생각; 글은 그림 밖으로
+   PICTURE: 실제 결과물, 확대 상자, ✓/✗ 격자, 수학 기호 화살표
+   COLOUR and TYPE: 흰 종이, 모듈 색 셋(파랑 씬, 모래 오브젝트, 초록 물리) + Claude 주황 #d97757; Helvetica + Times
+   LAYOUT: 종이 한 장, 그림 → 캡션, 표는 캡션 위 */
+:root{color-scheme:light dark;--bg:light-dark(#e9ebee,#1a1c20);--ink:light-dark(#222,#ddd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Helvetica,Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+html[lang=ko] .en,html[lang=en] .ko{display:none}
+.page{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,40px) max(3vw,12px)}
+.bar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.bar button{font:14px Helvetica,Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #9aa0a8;background:transparent;color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
+.sheet{background:#fff;color:#111;padding:clamp(16px,4vw,56px);box-shadow:0 1px 3px rgba(0,0,0,.18);font-family:"Times New Roman",Times,"Apple SD Gothic Neo","Noto Serif KR",serif}
+h1{font:700 clamp(22px,2.6vw,28px)/1.25 "Times New Roman",Times,"Apple SD Gothic Neo",serif;margin:0 0 14px;text-align:center;text-wrap:balance}
+p.abs{font-size:16px;line-height:1.6;max-width:72ch;margin:0 auto 8px;text-align:justify}
+.scroll{overflow-x:auto}
+.fig{min-width:900px}
+svg{display:block;width:100%;height:auto;font-family:Helvetica,Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+figure{margin:44px 0 0}
+figcaption{font-size:15px;line-height:1.55;margin-top:10px;text-align:justify}
+figcaption b{font-weight:700}
+.tab{margin:40px auto 0;max-width:980px}
+.tab .cap{font-size:15px;line-height:1.5;margin-bottom:8px;text-align:justify}
+.tab .tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right}
+thead tr:first-child th{border-top:1.6px solid #111}
+thead tr:last-child th{border-bottom:0.8px solid #111}
+tbody tr:last-child td{border-bottom:1.6px solid #111}
+tr.mid td{border-top:0.8px solid #111}
+td.b{font-weight:700}
+.src{font:13px/1.5 Helvetica,Arial,"Apple SD Gothic Neo",sans-serif;color:#555;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar" role="group" aria-label="language"><button id="b-ko" aria-pressed="true">한국어</button><button id="b-en" aria-pressed="false">English</button></div>
+<div class="sheet">
+<h1><span class="ko">Real-to-Sim 두부 썰기: 옮겨 온 시뮬레이션에서 LLM이 정책을 생성 · 검증 · 보완</span><span class="en">Real-to-Sim Tofu Cutting: an LLM Generates, Verifies and Refines Policies in a Reconstructed Simulation</span></h1>
+<p class="abs"><span class="ko">iPhone 스캔 한 번(RGB · LiDAR · ARKit 자세)으로 부엌 씬과 물체를 시뮬레이션으로 옮기고, 두부에는 MPM 물리를 넣는다. Claude는 이 시뮬레이션에 질의해 칼 궤적을 생성하고, 실행 결과로 보완한다. LLM이 틀려도 실패는 시뮬레이션에서 일어난다. 통과한 시나리오만으로 정책을 학습해 실제 로봇에서 시험한다.</span><span class="en">One iPhone scan (RGB, LiDAR, ARKit poses) moves the kitchen and its objects into simulation, with MPM physics for the tofu. Claude queries this simulation, generates knife trajectories and refines them from the rollouts, so its mistakes fail in simulation. Only verified scenarios train the policy, which is then tested on the real robot.</span></p>
+
+<figure><div class="scroll"><div class="fig"><svg id="f1" viewBox="0 0 1400 900" role="img" aria-label="Full pipeline"></svg></div></div>
+<figcaption><span class="ko"><b>그림 1. 전체 파이프라인.</b> (a) iPhone 한 번의 스캔이 RGB 영상 I, LiDAR 깊이 D, ARKit 자세 T를 준다. (b) 씬: ARKit 자세로 초기화한 SfM이 자세를 T*로 보정한다. 3D 가우시안 𝒢를 렌더한 색 Î과 깊이 D̂을 사진 I와 LiDAR D에 맞춘다. 손실은 ℒ = 0.8ℒ₁ + 0.2ℒ_D-SSIM + λℒ_LiDAR(λ = 0.2)이고, ℒ_LiDAR는 δ = log D̂ − log D의 중앙값을 뺀 절댓값 평균(스케일 불변)이다. 학습 뒤 도마 위에 뜬 가우시안을 LiDAR 윗면으로 눕히고 위치를 고정한 채 색만 다시 학습해 𝒢*를 얻는다. (c) 오브젝트: SAM3로 원본 프레임에서 물체를 자르고 보완한 뒤 Hunyuan3D-2.1로 메쉬를 만들고, LiDAR 깊이로 실제 크기를 맞춰 복셀로 바꾼다. (d) 𝒢* 배경, 물체 메쉬, MPM 두부 입자 X, 로봇을 한 시뮬레이션에 넣는다. (e) Claude가 장면 상태 s를 질의해 칼 궤적 τ를 생성하고, 시뮬레이션 실행 결과 m(조각 수 · 부피 편차 · IK 오차)으로 τ를 보완한다. 관문을 통과한 궤적(✓)만 시연으로 남긴다. (f) 통과 시연으로 SmolVLA 정책 π를 학습해 실제 로봇에서 시험한다. 점선은 아직 구현 전이다. (b)의 Î · D̂ · D는 held-out 시점 237의 실제 렌더와 LiDAR 값이며 같은 색 범위(0.41~0.75 m)로 그렸다.</span><span class="en"><b>Figure 1. Full pipeline.</b> (a) One iPhone scan gives RGB frames I, LiDAR depth D and ARKit poses T. (b) Scene: SfM initialised from the ARKit poses refines them to T*. The colour Î and depth D̂ rendered from 3D Gaussians 𝒢 are fit to the photo I and the LiDAR D with ℒ = 0.8ℒ₁ + 0.2ℒ_D-SSIM + λℒ_LiDAR (λ = 0.2); ℒ_LiDAR is the mean absolute deviation of δ = log D̂ − log D from its median (scale-invariant). After training, Gaussians floating over the board are laid onto the LiDAR top plane and only colours are retrained with positions frozen, giving 𝒢*. (c) Objects: SAM3 crops each object from the original frame, it is completed, Hunyuan3D-2.1 builds the mesh, LiDAR sets its metric size and it is voxelised. (d) 𝒢*, object meshes, MPM tofu particles X and the robot form one simulation. (e) Claude queries the scene state s, generates a knife trajectory τ and refines it from the rollout metrics m (pieces, volume deviation, IK miss). Only trajectories passing the gate (✓) are kept as demonstrations. (f) SmolVLA policy π is trained on them and tested on the real robot. Dashed: not built yet. Î, D̂ and D in (b) are actual renders and LiDAR at held-out view 237, drawn on one colour range (0.41–0.75 m).</span></figcaption></figure>
+
+<figure><div class="scroll"><div class="fig"><svg id="f3" viewBox="0 0 1400 470" role="img" aria-label="Qualitative comparison"></svg></div></div>
+<figcaption><span class="ko"><b>그림 2. 정성 비교.</b> (a) 같은 held-out 시점의 정답 사진, ARKit 자세 그대로 학습한 3DGS(베이스라인), 우리 방법. 아래 줄은 빨간 상자 확대. (b) 물체를 자르는 그림: SimFoundry 기본(앞 물체를 지운 그림)과 우리 방법(원본 프레임).</span><span class="en"><b>Figure 2. Qualitative comparison.</b> (a) Ground truth, 3DGS trained on raw ARKit poses (baseline) and ours at the same held-out view; bottom row zooms into the red box. (b) Picture the object is cropped from: SimFoundry default (earlier objects erased) and ours (original frame).</span></figcaption></figure>
+
+<div class="tab"><div class="cap"><span class="ko"><b>표 1.</b> 씬 합성 ablation. held-out 202장 평균 PSNR(dB). † super에서 잰 값(나머지 A100). 같은 설정도 기계에 따라 약 1 dB 다르다.</span><span class="en"><b>Table 1.</b> Scene-synthesis ablation, mean PSNR (dB) over 202 held-out views. † measured on super (others on an A100); the same setting differs by about 1 dB across machines.</span></div>
+<div class="tw"><table><thead><tr><th><span class="ko">설정</span><span class="en">Setting</span></th><th class="n">PSNR ↑</th><th class="n">Δ</th></tr></thead><tbody>
+<tr><td><span class="ko">ARKit 자세 (베이스라인)</span><span class="en">ARKit poses (baseline)</span></td><td class="n">23.50</td><td class="n">–</td></tr>
+<tr><td><span class="ko">+ ARKit 초기화 SfM 자세</span><span class="en">+ ARKit-initialised SfM poses</span></td><td class="n">25.37</td><td class="n">+1.87</td></tr>
+<tr><td><span class="ko">+ LiDAR 깊이 손실 (λ = 0.2)</span><span class="en">+ LiDAR depth loss (λ = 0.2)</span></td><td class="n">25.83</td><td class="n">+0.46</td></tr>
+<tr><td><span class="ko">+ 도마 정리 · 위치 고정 색 재학습 (ours)</span><span class="en">+ board snap, frozen-position colour retrain (ours)</span></td><td class="n b">26.99†</td><td class="n">+1.16</td></tr>
+<tr class="mid"><td><span class="ko">Difix3D+ 3라운드 (대조 24.44)</span><span class="en">Difix3D+, 3 rounds (control 24.44)</span></td><td class="n">23.69</td><td class="n">−0.75</td></tr>
+<tr><td><span class="ko">법선 손실 (대조 25.83)</span><span class="en">Normal loss (control 25.83)</span></td><td class="n">25.33</td><td class="n">−0.50</td></tr>
+</tbody></table></div></div>
+
+<div class="tab"><div class="cap"><span class="ko"><b>표 2.</b> 오브젝트 합성: SimFoundry 기본 대 우리 방법. 6개 기준 = 지우기 훼손 · 모양 IoU ≥ 0.70 · 자리 IoU ≥ 0.50 · 색 ΔE76 ≤ 12 · 크기 ±15 % · 물리 준비.</span><span class="en"><b>Table 2.</b> Object synthesis: SimFoundry default vs ours. Six criteria = erase damage, shape IoU ≥ 0.70, placement IoU ≥ 0.50, colour ΔE76 ≤ 12, size ±15 %, physics-ready.</span></div>
+<div class="tw"><table><thead><tr><th></th><th>SimFoundry</th><th>Ours</th></tr></thead><tbody>
+<tr><td><span class="ko">자르는 그림</span><span class="en">Crop source</span></td><td><span class="ko">앞 물체를 지운 그림</span><span class="en">edited (objects erased)</span></td><td><span class="ko">원본 프레임</span><span class="en">original frame</span></td></tr>
+<tr><td><span class="ko">깊이</span><span class="en">Depth</span></td><td><span class="ko">단안 DA3 (LiDAR 대비 +17.2 %)</span><span class="en">monocular DA3 (+17.2 % vs LiDAR)</span></td><td>iPhone LiDAR</td></tr>
+<tr><td><span class="ko">6개 기준 모두 통과</span><span class="en">All six criteria</span></td><td>0 / 57</td><td class="b"><span class="ko">LiDAR 두부 통과</span><span class="en">LiDAR tofu passes</span></td></tr>
+<tr><td><span class="ko">라임 단면 채움 ↑</span><span class="en">Lime section fill ↑</span></td><td>0.07</td><td class="b">0.99</td></tr>
+</tbody></table></div></div>
+
+
+
+<figure><div class="scroll"><div class="fig"><svg id="f4" viewBox="0 0 1400 370" role="img" aria-label="MPM cutting simulation"></svg></div></div>
+<figcaption><span class="ko"><b>그림 3. MPM 절단 시뮬레이션.</b> 3DGS 씬에 놓인 두부를 MPM 입자 X로 채우고, 로봇이 쥔 칼을 궤적 τ(두부 위로 → 칼질 3회: 옮기기 · 내려가기 · 톱질 · 들기 → 물러남)로 움직인다. 아래 줄은 시나리오 01의 렌더와 조각 번호별 입자.</span><span class="en"><b>Figure 3. MPM cutting simulation.</b> The tofu in the 3DGS scene is filled with MPM particles X and the robot-held knife follows τ (over the tofu → three strokes: move, descend, saw, lift → retreat). Bottom: renders of scenario 01 and particles coloured by piece.</span></figcaption></figure>
+
+<div class="tab"><div class="cap"><span class="ko"><b>표 3.</b> 절단 물리 비교. 관통 = 얇게 썰기 2번째 칼질에서 칼날을 뚫고 나간 입자 수.</span><span class="en"><b>Table 3.</b> Cutting physics. Pass-through = particles crossing the blade on the second thin slice.</span></div>
+<div class="tw"><table><thead><tr><th></th><th><span class="ko">칼로 잘림</span><span class="en">Cuts</span></th><th class="n"><span class="ko">관통 ↓</span><span class="en">Pass-through ↓</span></th><th class="n"><span class="ko">썰 때 E</span><span class="en">E while cutting</span></th><th class="n"><span class="ko">실시간 배율</span><span class="en">Real-time factor</span></th></tr></thead><tbody>
+<tr><td>Genesis MPM</td><td><span class="ko">✗ (6~17 cm 밀림)</span><span class="en">✗ (pushed 6–17 cm)</span></td><td class="n">–</td><td class="n">–</td><td class="n">0.08 (Metal, 5 mm)</td></tr>
+<tr><td><span class="ko">SimFoundry Warp MPM 기본</span><span class="en">SimFoundry Warp MPM default</span></td><td>✓</td><td class="n">1,584–1,630</td><td class="n">26.4 → 6.6 kPa</td><td class="n">–</td></tr>
+<tr><td class="b">Ours</td><td>✓</td><td class="n b">0</td><td class="n b">26.4 kPa</td><td class="n">0.15 (3060, 3 mm)</td></tr>
+</tbody></table></div></div>
+
+
+
+<figure><div class="scroll"><div class="fig"><svg id="f5" viewBox="0 0 1400 470" role="img" aria-label="Claude queries the simulation, generates and refines policies into verified scenarios"></svg></div></div>
+<figcaption><span class="ko"><b>그림 4. 시뮬레이션 질의 · 정책 생성 · 보완.</b> Claude가 시뮬레이션에 장면 상태 s를 질의하고 칼 궤적 τ를 생성한다. 실행 결과 지표 m(조각 수, 부피 편차, IK 오차)을 받아 τ를 보완하고, 관문을 통과한 것만 시나리오로 남긴다. 오른쪽은 고정 규칙 궤적 10개를 시뮬레이션에서 돌린 실제 결과(✓ 통과, ✗ 보완 대상)다. 질의 · 생성 · 보완 고리는 구현 전이다.</span><span class="en"><b>Figure 4. Query, generate, refine.</b> Claude queries the simulation for the scene state s and generates a knife trajectory τ; the rollout metrics m (pieces, volume deviation, IK miss) come back to refine τ, and only trajectories passing the gate become scenarios. Right: real results of ten fixed-rule trajectories in simulation (✓ pass, ✗ to refine). The query–generate–refine loop is not built yet.</span></figcaption></figure>
+
+<div class="tab"><div class="cap"><span class="ko"><b>표 4.</b> 고정 규칙 궤적 10개의 검증(예시 관문: 4조각, 부피 편차 ≤ 5 %p, IK 오차 ≤ 10 mm). 편차 = 조각 부피 비율이 25 %에서 가장 많이 벗어난 값.</span><span class="en"><b>Table 4.</b> Verification of ten fixed-rule trajectories (example gate: 4 pieces, deviation ≤ 5 pp, IK miss ≤ 10 mm). Deviation = largest departure of a piece's volume share from 25 %.</span></div>
+<div class="tw"><table id="t4"></table></div></div>
+
+
+
+<figure><div class="scroll"><div class="fig"><svg id="f6" viewBox="0 0 1400 250" role="img" aria-label="Policy learning in simulation and real-robot test"></svg></div></div>
+<figcaption><span class="ko"><b>그림 5. 정책 학습.</b> 통과 시나리오를 렌더링해 시연 데이터셋을 만들고, SmolVLA를 미세조정해 시뮬레이션 안 닫힌 고리로 평가한 뒤 실제 로봇에서 시험한다.</span><span class="en"><b>Figure 5. Policy learning.</b> Verified scenarios are rendered into a demonstration dataset, SmolVLA is fine-tuned and evaluated closed-loop in simulation, then tested on the real robot.</span></figcaption></figure>
+
+<div class="tab"><div class="cap"><span class="ko"><b>표 5.</b> 시뮬레이션 안 닫힌 고리 평가(처음 보는 장면). 베이스라인은 스크립트 시연으로 학습한 현재 결과다. 우리 방법(Claude 생성 · 검증 시연)은 아직 결과가 없다.</span><span class="en"><b>Table 5.</b> Closed-loop evaluation in simulation on unseen scenes. The baseline is the current result with scripted demonstrations; ours (Claude-generated, verified demonstrations) has no result yet.</span></div>
+<div class="tw"><table><thead><tr><th><span class="ko">시연</span><span class="en">Demonstrations</span></th><th class="n"><span class="ko">판 수</span><span class="en">Episodes</span></th><th class="n"><span class="ko">두껍게</span><span class="en">Thick</span></th><th class="n"><span class="ko">얇게</span><span class="en">Thin</span></th></tr></thead><tbody>
+<tr><td><span class="ko">스크립트 (베이스라인)</span><span class="en">Scripted (baseline)</span></td><td class="n">38</td><td class="n">1 / 4</td><td class="n">0 / 4</td></tr>
+<tr><td><span class="ko">Claude 생성 + 검증 (ours)</span><span class="en">Claude-generated + verified (ours)</span></td><td class="n"><span class="ko">과제당 60–80 목표</span><span class="en">target 60–80 / task</span></td><td class="n">–</td><td class="n">–</td></tr>
+</tbody></table></div></div>
+
+<p class="src"><span class="ko">출처: 씬 = 12-07 부엌 스캔, GS k1207 · k1207ba_a100 · k1207ba_lsi02 · k1207_snapft2 (super ~/tofu_gs/gs_runs). 오브젝트 = innerinner SimFoundry 재현 기록, 두부 = LiDAR 부엌 물체 8번. 물리 = Genesis 측정(09-25), innerinner FOOD_CUTTING_PROGRESS 13절(w2), 시나리오 tofu_slice4_01~10. 정책 = 같은 문서 13-3절. 실제 로봇 = tofu9_real_20261208. Claude 아이콘 = Claude 앱 아이콘.</span><span class="en">Sources: scene = 12-07 kitchen scan, splats k1207, k1207ba_a100, k1207ba_lsi02, k1207_snapft2 (super ~/tofu_gs/gs_runs). Objects = innerinner SimFoundry reproduction notes, tofu = LiDAR-kitchen object 8. Physics = Genesis tests (09-25), innerinner FOOD_CUTTING_PROGRESS §13 (w2), scenarios tofu_slice4_01–10. Policy = same document §13-3. Real robot = tofu9_real_20261208. Claude icon = the Claude app icon.</span></p>
+
+</div>
+</div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const T=(x,y,p,o='')=>{p=Array.isArray(p)?p:[p,p];return `<text x="${x}" y="${y}" ${o} data-en="${esc(p[0])}" data-ko="${esc(p[1])}"></text>`};
+const M=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-family="'Times New Roman',Times,serif" font-style="italic" font-size="21" fill="#222" ${o}>${s}</text>`;
+const SUB=s=>`<tspan font-size="13" font-style="normal" dy="4">${s}</tspan>`;
+const IM=(h,x,y,w,hh,o='')=>`<image href="${h}" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="xMidYMid ${o||'meet'}"/>`;
+const FR=(x,y,w,h,c='#c8ccd2')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${c}"/>`;
+const PH=(h,x,y,w,hh)=>IM(h,x,y,w,hh,'slice')+FR(x,y,w,hh);
+const STACK=(h,x,y,w,hh,n=2)=>{let s='';for(let k=n;k>0;k--)s+=`<rect x="${x+k*7}" y="${y-k*7}" width="${w}" height="${hh}" fill="#fff" stroke="#c8ccd2"/>`;return s+PH(h,x,y,w,hh);};
+const PILL=(x,y,w,h,fill,p,fg='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${fill}"/>`+T(x+w/2,y+h/2+5,p,`font-size="14" font-weight="700" text-anchor="middle" fill="${fg}"`);
+const REG=(x,y,w,h,fill,p,col,lx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}"/>`+T(x+lx,y+26,p,`font-size="16" font-weight="700" fill="${col}"`);
+const AR=(d,o={})=>`<path d="${d}" fill="none" stroke="${o.c||'#333'}" stroke-width="${o.w||1.8}" ${o.dash?'stroke-dasharray="7 5"':''} marker-end="url(#${o.m||(o.c==CC?'ao':o.c==CL?'al':o.c==CK?'ak':'a')})"/>`;
+const LB=(x,y,p,o='')=>T(x,y,p,'font-size="14" fill="#333" text-anchor="middle" '+o);
+const MARK=(x,y,ok)=>`<circle cx="${x}" cy="${y}" r="11" fill="${ok?'#2e7d32':'#c0392b'}"/><text x="${x}" y="${y+5.5}" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">${ok?'✓':'✗'}</text>`;
+const BADGE=(x,y,t)=>`<rect x="${x}" y="${y}" width="${t.length*8+12}" height="22" fill="rgba(0,0,0,.6)"/><text x="${x+6}" y="${y+16}" font-size="13" fill="#fff">${t}</text>`;
+const CB='#4a78b5',CO='#b8894a',CG='#4f8a4a',CC='#d97757',CP='#7a5ea8',CL='#1f9e89',CK='#7d8590';
+const RB='#eef3fa',RO='#f8f2e8',RG='#eef6ec',RC='#fbf0eb',RP='#f3eff8';
+const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+const DEFS=`<defs>${mk('a','#333')}${mk('ao',CC)}${mk('al',CL)}${mk('ak',CK)}${mk('ag','#2e7d32')}</defs>`;
+const PASS={1:1,3:1,7:1,8:1};
+const SCI=['','img/sc_01.png','img/sc_02.png','img/sc_03.png','img/sc_04.png','img/sc_05.png','img/sc_06.png','img/sc_07.png','img/sc_08.png','img/sc_09.png','img/sc_10.png'];
+const sc=k=>SCI[k];
+/* 카메라 자세 도식: jit > 0 이면 흔들린 ARKit 자세, 0 이면 SfM 보정 자세 */
+const FRS=(cx,cy,r,jit,col)=>{let s='',pts=[];for(let i=0;i<7;i++){const a=(200+i*140/6)*Math.PI/180;let px=cx+r*Math.cos(a),py=cy+0.8*r*Math.sin(a);
+  const j1=jit?((i*37%11)/11-0.5):0,j2=jit?((i*53%7)/7-0.5):0;px+=j1*jit*16;py+=j2*jit*14;const ang=Math.atan2(cy-py,cx-px)*180/Math.PI+j2*jit*60;pts.push([px,py]);
+  s+=`<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M0 0L14 -8L14 8Z" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="1.5"/></g>`;}
+  return `<path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 3"/>`+`<rect x="${cx-15}" y="${cy-4}" width="30" height="14" fill="#efe3c4" stroke="#c9b98f"/>`+s;};
+/* 칼 궤적 도식(옆에서 본 모습): 도마, 두부, 칼질 3회 */
+const KNIFE=(x,y,w,h)=>{const by=y+h-14,tt=by-0.3*h,tl=x+0.18*w,tr=x+0.82*w;let s=`<line x1="${x}" y1="${by+3}" x2="${x+w}" y2="${by+3}" stroke="#b9bcc2" stroke-width="5"/>`+`<rect x="${tl}" y="${tt}" width="${tr-tl}" height="${by-tt}" fill="#efe3c4" stroke="#c9b98f"/>`;
+  [0.35,0.5,0.65].forEach(f=>{const cx=x+f*w;let d=`M${cx-12} ${y+6}L${cx} ${tt-4}`;for(let k=1;k<=4;k++)d+=`L${cx+(k%2?5:-5)} ${tt+k*(by-tt)/4}`;s+=`<path d="${d}" fill="none" stroke="${CC}" stroke-width="2.2" marker-end="url(#ao)"/>`+`<path d="M${cx+6} ${by-2}L${cx+14} ${y+6}" fill="none" stroke="${CC}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>`;});return s;};
+const NET=(cx,cy)=>{const xs=[cx-40,cx,cx+40],ns=[4,5,3];let s='';const P=xs.map((x,i)=>Array.from({length:ns[i]},(_,k)=>[x,cy+(k-(ns[i]-1)/2)*20]));
+  for(let i=0;i<2;i++)for(const a of P[i])for(const b of P[i+1])s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#b9b2c8" stroke-width="1"/>`;
+  for(const L of P)for(const p of L)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#fff" stroke="${CP}" stroke-width="1.6"/>`;return s;};
+const ROUND=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>`;
+
+/* 그림 1 전체 파이프라인 */
+let g=DEFS;
+/* (a) 캡처 */
+g+=REG(10,10,186,460,'#f3f4f6',["(a) iPhone scan","(a) iPhone 스캔"],'#444');
+g+=PH("img/cap_rgb.jpg",22,50,162,122)+LB(92,192,"RGB")+M(124,192,'I');
+g+=PH("img/cap_depth.jpg",22,212,162,122)+LB(90,354,"LiDAR")+M(132,354,'D');
+g+=FRS(103,430,50,1,CK)+LB(90,462,"ARKit")+M(130,462,'T');
+/* (b) 씬 */
+g+=REG(212,10,810,270,RB,["(b) Scene: 3D Gaussian splatting","(b) 씬: 3D 가우시안 스플래팅"],CB);
+g+=PILL(232,64,64,30,CB,"SfM");
+g+=AR("M296 79H316")+FRS(370,104,46,0,CB)+M(358,140,'T*');
+g+=AR("M422 90H440")+PH("img/gs_oblique.jpg",444,44,190,107)+M(530,174,'𝒢');
+g+=LB(651,62,["render","렌더"],'font-size="13"');
+g+=AR("M636 80C648 80 650 72 664 72")+AR("M636 120C648 120 650 146 664 146");
+g+=PH("img/ours_r.jpg",668,44,84,63)+M(700,40,'Î','font-size="18"')+PH("img/d_render.jpg",668,118,84,63)+M(700,198,'D','font-size="18"')+`<path d="M703 186L708.5 182L714 186" fill="none" stroke="#222" stroke-width="1.3"/>`;
+g+=T(764,82,"↔",'font-size="20" fill="#333"')+T(764,156,"↔",'font-size="20" fill="#333"');
+g+=PH("img/gt_r.jpg",788,44,84,63)+M(822,40,'I','font-size="18"')+PH("img/d_lidar.jpg",788,118,84,63,CL)+FR(788,118,84,63,CL)+M(820,198,'D','font-size="18" fill="'+CL+'"');
+g+=M(884,82,'ℒ'+SUB('photo'))+M(884,156,'λ ℒ'+SUB('LiDAR'),'fill="'+CL+'"');
+g+=AR("M930 170C930 212 600 214 560 178",{dash:1,c:CK})+M(750,226,'∇','font-size="17" fill="#7d8590"');
+g+=AR("M470 152C450 186 330 178 306 202")+PH("img/board_b.jpg",252,206,96,65)+AR("M352 238H370")+PILL(374,224,108,28,CB,["board snap","도마 평탄화"])+AR("M484 238H500")+PH("img/board_a.jpg",504,206,96,65)+M(608,250,'𝒢*');
+/* (c) 오브젝트 */
+g+=REG(212,290,810,180,RO,["(c) Objects: image → 3D","(c) 오브젝트: 이미지 → 3D"],CO);
+g+=PH("img/obj_frame.jpg",228,326,140,102)+LB(298,456,"SAM3");
+g+=AR("M372 377H390")+IM("img/obj_cut.png",394,330,80,90)+LB(434,456,["crop","크롭"]);
+g+=AR("M478 377H494")+IM("img/obj_up.png",498,330,80,90)+LB(538,456,["completion","보완"]);
+g+=AR("M582 377H598")+IM("img/hy_8_tex.png",602,340,120,74)+LB(662,456,"Hunyuan3D-2.1");
+g+=AR("M726 377H760")+IM("img/hy_8_vox.png",764,340,114,72)+LB(821,456,["metric size · voxels","실측 크기 · 복셀"]);
+g+=IM("img/hy_7_tex.png",904,318,70,56)+IM("img/hy_2_tex.png",898,382,90,42)+LB(944,456,["other objects","다른 물체"]);
+/* 입력 흐름: RGB(검정), LiDAR(청록), ARKit(회색) */
+g+=AR("M184 74H228")+AR("M160 418H205V88H228",{c:CK});
+g+=AR("M184 150H199V377H224");
+g+=`<path d="M184 285H802" fill="none" stroke="${CL}" stroke-width="2"/>`+AR("M802 285V186",{c:CL})+AR("M743 285V372",{c:CL})+T(690,304,["metric scale","실측 크기"],'font-size="13" fill="'+CL+'" text-anchor="middle"');
+/* (d) 시뮬레이션 */
+g+=REG(1038,10,352,460,RG,["(d) Simulation (MPM)","(d) 시뮬레이션 (MPM)"],CG);
+g+=PH("img/r_obl_0.jpg",1052,48,324,182);
+g+=IM("img/mpm_0.png",1054,256,150,100)+LB(1118,384,["MPM tofu","MPM 두부"])+M(1166,384,'X');
+g+=PH("img/r_top_0.jpg",1220,262,156,88)+LB(1298,384,["top view","위 시점"]);
+g+=AR("M624 238C860 238 960 200 1046 172")+AR("M990 404C1020 404 1024 214 1046 210");
+/* 질의 흐름 */
+/* (e) Claude */
+g+=REG(10,510,890,380,RC,["(e) Claude: generate · roll out · refine","(e) Claude: 생성 · 실행 · 보완"],CC,140);
+g+=IM("img/claude.png",40,640,86,86)+LB(83,750,"Claude",'font-weight="700"');
+g+=AR("M130 683H162")+KNIFE(166,606,196,150)+LB(264,784,["knife trajectory","칼 궤적"])+M(326,784,'τ');
+g+=AR("M366 660C380 660 380 600 394 600");
+g+=LB(632,560,["rollout in simulation","시뮬레이션 실행"]);
+[["img/r_obl_0.jpg","img/mpm_0.png","1 s"],["img/r_obl_1.jpg","img/mpm_1.png","10 s"],["img/r_obl_2.jpg","img/mpm_2.png","19 s"]].forEach(([a,b,t],k)=>{const x=398+k*160;g+=PH(a,x,572,150,84)+BADGE(x+4,576,t)+IM(b,x+15,664,120,80);});
+g+=AR("M700 750C640 870 220 870 100 762",{c:CC})+LB(400,868,["refine","보완"],'fill="'+CC+'" font-weight="700"')+M(446,868,'m','fill="'+CC+'"');
+/* 질의 흐름 (영역 위에 그림) */
+g+=AR("M1110 470V485H83V636");
+g+=`<rect x="470" y="474" width="210" height="22" fill="#fff"/>`+T(575,491,["query: scene state s","질의: 장면 상태 s"],'font-size="14" fill="#333" text-anchor="middle" font-weight="700"');
+/* (f) 정책 학습 */
+g+=REG(916,510,474,380,RP,["(f) Policy learning","(f) 정책 학습"],CP);
+g+=PILL(960,560,120,28,CP,"SmolVLA")+NET(1020,656)+M(1014,730,'π');
+g+=`<path d="M868 656H970" fill="none" stroke="#2e7d32" stroke-width="2.2" marker-end="url(#ag)"/>`+T(900,646,"✓",'font-size="18" font-weight="700" fill="#2e7d32" text-anchor="middle"');
+g+=AR("M1068 656H1104",{dash:1})+PH("img/real_top_400.jpg",1108,584,262,147)+LB(1239,760,["real robot","실제 로봇"]);
+document.getElementById('f1').innerHTML=g;
+
+/* 그림 2 정성 비교 */
+g=DEFS;
+g+=T(10,24,"(a)",'font-size="17" font-weight="700"');
+[["img/gs_gt.jpg","img/gsz_gt.jpg",["Ground truth","정답"],''],["img/gs_arkit.jpg","img/gsz_arkit.jpg",["ARKit poses","ARKit 자세"],'23.33 dB'],["img/gs_ours.jpg","img/gsz_ours.jpg",["Ours","Ours"],'29.40 dB']].forEach(([a,b,t,p],i)=>{
+ const x=44+i*284;g+=LB(x+136,24,t,'font-weight="700" font-size="15"')+IM(a,x,36,272,204,'slice')+`<rect x="${x+272*150/480}" y="${36+204*30/360}" width="${272*150/480}" height="${204*112.5/360}" fill="none" stroke="#e53935" stroke-width="2"/>`;
+ if(p)g+=`<rect x="${x+272-90}" y="${36+204-28}" width="86" height="24" fill="rgba(0,0,0,.6)"/><text x="${x+272-47}" y="${36+204-11}" font-size="14" fill="#fff" text-anchor="middle">${p}</text>`;
+ g+=IM(b,x,250,272,204,'slice')+`<rect x="${x}" y="250" width="272" height="204" fill="none" stroke="#e53935" stroke-width="2"/>`;});
+g+=T(908,24,"(b)",'font-size="17" font-weight="700"');
+[["img/obj_removed.jpg",["SimFoundry","SimFoundry"]],["img/obj_frame.jpg",["Ours","Ours"]]].forEach(([h,t],i)=>{
+ const x=940+i*228;g+=LB(x+108,24,t,'font-weight="700" font-size="15"')+IM(h,x,36,216,158,'slice');});
+g+=IM("img/obj_cut.png",960,250,176,186)+IM("img/obj_up.png",1188,250,176,186)+AR("M1140 343H1180")+LB(1048,462,["crop","크롭"])+LB(1276,462,["completed","보완"]);
+document.getElementById('f3').innerHTML=g;
+
+/* 그림 3 MPM 절단 */
+g=DEFS;
+g+=PH("img/r_obl_0.jpg",10,24,200,113)+LB(110,166,["3DGS scene + meshes","3DGS 씬 + 메쉬"]);
+g+=AR("M214 80H238")+PILL(242,64,96,32,CG,["particles","입자화"])+AR("M340 80H362")+IM("img/mpm_0.png",366,24,170,114)+M(444,166,'X');
+g+=T(560,90,"+",'font-size="30" fill="#333"')+KNIFE(590,20,180,130)+M(672,166,'τ');
+g+=AR("M780 80H800")+PILL(804,64,80,32,CG,"MPM")+AR("M886 80H908");
+g+=IM("img/mpm_2.png",912,24,170,116)+LB(997,166,["4 pieces","4조각"]);
+g+=PH("img/r_top_0.jpg",1110,24,280,158);
+[["img/r_obl_0.jpg","1 s"],["img/r_obl_1.jpg","10 s"],["img/r_obl_2.jpg","19 s"]].forEach(([h,t],i)=>{const x=10+i*272;g+=PH(h,x,206,262,147)+BADGE(x+6,212,t)});
+g+=IM("img/mpm_0.png",840,222,170,112)+IM("img/mpm_1.png",1020,222,170,112)+IM("img/mpm_2.png",1200,222,170,112);
+document.getElementById('f4').innerHTML=g;
+
+/* 그림 4 질의 · 생성 · 보완 */
+g=DEFS;
+g+=REG(10,10,880,450,RC,["Query · generate · refine","질의 · 생성 · 보완"],CC);
+g+=IM("img/claude.png",56,176,96,96)+LB(104,298,"Claude",'font-weight="700" font-size="15"');
+g+=PH("img/r_obl_1.jpg",590,56,280,158)+LB(730,240,["simulation","시뮬레이션"]);
+g+=AR("M160 196C270 110 450 86 584 100")+LB(372,86,["query","질의"],'font-weight="700"')+M(366,116,'s');
+g+=AR("M584 168C450 186 290 200 166 214")+LB(372,214,["scene state","장면 상태"]);
+g+=AR("M150 270C190 320 220 350 246 362")+KNIFE(250,300,170,124)+LB(335,448,["generate","생성"],'font-weight="700"')+M(424,330,'τ');
+g+=AR("M424 380C500 370 560 290 640 222");
+g+=`<rect x="640" y="316" width="180" height="34" rx="17" fill="#fff"/>`+LB(730,338,["rollout → metrics","실행 → 지표"],'font-weight="700"');
+g+=AR("M730 246V312");
+g+=AR("M640 346C500 470 200 440 128 304",{c:CC})+LB(470,430,["refine","보완"],'fill="'+CC+'" font-weight="700"')+M(520,452,'m','fill="'+CC+'"');
+g+=`<path d="M822 333H906" fill="none" stroke="#2e7d32" stroke-width="2.2" marker-end="url(#ag)"/>`+T(864,324,"✓",'font-size="18" font-weight="700" fill="#2e7d32" text-anchor="middle"');
+g+=REG(910,10,480,450,'#f3f4f6',["Scenarios in simulation (fixed rule)","시뮬레이션 시나리오 (고정 규칙)"],'#444');
+for(let k=1;k<=10;k++){const i=k-1,x=928+(i%2)*226,y=48+Math.floor(i/2)*80;
+ g+=ROUND(x,y,214,72)+`<g ${PASS[k]?'':'opacity="0.4"'}>${IM(sc(k),x+34,y+2,100,68)}</g>`+
+   `<text x="${x+10}" y="${y+42}" font-size="14" fill="#555">${String(k).padStart(2,'0')}</text>`+MARK(x+188,y+36,PASS[k]);}
+document.getElementById('f5').innerHTML=g;
+
+/* 그림 5 정책 학습 */
+g=DEFS;
+[1,3,7,8].forEach((k,i)=>{g+=`<rect x="${14+i*9}" y="${70-i*9}" width="150" height="104" fill="#fff" stroke="#c8ccd2"/>`+IM(sc(k),14+i*9,70-i*9,150,104);});
+g+=MARK(184,46,1)+LB(116,218,["verified scenarios","통과 시나리오"]);
+g+=AR("M200 124H232")+PILL(236,108,100,32,CP,["render","렌더링"])+AR("M338 124H364");
+g+=STACK("img/r_top_0.jpg",368,72,180,101)+LB(472,218,["demonstrations","시연 데이터셋"]);
+g+=AR("M570 124H598")+PILL(602,108,110,32,CP,"SmolVLA")+AR("M714 124H742")+NET(812,124)+M(806,218,'π');
+g+=AR("M872 124H908")+PH("img/r_obl_2.jpg",912,68,200,113)+LB(1012,218,["closed loop in simulation","시뮬레이션 닫힌 고리"]);
+g+=AR("M1118 124H1150",{dash:1})+PH("img/real_top_400.jpg",1154,68,200,113)+LB(1254,218,["real robot","실제 로봇"]);
+document.getElementById('f6').innerHTML=g;
+
+/* 표 4 */
+const S=[["01",2.2,4.0],["02",3.1,26.5],["03",0.7,0.2],["04",2.0,13.1],["05",3.0,34.7],["06",2.2,29.3],["07",1.0,0.9],["08",2.4,2.1],["09",2.4,21.1],["10",6.5,35.5]];
+let t='<thead><tr><th><span class="ko">시나리오</span><span class="en">Scenario</span></th>'+S.map(s=>`<th class="n">${s[0]}</th>`).join('')+'</tr></thead><tbody>';
+t+='<tr><td><span class="ko">조각 수</span><span class="en">Pieces</span></td>'+S.map(()=>'<td class="n">4</td>').join('')+'</tr>';
+t+='<tr><td><span class="ko">부피 편차 (%p) ↓</span><span class="en">Deviation (pp) ↓</span></td>'+S.map(s=>`<td class="n">${s[1].toFixed(1)}</td>`).join('')+'</tr>';
+t+='<tr><td><span class="ko">IK 오차 (mm) ↓</span><span class="en">IK miss (mm) ↓</span></td>'+S.map(s=>`<td class="n">${s[2].toFixed(1)}</td>`).join('')+'</tr>';
+t+='<tr><td><span class="ko">관문</span><span class="en">Gate</span></td>'+S.map(s=>`<td class="n">${s[1]<=5&&s[2]<=10?'✓':'✗'}</td>`).join('')+'</tr></tbody>';
+document.getElementById('t4').innerHTML=t;
+}
+</script>
+<script>
+{
+const set=l=>{document.documentElement.lang=l;
+ for(const t of document.querySelectorAll('svg [data-en]'))t.textContent=t.dataset[l];
+ for(const b of ['en','ko'])document.getElementById('b-'+b).setAttribute('aria-pressed',b===l);
+ try{localStorage.setItem('figLang2',l)}catch(e){}};
+document.getElementById('b-en').onclick=()=>set('en');document.getElementById('b-ko').onclick=()=>set('ko');
+let l0='ko';try{l0=localStorage.getItem('figLang2')||'ko'}catch(e){}
+set(l0);
+}
+</script>
+</body>
+</html>
