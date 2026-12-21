@@ -1,0 +1,58 @@
+{
+ "tag": "cucumber_sup",
+ "run": "yt_cucumber_6H-0zH5D2tk_r1",
+ "name": "iter_0",
+ "category": "cucumber",
+ "kind": "cucumber",
+ "obj": "$SIMFOUNDRY_LOGS/final_veg/yt/runs/Data/yt_cucumber_6H-0zH5D2tk_r1/s11_sim/objects/cucumber/kxvmnl/urdf/shape/visual/cucumber_kxvmnl_link_textured_mesh.obj",
+ "piece": {
+  "axis": [
+   0.9945357937661486,
+   -0.10388021030634155,
+   0.010366138367133692
+  ],
+  "extent_along_axis_m": 0.3758518642638565,
+  "cut": true,
+  "plane_origin": [
+   0.12881675644238272,
+   0.0026331909672976783,
+   -0.001375154029780881
+  ],
+  "watertight": true,
+  "volume_m3": 8.845076361523274e-05,
+  "extents_m": [
+   0.05959909159252792,
+   0.07929883409666745,
+   0.04882439348669322
+  ],
+  "area_m2": 0.01121771959270987,
+  "trimesh": "5.1.1"
+ },
+ "n_disc": 16015,
+ "n_disc_sampled": 31160,
+ "n_particles": 11069,
+ "n_small_full": 88552,
+ "n_small_band": 51822,
+ "floor": {
+  "k": 2.0,
+  "depth_m": 0.0011,
+  "n_moved": 11886,
+  "n_outside": 2615,
+  "frac_moved": 0.2294
+ },
+ "img": 169,
+ "f_px": 598.5416666666666,
+ "dist_m": 0.33041180577129126,
+ "L_m": 0.0792988333851099,
+ "px_mm_centre": 0.5520280778636262,
+ "hit_px": 291941,
+ "skin_px": 236289,
+ "skin_px_holdout": [
+  8682,
+  8343,
+  7514,
+  7324
+ ],
+ "dmax_m": 0.020791987295318764,
+ "build_s": 13.9
+}

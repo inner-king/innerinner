@@ -1,0 +1,99 @@
+{
+ "groups_file": "scripts/cutting/gs_food/kitchen_demo/groups_height_r2.json",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "rows": [
+  {
+   "tag": "h",
+   "ped": [
+    -0.09,
+    -0.01,
+    0.15
+   ],
+   "spot": [
+    0.06,
+    0.0
+   ],
+   "delta_deg": 10.0,
+   "second_deg": -90,
+   "home_q": [
+    -0.949738252583053,
+    0.7920569738735945,
+    -0.65,
+    -0.09783189971440774,
+    0.02605010085112378,
+    1.5043083010903684,
+    1.0427470156162044
+   ],
+   "seeds_run": 5,
+   "passed": 3,
+   "goes_on": false,
+   "stopped": false,
+   "top_z_max": {
+    "z_world_m": 0.38539,
+    "z_above_counter_m": 0.38539,
+    "part": "ST3215_4_v1_1",
+    "pose": 1671,
+    "label": "turn",
+    "over_band_top": false
+   },
+   "seconds": 231.2,
+   "seed_ok": [
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "why": [
+    null,
+    null,
+    null,
+    "h_ped 5.3 mm knife_handle (turn)",
+    "b IK residual 28.24 mm 6.57 deg at retimed pose 693 (slide)"
+   ],
+   "fail_phase": [
+    null,
+    null,
+    null,
+    "P3_turn",
+    "P2_cut1"
+   ]
+  },
+  {
+   "ped": [
+    -0.09,
+    -0.01,
+    0.1
+   ],
+   "outcome": "no home pose (empty home family)",
+   "error": "min() arg is an empty sequence",
+   "seconds": 5.9
+  },
+  {
+   "ped": [
+    -0.09,
+    -0.01,
+    0.06
+   ],
+   "outcome": "no home pose (empty home family)",
+   "error": "min() arg is an empty sequence",
+   "seconds": 7.1
+  },
+  {
+   "ped": [
+    -0.09,
+    -0.01,
+    0.015
+   ],
+   "outcome": "no home pose (empty home family)",
+   "error": "min() arg is an empty sequence",
+   "seconds": 5.4
+  }
+ ]
+}
