@@ -1,0 +1,79 @@
+{
+ "tofu_mesh": {
+  "tree": "<REPO>",
+  "commit": "9bcf90f3eeca081b3598c704a51020029b23ec1b",
+  "b": 0,
+  "bg": "kitchen_mesh",
+  "path": "tofu_mesh",
+  "E_s": 30.0,
+  "first_seed": 900,
+  "meta": "<LOGS>/onearm_dice_policy/exp_e1_blind_r1/meta/tofu_mesh.json",
+  "meta_sha256": "851bcff1fdb1589130710880972ae5cd729d6d2964a6c43203732e8af0b6fcb7",
+  "policies": {
+   "act_seed0": "<DATA>/simfoundry_train_20261210/evals_collect/tofu_seed0_9bcf90f/eval_9bcf90f_kitchen_mesh_v5b_visual_realistic_stainless_white_painted_0c4b85af",
+   "act_seed1": "<DATA>/simfoundry_train_20261210/evals_collect/tofu_seed1_9bcf90f/eval_9bcf90f_kitchen_mesh_v5b_visual_realistic_stainless_white_painted_ef881560"
+  },
+  "args_sha256": "2eab83e6efeab1800efbd8bf2c7488654cf0b0ee4827b1802f753408c86742f0"
+ },
+ "tofu_p1": {
+  "tree": "<REPO>",
+  "commit": "9bcf90f3eeca081b3598c704a51020029b23ec1b",
+  "b": 1,
+  "bg": "kitchen_p1",
+  "path": "tofu_mesh",
+  "E_s": 30.0,
+  "first_seed": 1900,
+  "meta": "<LOGS>/onearm_dice_policy/exp_e1_blind_r1/meta/tofu_p1.json",
+  "meta_sha256": "851bcff1fdb1589130710880972ae5cd729d6d2964a6c43203732e8af0b6fcb7",
+  "policies": {
+   "act_seed0": "<DATA>/simfoundry_train_20261210/evals_collect/tofu_seed0_9bcf90f/eval_9bcf90f_kitchen_p1_v5b_visual_realistic_stainless_white_painted_0c4b85af",
+   "act_seed1": "<DATA>/simfoundry_train_20261210/evals_collect/tofu_seed1_9bcf90f/eval_9bcf90f_kitchen_p1_v5b_visual_realistic_stainless_white_painted_ef881560"
+  },
+  "args_sha256": "e5634ddffcaf08235535343acaee6b150b3007ef24ad1a31bcd2797a8d83d3a4"
+ },
+ "luncheon": {
+  "tree": "<REPO>",
+  "commit": "b27d56a2e6be4be76fe8a23faee5d5f48e3accd8",
+  "b": 0,
+  "bg": "kitchen_mesh",
+  "path": "luncheon",
+  "E_s": 17.1,
+  "first_seed": 900,
+  "meta": "<LOGS>/onearm_dice_policy/exp_e1_blind_r1/meta/luncheon.json",
+  "meta_sha256": "4995f210df8fcbacd86cee6d16d1ae1e0f8f31edf0d588a421d319c0d0bd640f",
+  "policies": {
+   "act_v1": "<LOGS_OVERFLOW>/remote_collect_20261211/<server><LOGS>/onearm_dice_policy/food_matrix_r1/evals/luncheon_jiwoo/eval_b27d56a_kitchen_mesh_v5b_visual_luncheon_jiwoo_92d4b7e5"
+  },
+  "args_sha256": "1f15103e6d281f9655fb613a35aa5eaa1cc652575a23fa5a243fa68f5eb0e818"
+ },
+ "box": {
+  "tree": "<REPO>",
+  "commit": "9bcf90f3eeca081b3598c704a51020029b23ec1b",
+  "b": 0,
+  "bg": "kitchen_mesh",
+  "path": "box",
+  "E_s": 12.9,
+  "first_seed": 900,
+  "meta": "<LOGS>/onearm_dice_policy/exp_e1_blind_r1/meta/box.json",
+  "meta_sha256": "684b919148de258795c671f0e44a4b088ca7315e8ab75c5f3cb3f0b126fe3d0c",
+  "policies": {
+   "act_v1": "<DATA>/simfoundry_train_20261210/evals_collect/veg_box_standin_9bcf90f"
+  },
+  "args_sha256": "61f00ea6bcd892c26d915f2273cd2c863fecfe922b5abc5b63eb4ebd73341212"
+ },
+ "zucchini": {
+  "tree": "<REPO>",
+  "commit": "9bcf90f3eeca081b3598c704a51020029b23ec1b",
+  "b": 0,
+  "bg": "kitchen_mesh",
+  "path": "zucchini",
+  "E_s": 18.0,
+  "first_seed": 900,
+  "meta": "<LOGS>/onearm_dice_policy/exp_e1_blind_r1/meta/zucchini.json",
+  "meta_sha256": "bbbd93ce47047c5f0ba44a78d030ab56700e4d0d089a5d911cc00088536b1ac1",
+  "policies": {
+   "act_v1": "<LOGS_OVERFLOW>/remote_collect_20261211/<server><LOGS>/onearm_dice_policy/food_matrix_r1/evals/cucumber_recon_end60/eval_9bcf90f_kitchen_mesh_v5b_visual_cucumber_recon_end60_fed2ad14"
+  },
+  "args_sha256": "ed423d0f5b106101dc07d590a64a938731d17686a5f8f4f1b0614ebffa2aca72"
+ }
+}

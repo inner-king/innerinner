@@ -1,0 +1,174 @@
+{
+ "note": "FOOD_MATRIX_PILOT_r1 rows; the first two are the cucumber mesh pilot's (registered by the teammate); the rest are written by teammate's row generator | 12-10 21:4x teammate: v2 rows (FOOD_MATRIX_PILOT_r3, --food-albedo material, commit 436e58b) merged from food_rows_r3_v2.json md5 04640541",
+ "rows": {
+  "cucumber_recon_end60": {
+   "args": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/vegmesh_args_R_recon_cucumber_end60_r1.txt",
+   "base": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/v9e_vegmesh_b_recon_end60_high_base_20261210_165453.json",
+   "yaw": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/v9e_vegmesh_b_recon_end60_high_tofu_nominal_yaw_20261210_165453.json",
+   "name": "recon_cucumber_end60",
+   "args_md5": "0b1ebdb4fe15b68f92f2ad8e4cb32cd9",
+   "base_md5": "a2ed37577d19b84f547d4e28bb09112d",
+   "yaw_md5": "49c0f8220e73ac316cf146b3da39063d"
+  },
+  "cucumber_jiwoo_flat3mm": {
+   "args": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/vegmesh_args_J_jiwoo_cucumber_flat3mm_r1.txt",
+   "base": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/v9e_vegmesh_a_jiwoo_D30_L70_base_20261210_165453.json",
+   "yaw": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/v9e_vegmesh_a_jiwoo_D30_L70_tofu_nominal_yaw_20261210_165453.json",
+   "name": "jiwoo_cucumber",
+   "args_md5": "1b39a90bdd18bdf8ac9dec48766619fa",
+   "base_md5": "8d3aa1b53e54ee5dd4dafc1abb7cdaf3",
+   "yaw_md5": "51277f92eba09cc0bd1936d45f26b079"
+  },
+  "carrot_jiwoo": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_carrot_jiwoo_r1.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_carrot_jiwoo_base_20261210_170721.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_carrot_jiwoo_tofu_nominal_yaw_20261210_170721.json",
+   "name": "carrot_jiwoo",
+   "args_md5": "b7038ab1c0bdd9aa7200326064b3c567",
+   "base_md5": "cf3fc66d4090324d9b44cd423d67a694",
+   "yaw_md5": "a8b936b81ad5c2bb9eb969cebf2d828b"
+  },
+  "zucchini_jiwoo": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_zucchini_jiwoo_r1.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_zucchini_jiwoo_base_20261210_170820.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_zucchini_jiwoo_tofu_nominal_yaw_20261210_170820.json",
+   "name": "zucchini_jiwoo",
+   "args_md5": "f79d1135c5ce4bbe48c6c3ff2e077839",
+   "base_md5": "c59ed154e0cdefc33554bdd2d952239c",
+   "yaw_md5": "ec02fc207f143339266ceddc1b7ffb37"
+  },
+  "onion_half_jiwoo": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_onion_half_jiwoo_r1.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_onion_half_jiwoo_base_20261210_170924.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_onion_half_jiwoo_tofu_nominal_yaw_20261210_170924.json",
+   "name": "onion_half_jiwoo",
+   "args_md5": "f0322ac6547d97377279f80e1c2d8125",
+   "base_md5": "613f125b0f5f20c704d21563bc834e26",
+   "yaw_md5": "0793189affb5ddd3016114aad4d13722"
+  },
+  "luncheon_jiwoo": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_luncheon_jiwoo_r1.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_luncheon_jiwoo_base_20261210_171137.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_luncheon_jiwoo_tofu_nominal_yaw_20261210_171137.json",
+   "name": "luncheon_jiwoo",
+   "args_md5": "4ec07278406512031487cb059686c43a",
+   "base_md5": "9094a1146307a9f1a64555edb0a42b4c",
+   "yaw_md5": "744f72ed8bf120b2355d323481e66e63",
+   "tree": "<REPO>",
+   "commit": "b27d56a2e6be4be76fe8a23faee5d5f48e3accd8"
+  },
+  "potato_jiwoo": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_potato_jiwoo_r1.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_potato_jiwoo_base_20261210_171238.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_potato_jiwoo_tofu_nominal_yaw_20261210_171238.json",
+   "name": "potato_jiwoo",
+   "args_md5": "d593ddb19e99b29c6c1f462fb7c1ead9",
+   "base_md5": "b80fb74f906156b0bf12017154957f69",
+   "yaw_md5": "75b5a05babe2152b4b0452002c1e2b3d",
+   "tree": "<REPO>",
+   "commit": "b27d56a2e6be4be76fe8a23faee5d5f48e3accd8"
+  },
+  "garlic_jiwoo": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_garlic_jiwoo_r1.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_garlic_jiwoo_base_20261210_171340.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_garlic_jiwoo_tofu_nominal_yaw_20261210_171340.json",
+   "name": "garlic_jiwoo",
+   "args_md5": "17362176f551b9b4e987caee716a34fc",
+   "base_md5": "9e5b1057a677cd828c781accb94f6f0b",
+   "yaw_md5": "d81016b6dd1d5a2302226eb5b1efd40f",
+   "tree": "<REPO>",
+   "commit": "b27d56a2e6be4be76fe8a23faee5d5f48e3accd8"
+  },
+  "cucumber_recon_end60_v2": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_cucumber_recon_end60_v2_r3.txt",
+   "base": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/v9e_vegmesh_b_recon_end60_high_base_20261210_165453.json",
+   "yaw": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/v9e_vegmesh_b_recon_end60_high_tofu_nominal_yaw_20261210_165453.json",
+   "name": "recon_cucumber_end60_v2",
+   "args_md5": "2c1033e5d0ae04dff1208042faf408f9",
+   "base_md5": "a2ed37577d19b84f547d4e28bb09112d",
+   "yaw_md5": "49c0f8220e73ac316cf146b3da39063d",
+   "tree": "<REPO>",
+   "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+   "v1_key": "cucumber_recon_end60",
+   "food_albedo": "material"
+  },
+  "luncheon_jiwoo_v2": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_luncheon_jiwoo_v2_r3.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_luncheon_jiwoo_base_20261210_171137.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_luncheon_jiwoo_tofu_nominal_yaw_20261210_171137.json",
+   "name": "luncheon_jiwoo_v2",
+   "args_md5": "d7f588c7408a6010a921099717a61b85",
+   "base_md5": "9094a1146307a9f1a64555edb0a42b4c",
+   "yaw_md5": "744f72ed8bf120b2355d323481e66e63",
+   "tree": "<REPO>",
+   "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+   "v1_key": "luncheon_jiwoo",
+   "food_albedo": "material"
+  },
+  "cucumber_jiwoo_flat3mm_v2": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_cucumber_jiwoo_flat3mm_v2_r3.txt",
+   "base": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/v9e_vegmesh_a_jiwoo_D30_L70_base_20261210_165453.json",
+   "yaw": "<LOGS>/onearm_dice_policy/veg_cucumber_mesh_r1/v9e_vegmesh_a_jiwoo_D30_L70_tofu_nominal_yaw_20261210_165453.json",
+   "name": "jiwoo_cucumber_v2",
+   "args_md5": "c5fced7cc9918f1d8b05eb71b8373fb8",
+   "base_md5": "8d3aa1b53e54ee5dd4dafc1abb7cdaf3",
+   "yaw_md5": "51277f92eba09cc0bd1936d45f26b079",
+   "tree": "<REPO>",
+   "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+   "v1_key": "cucumber_jiwoo_flat3mm",
+   "food_albedo": "material"
+  },
+  "zucchini_jiwoo_v2": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_zucchini_jiwoo_v2_r3.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_zucchini_jiwoo_base_20261210_170820.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_zucchini_jiwoo_tofu_nominal_yaw_20261210_170820.json",
+   "name": "zucchini_jiwoo_v2",
+   "args_md5": "643df381372a8bb031e0b6b27b9af8b2",
+   "base_md5": "c59ed154e0cdefc33554bdd2d952239c",
+   "yaw_md5": "ec02fc207f143339266ceddc1b7ffb37",
+   "tree": "<REPO>",
+   "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+   "v1_key": "zucchini_jiwoo",
+   "food_albedo": "material"
+  },
+  "onion_half_jiwoo_v2": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_onion_half_jiwoo_v2_r3.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_onion_half_jiwoo_base_20261210_170924.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_onion_half_jiwoo_tofu_nominal_yaw_20261210_170924.json",
+   "name": "onion_half_jiwoo_v2",
+   "args_md5": "1cf895ef29d2845b18cff1a07dbe88ff",
+   "base_md5": "613f125b0f5f20c704d21563bc834e26",
+   "yaw_md5": "0793189affb5ddd3016114aad4d13722",
+   "tree": "<REPO>",
+   "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+   "v1_key": "onion_half_jiwoo",
+   "food_albedo": "material"
+  },
+  "potato_jiwoo_v2": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_potato_jiwoo_v2_r3.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_potato_jiwoo_base_20261210_171238.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_potato_jiwoo_tofu_nominal_yaw_20261210_171238.json",
+   "name": "potato_jiwoo_v2",
+   "args_md5": "710396f568b4610c2702191c484caf43",
+   "base_md5": "b80fb74f906156b0bf12017154957f69",
+   "yaw_md5": "75b5a05babe2152b4b0452002c1e2b3d",
+   "tree": "<REPO>",
+   "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+   "v1_key": "potato_jiwoo",
+   "food_albedo": "material"
+  },
+  "garlic_jiwoo_v2": {
+   "args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_garlic_jiwoo_v2_r3.txt",
+   "base": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_garlic_jiwoo_base_20261210_171340.json",
+   "yaw": "<LOGS>/onearm_dice_policy/food_matrix_r1/bases/v9e_food_garlic_jiwoo_tofu_nominal_yaw_20261210_171340.json",
+   "name": "garlic_jiwoo_v2",
+   "args_md5": "71db3f8558dcd0cc01c8cca456ceeb44",
+   "base_md5": "9e5b1057a677cd828c781accb94f6f0b",
+   "yaw_md5": "d81016b6dd1d5a2302226eb5b1efd40f",
+   "tree": "<REPO>",
+   "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+   "v1_key": "garlic_jiwoo",
+   "food_albedo": "material"
+  }
+ }
+}

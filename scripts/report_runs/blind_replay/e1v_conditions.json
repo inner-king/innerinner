@@ -1,0 +1,98 @@
+{
+ "cucumber": {
+  "tree": "<REPO>",
+  "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+  "b": 0,
+  "bg": "kitchen_mesh",
+  "path": "cucumber",
+  "E_s": 16.9,
+  "first_seed": 900,
+  "meta": "<LOGS>/onearm_dice_policy/exp_e1v_blind_allveg_r1/meta/joint_state.json",
+  "meta_sha256": "f5cc4e2637b540ef39904707bfda7d74f0e7734d0c0a697e1c6682b5532273b1",
+  "args_sha256": "46b2c5fd7f5105258c2ebbbb638a98e945438822984e8cd86ef30fcfbb22247c",
+  "e_json": "<LOGS>/onearm_dice_policy/allveg_r1/selections/cucumber_20261219_003542/E_cucumber.json",
+  "demo_args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_cucumber_jiwoo_flat3mm_v2_r3.txt",
+  "fallback_seed": 6,
+  "fallback": {
+   "fallback_seed": 6,
+   "distance": 0.31,
+   "shift_mm": [
+    0.8,
+    -3.1
+   ],
+   "yaw_deg": -3.9,
+   "start_m": [
+    -0.005020129376484706,
+    0.019497799607458666,
+    0.005310250904285843
+   ],
+   "npz": "<LOGS_OVERFLOW>/remote_collect_20261211/<server><LOGS>/onearm_dice_policy/food_matrix_r1/runs/jiwoo_cucumber_v2_demo_s00005_<server>_20261211_032155/ep_00006.npz",
+   "npz_sha256": "e4099dffe1ebea3275507548c42b8e8f652f016d5b02ceaff9549c46966bc1e4",
+   "selection": "cucumber_20261219_003542/sel/selection_20261219_003602.json"
+  }
+ },
+ "garlic": {
+  "tree": "<REPO>",
+  "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+  "b": 0,
+  "bg": "kitchen_mesh",
+  "path": "garlic",
+  "E_s": 15.6,
+  "first_seed": 900,
+  "meta": "<LOGS>/onearm_dice_policy/exp_e1v_blind_allveg_r1/meta/joint_state.json",
+  "meta_sha256": "f5cc4e2637b540ef39904707bfda7d74f0e7734d0c0a697e1c6682b5532273b1",
+  "args_sha256": "c62e874a80f2fdc64af30698cdf7e9a3aa4be77768522d48900d62455745f153",
+  "e_json": "<LOGS>/onearm_dice_policy/allveg_r1/selections/garlic_20261219_073031/E_garlic.json",
+  "demo_args": "<LOGS>/onearm_dice_policy/food_matrix_r1/args/foodmatrix_args_garlic_jiwoo_v2_r3.txt",
+  "fallback_seed": 48,
+  "fallback": {
+   "fallback_seed": 48,
+   "distance": 0.22,
+   "shift_mm": [
+    -2.2,
+    1.9
+   ],
+   "yaw_deg": 0.4,
+   "start_m": [
+    0.007779676160296099,
+    0.006099869990135599,
+    0.01452467220703747
+   ],
+   "npz": "<LOGS>/onearm_dice_policy/allveg_r1/runs/garlic_episode_s00045_20261219_063230/ep_00048.npz",
+   "npz_sha256": "f59578fe8e80d43c955629ea31bcc27288ccebe28e2bd764a427cc4c636f0351",
+   "selection": "garlic_20261219_073031/sel/selection_20261219_073050.json"
+  }
+ },
+ "potato_gap2": {
+  "tree": "<REPO>",
+  "commit": "436e58b6f1695247def0841436d2ff5bb5a56339",
+  "b": 0,
+  "bg": "kitchen_mesh",
+  "path": "potato_gap2",
+  "E_s": 17.8,
+  "first_seed": 900,
+  "meta": "<LOGS>/onearm_dice_policy/exp_e1v_blind_allveg_r1/meta/joint_state.json",
+  "meta_sha256": "f5cc4e2637b540ef39904707bfda7d74f0e7734d0c0a697e1c6682b5532273b1",
+  "args_sha256": "9ea261f34d2ea8afa1ca094e63cba3b9766b9aa7d0ac924c03c0aa92ee0f1769",
+  "e_json": "<LOGS>/onearm_dice_policy/allveg_r1/selections/potato_gap2_20261219_143638/E_potato_gap2.json",
+  "demo_args": "<LOGS>/onearm_dice_policy/allveg_r1/args/foodmatrix_args_potato_allveg_gap2_r2.txt",
+  "fallback_seed": 47,
+  "fallback": {
+   "fallback_seed": 47,
+   "distance": 0.51,
+   "shift_mm": [
+    4.8,
+    5.1
+   ],
+   "yaw_deg": -1.0,
+   "start_m": [
+    -0.01585099881408432,
+    0.01867407399302935,
+    -0.007169987164828759
+   ],
+   "npz": "<LOGS>/onearm_dice_policy/allveg_r1/runs/potato_gap2_episode_s00045_20261219_094905/ep_00047.npz",
+   "npz_sha256": "ea9163924ff1e94bfda3bb0a311caad61bc69715804ad9830b0185494eb049d4",
+   "selection": "potato_gap2_20261219_143638/sel/selection_20261219_143656.json"
+  }
+ }
+}
