@@ -39,8 +39,25 @@ def take_background_index(argv):
     return argv[:i] + argv[i + 2:], value
 
 
+def take_quota(argv):
+    """(the arguments without ``--quota-train T --quota-holdout H``, (T, H) or None). Both or neither; only for the ElRobot's pick."""
+    found = {}
+    for flag in ("--quota-train", "--quota-holdout"):
+        if flag in argv:
+            i = argv.index(flag)
+            try:
+                found[flag] = int(argv[i + 1])
+            except (IndexError, ValueError):
+                raise SystemExit(f"refused: {flag} takes an integer") from None
+            argv = argv[:i] + argv[i + 2:]
+    if len(found) == 1:
+        raise SystemExit("refused: --quota-train and --quota-holdout go together")
+    return argv, (found["--quota-train"], found["--quota-holdout"]) if found else None
+
+
 def main():
     argv, trial = DG.take_trial_flag(sys.argv[1:])
+    argv, quota = take_quota(argv)
     argv, board_gap = DG.take_option(argv, "--board-gap-mm")
     argv, knife = DG.take_str_option(argv, "--knife")
     argv, index = take_background_index(argv)
@@ -54,8 +71,13 @@ def main():
             raise SystemExit("refused: --background-index is the ElRobot's demonstrations' (found other robots' episodes)")
         import demo_selection as DS  # the ElRobot's picking: the evaluation rule's order, quota and holdout
 
-        DS.run(out, runs, index, trial, board_gap, knife=knife)
+        try:
+            DS.run(out, runs, index, trial, board_gap, knife=knife, quota=quota)
+        except DS.SelectionError as err:
+            raise SystemExit(f"refused: {err}") from None
         return
+    if quota is not None:
+        raise SystemExit("refused: --quota-train / --quota-holdout are the ElRobot's pick's (--background-index)")
     if "elrobot" in robots:
         raise SystemExit("refused: ElRobot demonstrations are picked per background: --background-index 0-3 (EVAL_RULE r10 section 3)")
     out.mkdir(parents=True, exist_ok=True)

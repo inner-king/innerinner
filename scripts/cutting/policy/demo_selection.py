@@ -206,8 +206,24 @@ def episode_length_s(npz_path):
 
 # ------------------------------------------------------------ the pick
 
-def select(records, b, judge_fn=judge, length_fn=episode_length_s):
-    """The pick of background b from ``collect``'s records: the selection document (without its time and code)."""
+def check_quota(quota):
+    """(train, holdout) as two ints, train >= 1 and holdout >= 0, at most the rule's 75 and 3; SelectionError otherwise."""
+    try:
+        q_train, q_hold = (int(x) for x in quota)
+    except (TypeError, ValueError):
+        raise SelectionError(f"quota {quota!r}: two integers (train, holdout)") from None
+    if not (1 <= q_train <= QUOTA_TRAIN and 0 <= q_hold <= QUOTA_HOLDOUT):
+        raise SelectionError(f"quota {q_train} + {q_hold}: train 1-{QUOTA_TRAIN}, holdout 0-{QUOTA_HOLDOUT}")
+    return q_train, q_hold
+
+
+def select(records, b, judge_fn=judge, length_fn=episode_length_s, quota=None):
+    """The pick of background b from ``collect``'s records: the selection document (without its time and code).
+
+    ``quota`` (train, holdout) replaces QUOTA_TRAIN and QUOTA_HOLDOUT for this pick only (a smaller set, e.g. the all-vegetable
+    demonstrations' 23 + 2); None keeps the rule's 75 + 3, and then the document is the one this function always wrote."""
+    q_train, q_hold = (QUOTA_TRAIN, QUOTA_HOLDOUT) if quota is None else check_quota(quota)
+    stop = q_train + q_hold
     seeds = list(seed_range(b))
     last = max(records) if records else None
     rows, accepted = [], 0
@@ -226,15 +242,15 @@ def select(records, b, judge_fn=judge, length_fn=episode_length_s):
         row = judge_fn(records[seed])
         if row["state"] == "accepted":
             accepted += 1
-            row["role"] = "train" if accepted <= QUOTA_TRAIN else "holdout"
-            reached = accepted == STOP
+            row["role"] = "train" if accepted <= q_train else "holdout"
+            reached = accepted == stop
         rows.append(row)
     counts = {k: sum(r["state"] == k for r in rows) for k in COUNTED}
     open_before_cut = counts["pending"] + counts["missing"] + counts["not_run"]
     if open_before_cut:
         status = STATUS_PROVISIONAL
     else:
-        status = STATUS_FINAL if accepted == STOP else STATUS_SHORT
+        status = STATUS_FINAL if accepted == stop else STATUS_SHORT
     train = [r for r in rows if r["role"] == "train"]
     hold = [r for r in rows if r["role"] == "holdout"]
 
@@ -249,7 +265,7 @@ def select(records, b, judge_fn=judge, length_fn=episode_length_s):
     denominator = counts["accepted"] + counts["rejected"]
     return {
         "status": status, "background_index": b, "seed_range": [seeds[0], seeds[-1]],
-        "quota": {"train": QUOTA_TRAIN, "holdout": QUOTA_HOLDOUT, "stop": STOP}, "eval_rule_r10_md5": R10_MD5,
+        "quota": {"train": q_train, "holdout": q_hold, "stop": stop}, "eval_rule_r10_md5": R10_MD5,
         "counts": counts, "acceptance_ratio": None if denominator == 0 else counts["accepted"] / denominator,
         "over_cut_episodes": sum(bool(r["over_cuts"]) for r in judged),
         "train_count": len(train), "holdout_count": len(hold),
@@ -282,12 +298,12 @@ def write_selection(out, doc, code, when=None):
     return targets["json"]
 
 
-def run(out, run_dirs, b, trial=False, board_gap=None, when=None, knife=None):
+def run(out, run_dirs, b, trial=False, board_gap=None, when=None, knife=None, quota=None):
     """The whole of one pick: the second door (draw_gate), the records, the pick and its files. Prints the counts. Returns the selection's
     path. Raises SelectionError (nothing written) on anything the module's text says stops the tool."""
     records = collect(run_dirs, b)
     DG.require([r["path"] for r in records.values() if r["kind"] == "episode"], trial, board_gap, knife)
-    doc = select(records, b)
+    doc = select(records, b, quota=quota)
     import run_record as RR
 
     path = write_selection(out, doc, RR.runner_record(Path(__file__)), when)

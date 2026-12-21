@@ -732,3 +732,60 @@ def test_a_blown_episode_is_rejected_for_it_and_its_missing_verdict_is_not_a_def
     j.write_text(json.dumps(info))
     row = _judge(j)
     assert row["state"] == "rejected" and row["reason"] == "sim_blown"
+
+
+# ------------------------------------------------------------ a smaller quota (all-vegetable demonstrations, 12-18)
+
+import importlib.util  # noqa: E402
+
+def test_no_quota_is_the_rule_75_and_3_and_the_same_document():
+    states = _all(90)
+    records, judge = _rows(states)
+    assert DS.select(records, 0, judge_fn=judge, length_fn=lambda p: 1.0) == DS.select(records, 0, judge_fn=judge, length_fn=lambda p: 1.0, quota=None)
+    assert _select(states)["quota"] == {"train": 75, "holdout": 3, "stop": 78}
+
+
+def test_a_quota_of_23_and_2_is_final_at_the_25th_accepted_with_the_two_largest_seeds_held_out():
+    states = _all(40)
+    records, judge = _rows(states)
+    doc = DS.select(records, 0, judge_fn=judge, length_fn=lambda p: float(p.split("/")[-1].split(".")[0]), quota=(23, 2))
+    accepted = [s for s in sorted(states) if states[s][0] == "accepted"]
+    train = [r["seed"] for r in doc["rows"] if r["role"] == "train"]
+    hold = [r["seed"] for r in doc["rows"] if r["role"] == "holdout"]
+    assert train == accepted[:23] and hold == accepted[23:25]
+    assert doc["status"] == "final" and doc["train_count"] == 23 and doc["holdout_count"] == 2
+    assert doc["quota"] == {"train": 23, "holdout": 2, "stop": 25}
+    assert doc["max_episode_s"]["seed"] == accepted[22], "the longest of the train set only"
+    assert [r["seed"] for r in doc["rows"] if r["state"] == "after_quota"] == [s for s in sorted(states) if s > accepted[24]]
+
+
+def test_a_small_quota_with_a_pending_seed_before_its_cut_is_provisional_and_a_run_short_of_it_is_not_final():
+    states = _all(40)
+    accepted = [s for s in sorted(states) if states[s][0] == "accepted"]
+    states[accepted[3]] = ("pending", None)
+    assert _select_q(states, (23, 2))["status"] == "provisional"
+    few = {s: v for s, v in _all(40).items() if s <= 20}  # stopped after seed 20: the rest of the range not run
+    assert _select_q(few, (23, 2))["status"] == "provisional"
+
+
+def _select_q(states, quota):
+    records, judge = _rows(states)
+    return DS.select(records, 0, judge_fn=judge, length_fn=lambda p: 1.0, quota=quota)
+
+
+@pytest.mark.parametrize("quota", [(0, 2), (76, 3), (23, 4), (23, -1), ("a", 2), (23,)])
+def test_a_quota_outside_the_rule_is_refused(quota):
+    with pytest.raises(DS.SelectionError):
+        _select_q(_all(40), quota)
+
+
+def test_dice_select_takes_the_quota_pair_and_refuses_one_alone():
+    spec = importlib.util.spec_from_file_location("dice_select_quota", REPO / "scripts" / "cutting" / "policy" / "dice_select.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.take_quota(["a", "--quota-train", "23", "--quota-holdout", "2", "b"]) == (["a", "b"], (23, 2))
+    assert mod.take_quota(["a", "b"]) == (["a", "b"], None)
+    with pytest.raises(SystemExit):
+        mod.take_quota(["--quota-train", "23", "x"])
+    with pytest.raises(SystemExit):
+        mod.take_quota(["--quota-train", "x", "--quota-holdout", "2"])
