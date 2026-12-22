@@ -1,27 +1,16 @@
 # Branch map
 
-Where work lives on `origin`, and how it moves. Refreshed on 2026-12-10, when the old topic branches were retired.
+`main` is the only branch on `origin`. The project ended in December 2026, and on 2026-12-22 the last working branches were retired; everything they held is in `main`.
 
-## Flow
+| Retired on 2026-12-22 | What it held | Tag |
+| --- | --- | --- |
+| `integration` | The development branch, default until that day | `archive/integration` |
+| `research4/food-cutting` | Vegetable and food cutting scenes | `archive/research4/food-cutting` |
+| `research4/gs-synth-dataset` | Synthetic cutting video in the 3DGS kitchen | `archive/research4/gs-synth-dataset` |
+| `research/gs-food-render` | Cut food drawn with Gaussians | `archive/research/gs-food-render` |
 
-```
-feature branch  <role>/<topic>  --review + tests-->  integration  --reference points-->  main  +  release/<date> tag
-```
-
-- `integration` is the default branch and where development happens.
-- Work starts on a feature branch named `<role>/<topic>` (for example `coder/food-presets`). When it is reviewed, tested and merged into `integration`, the branch is deleted.
-- `main` is moved only at a reference point (a presentation, a submission): it is set to the `integration` commit of that day, and the commit gets a tag `release/<date>`.
-- A retired branch is not lost: before it was deleted, the same commit got a tag `archive/<name>`.
-
-## Branches on `origin`
-
-| Branch | What it holds |
-| --- | --- |
-| `integration` | Default branch. Development; everything that has been reviewed and tested. |
-| `main` | The latest reference point (see the `release/*` tags). |
-| `research4/food-cutting` | Work in progress of a team member (vegetable and food cutting scenes). Not touched by the code team. |
-
-Everything else was archived on 2026-12-10 and removed as a branch.
+Documents and code comments that name one of these branches with a commit still resolve: the commits are part of `main`.
+Older branches were retired the same way on 2026-11-01 and 2026-12-10.
 
 ## Getting an old branch back
 
@@ -30,8 +19,6 @@ git fetch origin --tags
 git tag -l 'archive/*'                       # the retired branches, by name
 git switch -c <name> archive/<name>          # a local branch at the old tip
 ```
-
-The earlier retirement (2026-11-01) used the same `archive/<name>` scheme.
 
 ## How to refresh the list
 
@@ -45,4 +32,4 @@ git ls-remote --tags origin | sed 's#.*refs/tags/##' | grep -v '\^{}' | grep -E 
 
 ## Where results go
 
-Code, pre-registered rules and a one-page result per experiment go to GitHub (`docs/RESULTS.md` lists them). Demonstration datasets and trained checkpoints go to Hugging Face, and videos, evaluation records and raw demonstrations go to the team Drive. See `docs/RESULTS.md` for the links of each experiment.
+Code, pre-registered rules and a one-page result per experiment go to GitHub (`docs/RESULTS.md` lists them). Demonstration datasets and trained checkpoints go to Hugging Face, and the raw experiment records go to a third Hugging Face repository (see `docs/ARCHIVE.md`). See `docs/RESULTS.md` for the links of each experiment.

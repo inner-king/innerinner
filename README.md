@@ -1,6 +1,6 @@
 # SimFoundry Pipeline Overview
 
-> The default branch is `integration`: branch from it and open pull requests against it. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute and [docs/BRANCHES.md](docs/BRANCHES.md) for the branch map.
+> `main` is the only branch: the project ended in December 2026 and all work is merged here. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute and [docs/BRANCHES.md](docs/BRANCHES.md) for how to get an old branch back.
 
 ## Inner-king 최종 프로젝트
 

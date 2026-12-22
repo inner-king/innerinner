@@ -1,6 +1,6 @@
 # Food cutting: MPM solver fixes and robot episodes for ten foods
 
-Branch `research4/food-cutting`. This folder generates robot demonstrations of a Franka arm that holds a knife and
+Developed on the branch `research4/food-cutting`, now merged into `main`. This folder generates robot demonstrations of a Franka arm that holds a knife and
 slices vegetables, processed foods and raw meat in OmniGibson (Isaac Sim 5.1), with the food simulated by the MPM
 cutting solver in `simfoundry/cutting/mpm.py` in the same process. The episodes are written in the format of
 `scripts/cutting/tofu_policy_episodes.py` and convert to LeRobot with `scripts/cutting/policy/npz_to_lerobot.py`.

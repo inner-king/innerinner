@@ -4,14 +4,13 @@ This page says which branch to use, where things live, how to run the tests and 
 
 ## Branches
 
-- `integration` is the default branch on GitHub and the base for new work. Branch from it and open pull requests against it.
-- `main` is frozen at the pipeline baseline, commit `6ec85ce`. It is not the place for new work.
+- `main` is the default branch on GitHub and the base for new work. Branch from it and open pull requests against it.
 - Topic branches are named `<area>/<topic>`:
   - `codelead/<topic>` for single-topic changes that were reviewed before they were merged;
   - `research1/<topic>`, `research2/<topic>` and `research3/<topic>` for research work.
 - Tags `archive/<name>` keep the commits of branches that were deleted because `main` already had their content. To restore one, run `git branch <name> archive/<name>`, for example `git branch codelead/hunyuan-seed archive/codelead/hunyuan-seed`.
 
-[docs/BRANCHES.md](docs/BRANCHES.md) maps the branches on the remote, says which ones `integration` does not contain yet, and gives the commands that refresh the map.
+[docs/BRANCHES.md](docs/BRANCHES.md) says where the retired branches went and how to get one back.
 
 ## Where things are
 
@@ -46,7 +45,7 @@ Some tests need a package that is not installed. They skip through `pytest.impor
 
 ## Sending a change
 
-- Open a pull request against `integration`. Keep one topic in each pull request, on its own `<area>/<topic>` branch.
+- Open a pull request against `main`. Keep one topic in each pull request, on its own `<area>/<topic>` branch.
 - Add tests for new behaviour, and check that a new test fails before the fix.
 - Put new behaviour behind an option that is off by default. Where the change can keep the default output byte-identical, show it: run the default before and after and compare the outputs.
 - Do not add files over 1 MB. Do not add PNG or GIF files under `docs/`: `.gitattributes` stores them with Git LFS. MP4 files are committed directly.
