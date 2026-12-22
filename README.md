@@ -17,6 +17,7 @@
 | 3DGS 주방에서 합성 칼질 영상 만들기(이해찬) | [scripts/cutting/gs_synth/](scripts/cutting/gs_synth/) |
 | 잘린 음식을 가우시안으로 그리기(과제 D) | [scripts/cutting/gs_food/](scripts/cutting/gs_food/) |
 | 시뮬레이션–실물 성공률 비교 등 재현 기록 | [repro/](repro/) |
+| 데이터·정책·실험 원본 기록의 보관 위치 | [docs/ARCHIVE.md](docs/ARCHIVE.md) |
 | 보고서 4장 실험의 실행 래퍼·재집계·분석(as-run 사본) | [scripts/report_runs/](scripts/report_runs/) |
 
 ---
